@@ -1,0 +1,64 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master, android-app]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.29.3'
+          channel: stable
+          cache: true
+
+      - name: Generate Android project
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org com.smartscanner --project-name smart_scanner .
+            rm -rf test
+          fi
+          # أقل إصدار أندرويد 7.0
+          sed -i 's/flutter.minSdkVersion/24/' android/app/build.gradle* || true
+          # الاسم الظاهر وصلاحية الإنترنت (للأرشيف الذكي)
+          sed -i 's/android:label="[^"]*"/android:label="الماسح الذكي"/' android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml || \
+            sed -i '0,/<manifest[^>]*>/s//&\n    <uses-permission android:name="android.permission.INTERNET"\/>/' android/app/src/main/AndroidManifest.xml
+          # ML Kit: تجاهل نماذج اللغات غير المضمّنة عند تصغير الكود
+          cat > android/app/proguard-rules.pro <<'EOF'
+          -dontwarn com.google.mlkit.vision.text.chinese.**
+          -dontwarn com.google.mlkit.vision.text.devanagari.**
+          -dontwarn com.google.mlkit.vision.text.japanese.**
+          -dontwarn com.google.mlkit.vision.text.korean.**
+          EOF
+          sed -i 's/^ *//' android/app/proguard-rules.pro
+          cat android/app/src/main/AndroidManifest.xml | head -5
+
+      - run: flutter pub get
+
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smart-scanner-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: الماسح الذكي - إصدار ${{ github.run_number }}
+          files: build/app/outputs/flutter-apk/app-release.apk
