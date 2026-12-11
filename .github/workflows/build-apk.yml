@@ -19,11 +19,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: '3.29.3'
-          channel: stable
-          cache: true
+      - name: Install Flutter
+        run: |
+          git clone --depth 1 -b 3.29.3 https://github.com/flutter/flutter.git $HOME/flutter
+          echo "$HOME/flutter/bin" >> $GITHUB_PATH
 
       - name: Generate Android project
         run: |
@@ -57,8 +56,8 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: build-${{ github.run_number }}
-          name: الماسح الذكي - إصدار ${{ github.run_number }}
-          files: build/app/outputs/flutter-apk/app-release.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk SmartScanner.apk
+          gh release create "build-${{ github.run_number }}" SmartScanner.apk --target "${{ github.sha }}" --title "Smart Scanner ${{ github.run_number }}" --notes "APK"
