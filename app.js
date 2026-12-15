@@ -221,8 +221,19 @@ async function makePDF(pages) {
   push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
   return new Blob(parts, { type: 'application/pdf' });
 }
-function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000) }
+const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+const b64 = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(blob) });
+async function nativeShare(files, title) {
+  const { Filesystem, Share } = Capacitor.Plugins, urls = [];
+  for (const f of files) { const r = await Filesystem.writeFile({ path: 'share/' + f.name, data: await b64(f), directory: 'CACHE', recursive: true }); urls.push(r.uri) }
+  await Share.share({ title, files: urls, dialogTitle: title }).catch(() => { });
+}
+function download(blob, name) {
+  if (NATIVE) { nativeShare([new File([blob], name, { type: blob.type })], name); return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000)
+}
 async function shareFiles(files, title) {
+  if (NATIVE) { await nativeShare(files, title); return }
   try { if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files, title }); return } } catch (e) { if (e.name === 'AbortError') return }
   files.forEach(f => download(f, f.name));
 }

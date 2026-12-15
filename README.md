@@ -6,3 +6,6 @@
 PDF (A4 أو حسب الصورة) ومشاركة، OCR عربي/إنجليزي، بحث في الأسماء والنصوص، دمج مستندات، عربي/English، تخزين محلي IndexedDB.
 
 التشغيل: `python3 -m http.server 8000` ثم افتح الرابط على الجوال (الكاميرا تتطلب HTTPS أو localhost)، ثم «إضافة إلى الشاشة الرئيسية».
+
+## APK
+`release/DocScanner.apk` (موقّع بمفتاح debug، للتثبيت المباشر). للبناء: `npm i && npm run sync && cd android && ./gradlew assembleDebug` (JDK 21 + Android SDK 35).
