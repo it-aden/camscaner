@@ -111,3 +111,5 @@ html[dir=ltr] .flip{transform:scaleX(-1)}
 .lock{position:fixed;inset:0;z-index:200;background:var(--p);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
 .lock h2{margin:0;font-weight:600}.dots{display:flex;gap:16px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff}.dots i.f{background:#fff}
 .keys{display:grid;grid-template-columns:repeat(3,76px);gap:16px}.keys button{height:76px;border-radius:50%;background:#ffffff26;font-size:28px;color:#fff}.keys button:active{background:#ffffff55}.keys button[data-k=""]{visibility:hidden}
+.pgm{position:absolute;top:6px;inset-inline-end:6px;width:30px;height:30px;border-radius:50%;background:#0008;color:#fff;font-size:18px;line-height:1}
+.viewer{background:#000}.vw{flex:1;position:relative;overflow:hidden;touch-action:none;display:grid;place-items:center}.vw img{max-width:100%;max-height:100%;transform-origin:center;will-change:transform;user-select:none}

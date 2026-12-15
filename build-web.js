@@ -12,3 +12,5 @@ cp(nm + 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js', 'ocr/tesseract-cor
 cp(nm + 'tesseract.js-core/tesseract-core-lstm.wasm.js', 'ocr/tesseract-core-lstm.wasm.js');
 cp(nm + '@tesseract.js-data/ara/4.0.0_best_int/ara.traineddata.gz', 'ocr/lang/ara.traineddata.gz');
 cp(nm + '@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz', 'ocr/lang/eng.traineddata.gz');
+fs.mkdirSync(path.join(out, 'lib'), { recursive: true });
+cp(nm + 'pdf-lib/dist/pdf-lib.min.js', 'lib/pdf-lib.min.js');

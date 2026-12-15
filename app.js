@@ -19,14 +19,14 @@ const TR = {
     magic: 'تلقائي', orig: 'الأصل', bw: 'أبيض وأسود', gray: 'رمادي', light: 'إضاءة', crop: 'قص', rotate: 'تدوير', save: 'حفظ', cancel: 'إلغاء', done: 'تم', auto: 'تلقائي', full: 'كامل',
     bright: 'السطوع', contrast: 'التباين', rename: 'إعادة تسمية', del: 'حذف', delQ: 'حذف نهائياً؟', share: 'مشاركة PDF', dlPdf: 'تنزيل PDF', imgs: 'مشاركة كصور', edit: 'تعديل', moveA: 'تقديم', moveB: 'تأخير', add: 'إضافة صفحة',
     ocrRun: 'استخراج النص', copy: 'نسخ', copied: 'تم النسخ', txt: 'ملف TXT', ocrLoad: 'جارٍ تحميل محرك النص…', ocrFail: 'تعذر تحميل محرك النص (يلزم إنترنت لأول مرة)', camFail: 'تعذر فتح الكاميرا، اختر صورة', hint: 'وجّه الكاميرا نحو المستند',
-    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة' },
+    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة', spdf: 'PDF قابل للبحث', pdfBuild: 'جارٍ إنشاء PDF قابل للبحث…' },
   en: { app: 'Doc Scanner', docs: 'Documents', tools: 'Tools', me: 'Settings', search: 'Search documents & text', empty: 'No documents yet<br>Tap the camera button to scan', page: 'page', pages: 'pages',
     doc: 'Document', id: 'ID Card', ocr: 'Text', importImg: 'Import images', merge: 'Merge docs', scanDoc: 'Scan document', scanId: 'ID card', scanOcr: 'Extract text', settings: 'Settings',
     lang: 'Language', pdfSize: 'PDF size', a4: 'A4', fit: 'Fit image', quality: 'Image quality', defFilter: 'Default filter', clear: 'Delete all data', clearQ: 'Delete all documents permanently?',
     magic: 'Auto', orig: 'Original', bw: 'B&W', gray: 'Gray', light: 'Light', crop: 'Crop', rotate: 'Rotate', save: 'Save', cancel: 'Cancel', done: 'Done', auto: 'Auto', full: 'Full',
     bright: 'Brightness', contrast: 'Contrast', rename: 'Rename', del: 'Delete', delQ: 'Delete permanently?', share: 'Share PDF', dlPdf: 'Download PDF', imgs: 'Share as images', edit: 'Edit', moveA: 'Move earlier', moveB: 'Move later', add: 'Add page',
     ocrRun: 'Extract text', copy: 'Copy', copied: 'Copied', txt: 'TXT file', ocrLoad: 'Loading OCR engine…', ocrFail: 'Could not load OCR engine (internet needed first time)', camFail: 'Camera unavailable, pick an image', hint: 'Point the camera at the document',
-    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored' }
+    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', spdf: 'Searchable PDF', pdfBuild: 'Building searchable PDF…' }
 };
 const t = k => TR[cfg.lang][k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
@@ -195,6 +195,7 @@ async function renderPage(p, max, sc, nostamp) {
   if (!nostamp && p.stamps?.length) { await Promise.all(p.stamps.filter(s => s.type === 'img').map(s => loadI(s.src))); drawStamps(c, p) } return c;
 }
 async function bake(p, sc) {
+  p.pdf = null;
   const c = await renderPage(p, 2200, sc); p.res = await toBlob(c, cfg.q); p.w = c.width; p.h = c.height;
   const s = 360 / Math.max(c.width, c.height), t2 = cnv(Math.max(1, Math.round(c.width * s)), Math.max(1, Math.round(c.height * s))); t2.getContext('2d').drawImage(c, 0, 0, t2.width, t2.height); p.thumb = t2.toDataURL('image/jpeg', .7);
 }
@@ -285,7 +286,7 @@ async function makeDocx(doc) {
 const du = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b) });
 async function backupAll() {
   const dn = busy(); try {
-    const out = []; for (const d of await DB.all()) { const c = { ...d, pages: [] }; for (const p of d.pages) c.pages.push({ ...p, orig: await du(p.orig), res: await du(p.res) }); out.push(c) }
+    const out = []; for (const d of await DB.all()) { const c = { ...d, pages: [] }; for (const p of d.pages) c.pages.push({ ...p, pdf: null, orig: await du(p.orig), res: await du(p.res) }); out.push(c) }
     const f = new File([new Blob([JSON.stringify({ v: 1, docs: out })])], `scanner-backup-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' }); await shareFiles([f], 'Backup');
   } finally { dn() }
 }
@@ -326,6 +327,38 @@ async function runOCR(doc, idxs) {
   const text = out.join('\n\n').trim(); s.el.innerHTML = `<h2>${t('ocrRun')}</h2><textarea id="tx" dir="auto">${text.replace(/</g, '&lt;') || t('noText')}</textarea><div class="btns"><button class="pill o" id="cp">${t('copy')}</button><button class="pill o" id="tf">${t('txt')}</button><button class="pill" id="cl">${t('done')}</button></div>`;
   $('#cp', s.el).onclick = async () => { try { await navigator.clipboard.writeText($('#tx', s.el).value); toast(t('copied')) } catch { $('#tx', s.el).select(); document.execCommand('copy'); toast(t('copied')) } };
   $('#tf', s.el).onclick = () => download(new Blob([$('#tx', s.el).value], { type: 'text/plain;charset=utf-8' }), safe(doc.name) + '.txt'); $('#cl', s.el).onclick = s.close;
+}
+
+let plP; const loadPdfLib = () => plP || (plP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'lib/pdf-lib.min.js'; s.onload = res; s.onerror = () => { plP = null; rej() }; document.head.appendChild(s) }));
+async function searchablePDF(doc) { // OCR text layer (any language) via Tesseract's PDF renderer, merged with pdf-lib
+  const s = sheet(`<h2>${t('spdf')}</h2><div id="st">${t('ocrLoad')}</div><div class="prog"><i id="pr"></i></div>`);
+  try {
+    await Promise.all([loadTess(), loadPdfLib()]); const todo = doc.pages.map((p, i) => i).filter(i => !doc.pages[i].pdf); let cur = 0;
+    if (todo.length) {
+      const wk = await Tesseract.createWorker('ara+eng', 1, { workerPath: 'ocr/worker.min.js', corePath: 'ocr/', langPath: 'ocr/lang', workerBlobURL: false, logger: m => { if (m.status === 'recognizing text' && $('#pr', s.el)) $('#pr', s.el).style.width = ((cur + m.progress) / todo.length) * 100 + '%' } });
+      for (let k = 0; k < todo.length; k++) { cur = k; $('#st', s.el).textContent = `${t('pdfBuild')} ${k + 1} / ${todo.length}`; const p = doc.pages[todo[k]], r = await wk.recognize(p.res, { pdfTitle: doc.name }, { text: true, pdf: true }); p.text = r.data.text.trim(); p.pdf = new Blob([new Uint8Array(r.data.pdf)], { type: 'application/pdf' }) }
+      await wk.terminate(); await saveDoc(doc);
+    }
+    const out = await PDFLib.PDFDocument.create(); for (const p of doc.pages) { const src = await PDFLib.PDFDocument.load(await p.pdf.arrayBuffer()), [pg] = await out.copyPages(src, [0]); out.addPage(pg) }
+    out.setTitle(doc.name); const blob = new Blob([await out.save()], { type: 'application/pdf' }); s.close(); return blob;
+  } catch (e) { s.close(); toast(t('ocrFail')); return null }
+}
+
+/* ===== VIEWER ===== */
+function openViewer(doc, idx, back) {
+  let i = idx, sc = 1, tx = 0, ty = 0, url, ps = 1, pd = 1, sx = 0, sy = 0, last = 0; const pts = new Map();
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="vt" style="direction:ltr;unicode-bidi:isolate;text-align:center"></h1>${ibtn('edit', 've')}${ibtn('text', 'vo')}</div><div class="vw" id="vw"><img id="vi" draggable="false"></div>`, { cls: 'viewer', back, cleanup: () => url && URL.revokeObjectURL(url) });
+  const img = $('#vi', el), vw = $('#vw', el), apply = () => img.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
+  const show = () => { url && URL.revokeObjectURL(url); url = URL.createObjectURL(doc.pages[i].res); img.src = url; sc = 1; tx = ty = 0; apply(); $('#vt', el).textContent = `${i + 1} / ${doc.pages.length}` };
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 };
+  vw.onpointerdown = e => { vw.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { pd = dist(); ps = sc } else { sx = e.clientX; sy = e.clientY } };
+  vw.onpointermove = e => { const o = pts.get(e.pointerId); if (!o) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { sc = clamp(ps * dist() / pd, 1, 6); if (sc <= 1) tx = ty = 0; apply() } else if (sc > 1) { tx += e.clientX - o[0]; ty += e.clientY - o[1]; apply() } };
+  vw.onpointerup = vw.onpointercancel = e => {
+    const had = pts.size; pts.delete(e.pointerId); if (had !== 1) return; const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (sc <= 1.02 && Math.abs(dx) > 60 && Math.abs(dy) < 90) { const j = i + ((dx > 0) === (cfg.lang === 'ar') ? 1 : -1); if (j >= 0 && j < doc.pages.length) { i = j; show() } }
+    else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) { if (Date.now() - last < 300) { sc = sc > 1 ? 1 : 2.5; tx = ty = 0; apply(); last = 0 } else last = Date.now() }
+  };
+  $('#bk', el).onclick = back; $('#ve', el).onclick = () => editPage(doc, i); $('#vo', el).onclick = () => runOCR(doc, [i]); show();
 }
 
 /* ===== screens: HOME ===== */
@@ -456,21 +489,21 @@ async function openCamera({ mode = 'doc', docId = null } = {}) {
 /* ===== DOC VIEW ===== */
 async function openDoc(id) {
   const doc = await DB.get(id); if (!doc) return home(); const urls = [];
-  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="ttl">${doc.name.replace(/</g, '&lt;')}</h1>${ibtn('more', 'mo')}</div><div class="body" style="padding-bottom:90px"><div class="pages">${doc.pages.map((p, i) => { const u = URL.createObjectURL(p.res); urls.push(u); return `<div class="pg" data-i="${i}"><img src="${u}"><span class="n">${i + 1}</span></div>` }).join('')}</div></div>
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="ttl">${doc.name.replace(/</g, '&lt;')}</h1>${ibtn('more', 'mo')}</div><div class="body" style="padding-bottom:90px"><div class="pages">${doc.pages.map((p, i) => { const u = URL.createObjectURL(p.res); urls.push(u); return `<div class="pg" data-i="${i}"><img src="${u}"><span class="n">${i + 1}</span><button class="pgm" data-m>⋮</button></div>` }).join('')}</div></div>
   <div class="bar c" style="position:absolute;bottom:0;inset-inline:0"><button class="act" id="a1">${ic('cam')}${t('add')}</button><button class="act" id="a2">${ic('share')}${t('share')}</button><button class="act" id="a3">${ic('text')}${t('ocrRun')}</button><button class="act" id="a4">${ic('img')}${t('importImg')}</button></div>`, { cleanup: () => urls.forEach(URL.revokeObjectURL), back: () => home() });
   $('#bk', el).onclick = () => home();
   const rename = async () => { const n = await prompt2(t('name'), doc.name); if (n) { doc.name = n; doc.auto = false; await saveDoc(doc); $('#ttl', el).textContent = n } };
   $('#ttl', el).onclick = rename;
   const pdf = async (share, pw) => { const dn = busy(); try { const b = await makePDF(doc.pages, pw), f = new File([b], safe(doc.name) + '.pdf', { type: 'application/pdf' }); share ? await shareFiles([f], doc.name) : download(f, f.name) } finally { dn() } };
   $('#a1', el).onclick = () => openCamera({ mode: 'doc', docId: id }); $('#a2', el).onclick = () => pdf(true); $('#a3', el).onclick = () => runOCR(doc, doc.pages.map((_, i) => i)); $('#a4', el).onclick = () => importImages(id);
-  $('#mo', el).onclick = () => menu([{ ic: 'edit', label: t('rename'), fn: rename }, { ic: 'folder', label: t('folder'), fn: async () => { const n = await prompt2(t('folderQ'), doc.folder || ''); if (n !== null) { doc.folder = n; await saveDoc(doc); toast(n || '—') } } }, { ic: 'pdf', label: t('dlPdf'), fn: () => pdf(false) }, { ic: 'pdf', label: t('pdfPw'), fn: async () => { const pw = await prompt2(t('pwQ'), ''); if (pw) pdf(true, pw) } }, { ic: 'docI', label: t('word'), fn: async () => { const dn = busy(); try { await shareFiles([new File([await makeDocx(doc)], safe(doc.name) + '.docx')], doc.name) } finally { dn() } } }, { ic: 'img', label: t('imgs'), fn: () => shareFiles(doc.pages.map((p, i) => new File([p.res], `${safe(doc.name)}-${i + 1}.jpg`, { type: 'image/jpeg' })), doc.name) },
+  $('#mo', el).onclick = () => menu([{ ic: 'edit', label: t('rename'), fn: rename }, { ic: 'folder', label: t('folder'), fn: async () => { const n = await prompt2(t('folderQ'), doc.folder || ''); if (n !== null) { doc.folder = n; await saveDoc(doc); toast(n || '—') } } }, { ic: 'pdf', label: t('dlPdf'), fn: () => pdf(false) }, { ic: 'pdf', label: t('spdf'), fn: async () => { const b = await searchablePDF(doc); if (b) await shareFiles([new File([b], safe(doc.name) + '.pdf', { type: 'application/pdf' })], doc.name) } }, { ic: 'pdf', label: t('pdfPw'), fn: async () => { const pw = await prompt2(t('pwQ'), ''); if (pw) pdf(true, pw) } }, { ic: 'docI', label: t('word'), fn: async () => { const dn = busy(); try { await shareFiles([new File([await makeDocx(doc)], safe(doc.name) + '.docx')], doc.name) } finally { dn() } } }, { ic: 'img', label: t('imgs'), fn: () => shareFiles(doc.pages.map((p, i) => new File([p.res], `${safe(doc.name)}-${i + 1}.jpg`, { type: 'image/jpeg' })), doc.name) },
   { ic: 'trash', label: t('del'), d: 1, fn: async () => { if (await confirm2(t('delQ'))) { await softDel(id); toast(t('moved')); home() } } }]);
-  $$('.pg', el).forEach(pg => pg.onclick = () => {
+  $$('.pg', el).forEach(pg => { pg.onclick = e => { if (!e.target.closest('[data-m]')) openViewer(doc, +pg.dataset.i, () => openDoc(id)) }; $('[data-m]', pg).onclick = () => {
     const i = +pg.dataset.i, mv = async d => { const j = i + d; if (j < 0 || j >= doc.pages.length) return; [doc.pages[i], doc.pages[j]] = [doc.pages[j], doc.pages[i]]; await saveDoc(doc); openDoc(id) };
     menu([{ ic: 'edit', label: t('edit'), fn: () => editPage(doc, i) }, { ic: 'rot', label: t('rotate'), fn: async () => { const dn = busy(); const p = doc.pages[i]; p.rot = ((p.rot || 0) + 90) % 360; await bake(p); await saveDoc(doc); dn(); openDoc(id) } },
     { ic: 'text', label: t('ocrRun'), fn: () => runOCR(doc, [i]) }, { ic: 'up', label: t('moveA'), fn: () => mv(-1) }, { ic: 'down', label: t('moveB'), fn: () => mv(1) },
     { ic: 'trash', label: t('del'), d: 1, fn: async () => { doc.pages.splice(i, 1); if (!doc.pages.length) { await DB.del(id); home() } else { await saveDoc(doc); openDoc(id) } } }]);
-  });
+  }; });
 }
 
 /* ===== EDITOR (filters) ===== */
