@@ -178,3 +178,11 @@ svg{flex:none}
 
 html[dir=ltr] .flip{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.vf .beam{top:44%}}
+
+:root{--dir:1}html[dir=rtl]{--dir:-1}
+.screen.fwd{animation:nfwd .28s cubic-bezier(.2,.8,.2,1)}
+.screen.bck{animation:nbck .24s cubic-bezier(.2,.8,.2,1)}
+.screen.up{animation:nup .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes nfwd{from{opacity:0;transform:translateX(calc(var(--dir)*32px))}}
+@keyframes nbck{from{opacity:0;transform:translateX(calc(var(--dir)*-32px))}}
+@keyframes nup{from{opacity:0;transform:translateY(48px)}}

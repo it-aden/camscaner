@@ -4,7 +4,7 @@ const out = path.join(__dirname, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'ocr/lang'), { recursive: true });
 const cp = (from, to) => fs.cpSync(path.join(__dirname, from), path.join(out, to), { recursive: true });
-['index.html', 'style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icons'].forEach(f => cp(f, f));
+['index.html', 'style.css', 'app.js', 'imgcore.js', 'imgworker.js', 'sw.js', 'manifest.webmanifest', 'icons'].forEach(f => cp(f, f));
 const nm = 'node_modules/';
 cp(nm + 'tesseract.js/dist/tesseract.min.js', 'ocr/tesseract.min.js');
 cp(nm + 'tesseract.js/dist/worker.min.js', 'ocr/worker.min.js');

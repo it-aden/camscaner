@@ -7,9 +7,7 @@ const cfg = Object.assign({ sort: 'date', lang: 'ar', pdf: 'a4', q: 0.85, filter
 const saveCfg = () => LS.set('cfg', cfg);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const cnv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
 const toBlob = (c, q = .9) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
-const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ===== i18n ===== */
@@ -48,22 +46,28 @@ const ic = n => `<svg viewBox="0 0 24 24">${P[n]}</svg>`;
 const ibtn = (n, id, extra = '') => `<button class="ib ${extra}" id="${id}">${ic(n)}</button>`;
 
 /* ===== storage ===== */
+const metaOf = d => ({ id: d.id, name: d.name, folder: d.folder || '', created: d.created, updated: d.updated, deleted: d.deleted || 0, thumb: d.thumb || d.pages[0]?.thumb || '', count: d.pages.length, text: d.pages.map(p => p.text || '').join(' ').toLowerCase().slice(0, 20000) });
 const DB = {
   db: null,
-  open() { return new Promise((res, rej) => { const r = indexedDB.open('scanner', 1); r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'id' }); r.onsuccess = () => { this.db = r.result; res() }; r.onerror = () => rej(r.error) }) },
-  st(m) { return this.db.transaction('docs', m).objectStore('docs') },
+  open() { return new Promise((res, rej) => { const r = indexedDB.open('scanner', 2); r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('docs')) d.createObjectStore('docs', { keyPath: 'id' }); if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', { keyPath: 'id' }) }; r.onsuccess = () => { this.db = r.result; this.migrate().then(res, rej) }; r.onerror = () => rej(r.error) }) },
+  st(n, m) { return this.db.transaction(n, m).objectStore(n) },
   rq(r) { return new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error) }) },
-  all() { return this.rq(this.st('readonly').getAll()) }, get(id) { return this.rq(this.st('readonly').get(id)) },
-  put(d) { return this.rq(this.st('readwrite').put(d)) }, del(id) { return this.rq(this.st('readwrite').delete(id)) }, clear() { return this.rq(this.st('readwrite').clear()) }
+  tx(fn) { const t = this.db.transaction(['docs', 'meta'], 'readwrite'); fn(t.objectStore('docs'), t.objectStore('meta')); return new Promise((res, rej) => { t.oncomplete = res; t.onerror = t.onabort = () => rej(t.error) }) },
+  all() { return this.rq(this.st('docs', 'readonly').getAll()) }, allMeta() { return this.rq(this.st('meta', 'readonly').getAll()) }, get(id) { return this.rq(this.st('docs', 'readonly').get(id)) },
+  put(d) { return this.tx((a, m) => { a.put(d); m.put(metaOf(d)) }) }, del(id) { return this.tx((a, m) => { a.delete(id); m.delete(id) }) }, clear() { return this.tx((a, m) => { a.clear(); m.clear() }) },
+  async migrate() { if (await this.rq(this.st('meta', 'readonly').count())) return; for (const d of await this.all()) await this.tx((a, m) => m.put(metaOf(d))) }
 };
+async function saveDoc(d) { d.updated = Date.now(); d.thumb = d.pages[0]?.thumb || ''; await DB.put(d) }
 async function softDel(id) { const d = await DB.get(id); if (d) { d.deleted = Date.now(); await DB.put(d) } }
 async function saveDoc(d) { d.updated = Date.now(); d.thumb = d.pages[0]?.thumb || ''; await DB.put(d) }
 
 /* ===== UI plumbing ===== */
 const app = $('#app'); let cleanupFn = null, backFn = null;
-function mount(html, { cls = '', cleanup = null, back = null } = {}) {
+let curLv = 0;
+function mount(html, { cls = '', cleanup = null, back = null, lv = 1 } = {}) {
+  const up = lv === 'up', L = up ? 3 : lv, dir = up ? 'up' : L > curLv ? 'fwd' : L < curLv ? 'bck' : ''; curLv = L;
   if (cleanupFn) { try { cleanupFn() } catch { } } cleanupFn = cleanup; backFn = back;
-  app.innerHTML = ''; const el = document.createElement('div'); el.className = 'screen ' + cls; el.innerHTML = html; app.appendChild(el);
+  app.innerHTML = ''; const el = document.createElement('div'); el.className = 'screen ' + cls + ' ' + dir; el.innerHTML = html; app.appendChild(el);
   history.pushState({}, ''); return el;
 }
 addEventListener('popstate', () => { if (backFn) backFn() });
@@ -127,66 +131,19 @@ function detect(src, sw, sh) { // returns normalized [TL,TR,BR,BL] or null
   return result;
 }
 
-function solveH(dst, src) {
-  const A = [], bb = [];
-  for (let i = 0; i < 4; i++) { const [x, y] = dst[i], [u, v] = src[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); bb.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); bb.push(v) }
-  for (let i = 0; i < 8; i++) A[i].push(bb[i]);
-  for (let i = 0; i < 8; i++) {
-    let p = i; for (let r = i + 1; r < 8; r++)if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; [A[i], A[p]] = [A[p], A[i]];
-    for (let r = 0; r < 8; r++) { if (r === i) continue; const f = A[r][i] / A[i][i]; for (let c = i; c < 9; c++)A[r][c] -= f * A[i][c] }
+let W = null; try { if (typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined') W = new Worker('imgworker.js') } catch { W = null }
+const waits = new Map(), sids = new WeakMap(); let jid = 0, sidN = 0;
+if (W) { W.onmessage = e => { const m = e.data, k = m.t === 'loaded' ? 'L' + m.sid : m.id, w = waits.get(k); if (w) { waits.delete(k); w(m) } }; W.onerror = () => { W = null; waits.forEach(w => w({ error: 1 })); waits.clear() } }
+const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r({ error: 'timeout' }), ms))]);
+async function renderBase(p, max, sc) {
+  for (let tries = 0; W && tries < 2; tries++) {
+    let sid = sids.get(sc);
+    if (!sid) { sid = ++sidN; sids.set(sc, sid); const bmp = await createImageBitmap(sc); W.postMessage({ t: 'load', sid, bmp }, [bmp]) }
+    const id = ++jid, m = await withTimeout(new Promise(r => { waits.set(id, r); W && W.postMessage({ t: 'render', id, sid, corners: p.corners, max, rot: p.rot || 0, filter: p.filter, br: p.bright || 0, ct: p.contrast || 0 }) }), 30000);
+    if (m.missing) { sids.delete(sc); continue } if (m.error || !m.bmp) break;
+    const c = cnv(m.bmp.width, m.bmp.height); c.getContext('2d').drawImage(m.bmp, 0, 0); m.bmp.close(); return c;
   }
-  return A.map((r, i) => r[8] / r[i]);
-}
-function warp(sc, q, maxS) {
-  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  let w = (dist(q[0], q[1]) + dist(q[3], q[2])) / 2, h = (dist(q[0], q[3]) + dist(q[1], q[2])) / 2;
-  const s = Math.min(1, maxS / Math.max(w, h)); w = Math.max(8, Math.round(w * s)); h = Math.max(8, Math.round(h * s));
-  const H = solveH([[0, 0], [w, 0], [w, h], [0, h]], q), sw = sc.width, sh = sc.height;
-  const sd = sc.getContext('2d').getImageData(0, 0, sw, sh).data, out = cnv(w, h), ox = out.getContext('2d'), od = ox.createImageData(w, h), o = od.data;
-  for (let y = 0; y < h; y++)for (let x = 0; x < w; x++) {
-    const z = H[6] * x + H[7] * y + 1, u = (H[0] * x + H[1] * y + H[2]) / z, v = (H[3] * x + H[4] * y + H[5]) / z, p = (y * w + x) * 4;
-    const x0 = Math.floor(u), y0 = Math.floor(v); if (x0 < 0 || y0 < 0 || x0 >= sw - 1 || y0 >= sh - 1) { o[p] = o[p + 1] = o[p + 2] = 255; o[p + 3] = 255; continue }
-    const fx = u - x0, fy = v - y0, i = (y0 * sw + x0) * 4, j = i + sw * 4;
-    for (let k = 0; k < 3; k++)o[p + k] = (sd[i + k] * (1 - fx) + sd[i + 4 + k] * fx) * (1 - fy) + (sd[j + k] * (1 - fx) + sd[j + 4 + k] * fx) * fy;
-    o[p + 3] = 255;
-  }
-  ox.putImageData(od, 0, 0); return out;
-}
-function rotC(c, deg) {
-  const r = ((deg % 360) + 360) % 360; if (!r) return c; const sw = r === 90 || r === 270, o = cnv(sw ? c.height : c.width, sw ? c.width : c.height), x = o.getContext('2d');
-  x.translate(o.width / 2, o.height / 2); x.rotate(r * Math.PI / 180); x.drawImage(c, -c.width / 2, -c.height / 2); return o;
-}
-function bgOf(c) {
-  const w = c.width, h = c.height, sw = Math.max(8, Math.round(w / 12)), sh = Math.max(8, Math.round(h / 12)), sm = cnv(sw, sh), sx = sm.getContext('2d', { willReadFrequently: true });
-  sx.drawImage(c, 0, 0, sw, sh); const im = sx.getImageData(0, 0, sw, sh); let d = im.data;
-  for (let pass = 0; pass < 3; pass++) {
-    const nd = new Uint8ClampedArray(d.length);
-    for (let y = 0; y < sh; y++)for (let x = 0; x < sw; x++)for (let k = 0; k < 3; k++) { let m = 0; for (let dy = -1; dy <= 1; dy++)for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < sw && Y < sh) { const v = d[(Y * sw + X) * 4 + k]; if (v > m) m = v } } nd[(y * sw + x) * 4 + k] = m; nd[(y * sw + x) * 4 + 3] = 255 }
-    d = nd;
-  }
-  im.data.set(d); sx.putImageData(im, 0, 0);
-  const big = cnv(w, h), bx = big.getContext('2d', { willReadFrequently: true }); bx.imageSmoothingQuality = 'high'; bx.drawImage(sm, 0, 0, w, h); return bx.getImageData(0, 0, w, h).data;
-}
-function sharpen(c, amt = .7) {
-  const x = c.getContext('2d', { willReadFrequently: true }), w = c.width, h = c.height, im = x.getImageData(0, 0, w, h), d = im.data, o = new Uint8ClampedArray(d);
-  for (let y = 1; y < h - 1; y++)for (let xx = 1; xx < w - 1; xx++) { const p = (y * w + xx) * 4; for (let k = 0; k < 3; k++) { const q = p + k; o[q] = d[q] + amt * (4 * d[q] - d[q - 4] - d[q + 4] - d[q - w * 4] - d[q + w * 4]) } }
-  im.data.set(o); x.putImageData(im, 0, 0);
-}
-function applyFilter(c, f0, br = 0, ct = 0) {
-  const f = f0 === 'sharp' ? 'magic' : f0; if (f0 === 'sharp') applyFilter2(c, f, br, ct), sharpen(c); else applyFilter2(c, f, br, ct);
-}
-function applyFilter2(c, f, br = 0, ct = 0) {
-  const x = c.getContext('2d', { willReadFrequently: true }), im = x.getImageData(0, 0, c.width, c.height), d = im.data, n = c.width * c.height;
-  const bg = f === 'orig' ? null : bgOf(c), cf = 1 + ct / 100, bo = br * 2.55;
-  for (let i = 0; i < n; i++) {
-    const p = i * 4; let r = d[p], g = d[p + 1], b = d[p + 2];
-    if (bg) { r = Math.min(255, r * 255 / Math.max(bg[p], 1)); g = Math.min(255, g * 255 / Math.max(bg[p + 1], 1)); b = Math.min(255, b * 255 / Math.max(bg[p + 2], 1)) }
-    if (f === 'magic') { r = (r - 30) * 1.3; g = (g - 30) * 1.3; b = (b - 30) * 1.3 }
-    else if (f === 'gray' || f === 'bw') { let l = .299 * r + .587 * g + .114 * b; if (f === 'bw') l = (l - 135) * 255 / 50; else l = (l - 30) * 1.3; r = g = b = l }
-    if (cf !== 1 || bo) { r = (r - 128) * cf + 128 + bo; g = (g - 128) * cf + 128 + bo; b = (b - 128) * cf + 128 + bo }
-    d[p] = r; d[p + 1] = g; d[p + 2] = b; // Uint8ClampedArray clamps
-  }
-  x.putImageData(im, 0, 0);
+  return coreRender(sc, p.corners.map(([x, y]) => [x * sc.width, y * sc.height]), max, p.rot || 0, p.filter, p.bright || 0, p.contrast || 0);
 }
 const STI = new Map(), loadI = src => STI.has(src) ? Promise.resolve(STI.get(src)) : new Promise(r => { const i = new Image(); i.onload = () => { STI.set(src, i); r(i) }; i.src = src });
 function drawStamps(c, p) {
@@ -199,8 +156,7 @@ function drawStamps(c, p) {
   }
 }
 async function renderPage(p, max, sc, nostamp) {
-  sc = sc || await srcCanvas(p.orig); const q = p.corners.map(([x, y]) => [x * sc.width, y * sc.height]);
-  let c = warp(sc, q, max); if (p.rot) c = rotC(c, p.rot); applyFilter(c, p.filter, p.bright, p.contrast);
+  sc = sc || await srcCanvas(p.orig); const c = await renderBase(p, max, sc);
   if (!nostamp && p.stamps?.length) { await Promise.all(p.stamps.filter(s => s.type === 'img').map(s => loadI(s.src))); drawStamps(c, p) } return c;
 }
 async function bake(p, sc) {
@@ -356,7 +312,7 @@ async function searchablePDF(doc) { // OCR text layer (any language) via Tessera
 /* ===== VIEWER ===== */
 function openViewer(doc, idx, back) {
   let i = idx, sc = 1, tx = 0, ty = 0, url, ps = 1, pd = 1, sx = 0, sy = 0, last = 0; const pts = new Map();
-  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="vt" style="direction:ltr;unicode-bidi:isolate;text-align:center"></h1>${ibtn('edit', 've')}${ibtn('text', 'vo')}</div><div class="vw" id="vw"><img id="vi" draggable="false"></div>`, { cls: 'viewer', back, cleanup: () => url && URL.revokeObjectURL(url) });
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="vt" style="direction:ltr;unicode-bidi:isolate;text-align:center"></h1>${ibtn('edit', 've')}${ibtn('text', 'vo')}</div><div class="vw" id="vw"><img id="vi" draggable="false"></div>`, { lv: 2, cls: 'viewer', back, cleanup: () => url && URL.revokeObjectURL(url) });
   const img = $('#vi', el), vw = $('#vw', el), apply = () => img.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
   const show = () => { url && URL.revokeObjectURL(url); url = URL.createObjectURL(doc.pages[i].res); img.src = url; sc = 1; tx = ty = 0; apply(); $('#vt', el).textContent = `${i + 1} / ${doc.pages.length}` };
   const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 };
@@ -387,20 +343,20 @@ async function importPdf() {
 /* ===== screens: HOME ===== */
 const S = { tab: 'docs', docs: [], q: '', sel: null, folder: '' };
 async function home(tab) {
-  if (tab) S.tab = tab; const all = await DB.all(), now = Date.now(); for (const d of all) if (d.deleted && now - d.deleted > 30 * 864e5) await DB.del(d.id); S.docs = all.filter(d => !d.deleted).sort((a, b) => cfg.sort === 'name' ? a.name.localeCompare(b.name) : b.updated - a.updated); S.sel = null; drawHome();
+  if (tab) S.tab = tab; const all = await DB.allMeta(), now = Date.now(); for (const d of all) if (d.deleted && now - d.deleted > 30 * 864e5) await DB.del(d.id); S.docs = all.filter(d => !d.deleted).sort((a, b) => cfg.sort === 'name' ? a.name.localeCompare(b.name) : b.updated - a.updated); S.sel = null; drawHome();
 }
 function fmtDate(ts) { return new Date(ts).toLocaleDateString(cfg.lang === 'ar' ? 'ar' : 'en', { year: 'numeric', month: 'short', day: 'numeric' }) }
 function drawHome() {
   const sel = S.sel, hdr = sel ? `${ibtn('close', 'x')}<h1>${sel.size} ${t('selN')}</h1>${ibtn('merge', 'mg')}${ibtn('trash', 'dl')}` : `<h1>${t(S.tab)}</h1>${S.tab === 'docs' ? ibtn(cfg.view === 'grid' ? 'list' : 'grid', 'vw') + ibtn('check', 'sl') : ''}`;
   const tb = (k, n) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${ic(n)}${t(k)}</button>`;
   const tabs = `<nav class="dock">${tb('docs', 'home')}${tb('folders', 'folder')}<button class="scan" id="fab" aria-label="${t('scanDoc')}">${ic('scan')}</button>${tb('tools', 'tools')}${tb('me', 'user')}</nav>`;
-  const el = mount(`<div class="hdr ${sel ? '' : 'big'}">${hdr}</div><div class="body" id="bd"></div>${tabs}`, { back: () => { if (S.sel) { S.sel = null; drawHome() } else if (S.tab !== 'docs') { S.tab = 'docs'; drawHome() } } });
+  const el = mount(`<div class="hdr ${sel ? '' : 'big'}">${hdr}</div><div class="body" id="bd"></div>${tabs}`, { lv: 0, back: () => { if (S.sel) { S.sel = null; drawHome() } else if (S.tab !== 'docs') { S.tab = 'docs'; drawHome() } } });
   $$('.tab', el).forEach(b => b.onclick = () => { S.tab = b.dataset.t; S.sel = null; drawHome() }); $('#fab', el).onclick = () => openCamera({ mode: 'doc' });
   if ($('#vw', el)) $('#vw', el).onclick = () => { cfg.view = cfg.view === 'grid' ? 'list' : 'grid'; saveCfg(); drawHome() };
   if ($('#sl', el)) $('#sl', el).onclick = () => { S.sel = new Set(); drawHome() };
   if ($('#x', el)) $('#x', el).onclick = () => { S.sel = null; drawHome() };
   if ($('#dl', el)) $('#dl', el).onclick = async () => { if (!sel.size || !await confirm2(t('delQ'))) return; for (const id of sel) await softDel(id); toast(t('moved')); home() };
-  if ($('#mg', el)) $('#mg', el).onclick = async () => { if (sel.size < 2) return; const ds = S.docs.filter(d => sel.has(d.id)), m = { id: uid(), name: ds[0].name + ' +', created: Date.now(), pages: ds.flatMap(d => d.pages) }; await saveDoc(m); toast(t('mergeDone')); home() };
+  if ($('#mg', el)) $('#mg', el).onclick = async () => { if (sel.size < 2) return; const ds = await Promise.all([...sel].map(i => DB.get(i))), m = { id: uid(), name: ds[0].name + ' +', created: Date.now(), pages: ds.flatMap(d => d.pages) }; await saveDoc(m); toast(t('mergeDone')); home() };
   const bd = $('#bd', el);
   if (S.tab === 'docs') homeDocs(bd); else if (S.tab === 'folders') homeFolders(bd); else if (S.tab === 'tools') homeTools(bd); else homeSettings(bd);
   $('.dock', el).style.display = sel ? 'none' : '';
@@ -408,9 +364,9 @@ function drawHome() {
 function homeDocs(bd) {
   bd.innerHTML = `<div class="search">${ic('search')}<input id="q" placeholder="${t('search')}" value="${S.q.replace(/"/g, '&quot;')}"></div><div class="chips">${[''].concat([...new Set(S.docs.map(d => d.folder).filter(Boolean))]).map(f => `<button class="chip ${S.folder === f ? 'on' : ''}" data-f="${f.replace(/"/g, '&quot;')}">${f || t('all')}</button>`).join('')}</div><div id="gl"></div>`; $$('.chip', bd).forEach(c => c.onclick = () => { S.folder = c.dataset.f; drawHome() });
   const draw = () => {
-    const q = S.q.toLowerCase(), ds = S.docs.filter(d => (!S.folder || d.folder === S.folder) && (!q || d.name.toLowerCase().includes(q) || d.pages.some(p => (p.text || '').toLowerCase().includes(q)))), gl = $('#gl', bd);
+    const q = S.q.toLowerCase(), ds = S.docs.filter(d => (!S.folder || d.folder === S.folder) && (!q || d.name.toLowerCase().includes(q) || d.text.includes(q))), gl = $('#gl', bd);
     if (!ds.length) { gl.innerHTML = `<div class="empty"><svg class="eill" viewBox="0 0 128 128" fill="none"><rect x="30" y="16" width="68" height="92" rx="10" fill="var(--card)" stroke="var(--bd)" stroke-width="2"/><rect x="42" y="34" width="44" height="6" rx="3" fill="var(--pt)"/><rect x="42" y="48" width="44" height="6" rx="3" fill="var(--pt)"/><rect x="42" y="62" width="28" height="6" rx="3" fill="var(--pt)"/><rect x="18" y="80" width="92" height="5" rx="2.5" fill="#FFB020"/></svg><h2>${t('emptyT')}</h2><p>${t('emptyP')}</p><button class="pill" id="e1">${t('scanDoc')}</button></div>`; $('#e1', gl).onclick = () => openCamera({ mode: 'doc' }); return }
-    gl.innerHTML = `<div class="grid ${cfg.view}">` + ds.map(d => `<div class="card ${S.sel && S.sel.has(d.id) ? 'sel' : ''}" data-id="${d.id}"><div class="th" style="background-image:url(${d.thumb})"></div><span class="badge">${d.pages.length}</span>${S.sel ? `<span class="chk">${S.sel.has(d.id) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : ''}<div class="meta"><div class="nm">${d.name.replace(/</g, '&lt;')}</div><div class="sub">${fmtDate(d.updated)}</div></div></div>`).join('') + '</div>';
+    gl.innerHTML = `<div class="grid ${cfg.view}">` + ds.map(d => `<div class="card ${S.sel && S.sel.has(d.id) ? 'sel' : ''}" data-id="${d.id}"><div class="th" style="background-image:url(${d.thumb})"></div><span class="badge">${d.count}</span>${S.sel ? `<span class="chk">${S.sel.has(d.id) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : ''}<div class="meta"><div class="nm">${d.name.replace(/</g, '&lt;')}</div><div class="sub">${fmtDate(d.updated)}</div></div></div>`).join('') + '</div>';
     $$('.card', gl).forEach(c => {
       let tm, lp = false; const id = c.dataset.id;
       c.onpointerdown = () => { lp = false; tm = setTimeout(() => { lp = true; if (!S.sel) { S.sel = new Set([id]); drawHome() } }, 550) }; c.onpointerup = c.onpointerleave = c.onpointercancel = () => clearTimeout(tm);
@@ -467,7 +423,7 @@ async function openCamera({ mode = 'doc', docId = null } = {}) {
   <div class="top">${ibtn('close', 'cx')}<span><button class="ib" id="au" title="${t('autoCap')}">${ic('auto')}</button><button class="ib" id="fl">${ic('flash')}</button></span></div>
   <div class="hint"><span id="hn">${mode === 'id' ? t('idFront') : t('hint')}</span></div>
   <div class="bot"><div class="modes">${[['doc', t('doc')], ['id', t('id')], ['ocr', t('ocr')]].map(([k, l]) => `<button data-m="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('')}</div>
-  <div class="shut"><button class="thumbc" id="gal">${ic('img')}</button><button class="shutter" id="sh"><i></i></button><button class="thumbc" id="th" style="visibility:hidden"><b id="ct">0</b></button></div></div>`, { cls: 'cam', cleanup: stop, back: close });
+  <div class="shut"><button class="thumbc" id="gal">${ic('img')}</button><button class="shutter" id="sh"><i></i></button><button class="thumbc" id="th" style="visibility:hidden"><b id="ct">0</b></button></div></div>`, { lv: 'up', cls: 'cam', cleanup: stop, back: close });
   const v = $('video', el), ov = $('canvas.ov', el), th = $('#th', el);
   $('#cx', el).onclick = close; const ab = $('#au', el); ab.style.background = autoOn ? 'var(--p)' : ''; ab.onclick = () => { autoOn = !autoOn; LS.set('auto', autoOn); ab.style.background = autoOn ? 'var(--p)' : ''; toast(t('autoCap') + (autoOn ? ' ✓' : ' ✕')) };
   $$('.modes button', el).forEach(b => b.onclick = () => { mode = b.dataset.m; idStage = 0; $$('.modes button', el).forEach(x => x.classList.toggle('on', x === b)); $('#hn', el).textContent = mode === 'id' ? t('idFront') : t('hint') });
@@ -521,7 +477,7 @@ let PSEL = null;
 async function openDoc(id, keepSel) {
   if (!keepSel) PSEL = null; const doc = await DB.get(id); if (!doc) return home(); const urls = [];
   const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="ttl">${doc.name.replace(/</g, '&lt;')}</h1>${ibtn('more', 'mo')}</div><div class="body" style="padding-bottom:90px"><div class="pages">${doc.pages.map((p, i) => { const u = URL.createObjectURL(p.res); urls.push(u); return `<div class="pg ${PSEL && PSEL.has(i) ? 'sel' : ''}" data-i="${i}"><img src="${u}"><span class="n">${i + 1}</span>${PSEL ? `<span class="chk">${PSEL.has(i) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : '<button class="pgm" data-m>⋮</button>'}</div>` }).join('')}</div></div>
-  <div class="bar c" style="position:absolute;bottom:0;inset-inline:0"><button class="act" id="a1">${ic('cam')}${t('add')}</button><button class="act" id="a2">${ic('share')}${t('share')}</button><button class="act" id="a3">${ic('text')}${t('ocrRun')}</button><button class="act" id="a4">${ic('img')}${t('importImg')}</button></div>`, { cleanup: () => urls.forEach(URL.revokeObjectURL), back: () => home() });
+  <div class="bar c" style="position:absolute;bottom:0;inset-inline:0"><button class="act" id="a1">${ic('cam')}${t('add')}</button><button class="act" id="a2">${ic('share')}${t('share')}</button><button class="act" id="a3">${ic('text')}${t('ocrRun')}</button><button class="act" id="a4">${ic('img')}${t('importImg')}</button></div>`, { lv: 1, cleanup: () => urls.forEach(URL.revokeObjectURL), back: () => home() });
   $('#bk', el).onclick = () => home();
   const rename = async () => { const n = await prompt2(t('name'), doc.name); if (n) { doc.name = n; doc.auto = false; await saveDoc(doc); $('#ttl', el).textContent = n } };
   $('#ttl', el).onclick = rename;
@@ -550,11 +506,12 @@ async function editPage(doc, idx, st) {
   const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('edit')}</h1><button class="pill sm" id="sv">${t('save')}</button></div><div class="stage" id="stg"><canvas id="pv"></canvas></div>
   <div class="sliders"><label>${t('bright')}<input type="range" id="br" min="-50" max="50" value="${p.bright || 0}"></label><label>${t('contrast')}<input type="range" id="ct" min="-50" max="50" value="${p.contrast || 0}"></label></div>
   <div class="bar" id="fb">${F.map(f => `<button class="act ${f === p.filter ? 'on' : ''}" data-f="${f}"><span class="fth" data-f="${f}"></span>${t(f)}</button>`).join('')}</div>
-  <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div><div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button><button class="act" id="er">${ic('close')}${t('erase')}</button></div>`, { back });
+  <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div><div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button><button class="act" id="er">${ic('close')}${t('erase')}</button></div>`, { lv: 2, back });
   const pv = $('#pv', el); let tk = 0;
   p.stamps = p.stamps ? p.stamps.map(s => ({ ...s })) : []; let baseC = null, sel = -1, last = -1;
   const paint = () => { if (!baseC) return; pv.width = baseC.width; pv.height = baseC.height; pv.getContext('2d').drawImage(baseC, 0, 0); drawStamps(pv, p); $('#sb', el).style.display = p.stamps.length ? '' : 'none' };
-  const draw = async () => { const k = ++tk, c = await renderPage(p, 1100, sc, true); if (k !== tk) return; baseC = c; paint() };
+  let drawing = false, again = false;
+  const draw = async () => { if (drawing) { again = true; return } drawing = true; do { again = false; baseC = await renderPage(p, 1100, sc, true); paint() } while (again); drawing = false };
   const addStamp = async s => { if (s.src) await loadI(s.src); p.stamps.push(s); last = p.stamps.length - 1; paint() };
   const np = e => { const r = pv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r] };
   let dm = null, stroke = false; const setDm = m => { dm = dm === m ? null : m; $('#dw', el).classList.toggle('on', dm === 'pen'); $('#hl', el).classList.toggle('on', dm === 'hl'); $('#er', el).classList.toggle('on', dm === 'er') };
@@ -589,8 +546,8 @@ function signPad(done) {
 
 /* ===== TRASH / PIN ===== */
 async function trashScreen() {
-  const ds = (await DB.all()).filter(d => d.deleted).sort((a, b) => b.deleted - a.deleted);
-  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('trash')}</h1></div><div class="body">${ds.length ? ds.map(d => `<div class="row" data-id="${d.id}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.name.replace(/</g, '&lt;')}</span><button class="act" data-r>${ic('up')}${t('restore')}</button><button class="act" data-x style="color:var(--red)">${ic('trash')}${t('delForever')}</button></div>`).join('') : `<div class="empty">${ic('trash')}<div>${t('trashEmpty')}</div></div>`}</div>`, { back: () => home('me') });
+  const ds = (await DB.allMeta()).filter(d => d.deleted).sort((a, b) => b.deleted - a.deleted);
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('trash')}</h1></div><div class="body">${ds.length ? ds.map(d => `<div class="row" data-id="${d.id}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.name.replace(/</g, '&lt;')}</span><button class="act" data-r>${ic('up')}${t('restore')}</button><button class="act" data-x style="color:var(--red)">${ic('trash')}${t('delForever')}</button></div>`).join('') : `<div class="empty">${ic('trash')}<div>${t('trashEmpty')}</div></div>`}</div>`, { lv: 1, back: () => home('me') });
   $('#bk', el).onclick = () => home('me');
   $$('.row', el).forEach(r => { const id = r.dataset.id; $('[data-r]', r).onclick = async () => { const d = await DB.get(id); delete d.deleted; await DB.put(d); trashScreen() }; $('[data-x]', r).onclick = async () => { if (await confirm2(t('delQ'))) { await DB.del(id); trashScreen() } } });
 }
@@ -621,7 +578,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) hideT
 async function qrScreen() {
   if (!('BarcodeDetector' in window)) { toast(t('qrNo')); return }
   let stream, timer, shown = false; const stop = () => { clearInterval(timer); stream && stream.getTracks().forEach(t => t.stop()) }, close = () => home();
-  const el = mount(`<video playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><div class="top" style="position:absolute;top:0;inset-inline:0;padding:calc(8px + var(--st)) 10px;z-index:2">${ibtn('close', 'cx')}</div>`, { cls: 'cam', cleanup: stop, back: close }); $('#cx', el).onclick = close;
+  const el = mount(`<video playsinline muted autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><div class="top" style="position:absolute;top:0;inset-inline:0;padding:calc(8px + var(--st)) 10px;z-index:2">${ibtn('close', 'cx')}</div>`, { lv: 'up', cls: 'cam', cleanup: stop, back: close }); $('#cx', el).onclick = close;
   const v = $('video', el), bd = new BarcodeDetector();
   try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); v.srcObject = stream; await v.play() } catch { toast(t('camFail')); return }
   timer = setInterval(async () => { if (shown || !v.videoWidth) return; const r = await bd.detect(v).catch(() => []); if (!r.length) return; shown = true; const val = r[0].rawValue, isU = /^https?:\/\//i.test(val);
@@ -632,7 +589,7 @@ async function qrScreen() {
 /* ===== CROP ===== */
 async function cropScreen(sc, corners, onDone, onCancel) {
   let pts = corners.map(c => [...c]); const el = mount(`<div class="hdr">${ibtn('close', 'cx')}<h1>${t('crop')}</h1>${ibtn('check', 'ok')}</div><div class="stage" id="stg"><canvas class="h" id="cv" style="max-width:none;max-height:none;width:100%;height:100%"></canvas></div>
-  <div class="bar c"><button class="act" id="au">${ic('auto')}${t('auto')}</button><button class="act" id="fu">${ic('full')}${t('full')}</button></div>`, { back: onCancel, cleanup: () => removeEventListener('resize', layout) });
+  <div class="bar c"><button class="act" id="au">${ic('auto')}${t('auto')}</button><button class="act" id="fu">${ic('full')}${t('full')}</button></div>`, { lv: 3, back: onCancel, cleanup: () => removeEventListener('resize', layout) });
   const cv = $('#cv', el), stg = $('#stg', el), dpr = devicePixelRatio || 1; let R, drag = -1;
   const layout = () => { const w = stg.clientWidth, h = stg.clientHeight; cv.width = w * dpr; cv.height = h * dpr; const m = 28, s = Math.min((w - 2 * m) / sc.width, (h - 2 * m) / sc.height); R = { s, x: (w - sc.width * s) / 2, y: (h - sc.height * s) / 2 }; draw() };
   const toS = ([a, b]) => [R.x + a * sc.width * R.s, R.y + b * sc.height * R.s];
