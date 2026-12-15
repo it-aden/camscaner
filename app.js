@@ -19,14 +19,14 @@ const TR = {
     magic: 'تلقائي', orig: 'الأصل', bw: 'أبيض وأسود', gray: 'رمادي', light: 'إضاءة', crop: 'قص', rotate: 'تدوير', save: 'حفظ', cancel: 'إلغاء', done: 'تم', auto: 'تلقائي', full: 'كامل',
     bright: 'السطوع', contrast: 'التباين', rename: 'إعادة تسمية', del: 'حذف', delQ: 'حذف نهائياً؟', share: 'مشاركة PDF', dlPdf: 'تنزيل PDF', imgs: 'مشاركة كصور', edit: 'تعديل', moveA: 'تقديم', moveB: 'تأخير', add: 'إضافة صفحة',
     ocrRun: 'استخراج النص', copy: 'نسخ', copied: 'تم النسخ', txt: 'ملف TXT', ocrLoad: 'جارٍ تحميل محرك النص…', ocrFail: 'تعذر تحميل محرك النص (يلزم إنترنت لأول مرة)', camFail: 'تعذر فتح الكاميرا، اختر صورة', hint: 'وجّه الكاميرا نحو المستند',
-    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص' },
+    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة' },
   en: { app: 'Doc Scanner', docs: 'Documents', tools: 'Tools', me: 'Settings', search: 'Search documents & text', empty: 'No documents yet<br>Tap the camera button to scan', page: 'page', pages: 'pages',
     doc: 'Document', id: 'ID Card', ocr: 'Text', importImg: 'Import images', merge: 'Merge docs', scanDoc: 'Scan document', scanId: 'ID card', scanOcr: 'Extract text', settings: 'Settings',
     lang: 'Language', pdfSize: 'PDF size', a4: 'A4', fit: 'Fit image', quality: 'Image quality', defFilter: 'Default filter', clear: 'Delete all data', clearQ: 'Delete all documents permanently?',
     magic: 'Auto', orig: 'Original', bw: 'B&W', gray: 'Gray', light: 'Light', crop: 'Crop', rotate: 'Rotate', save: 'Save', cancel: 'Cancel', done: 'Done', auto: 'Auto', full: 'Full',
     bright: 'Brightness', contrast: 'Contrast', rename: 'Rename', del: 'Delete', delQ: 'Delete permanently?', share: 'Share PDF', dlPdf: 'Download PDF', imgs: 'Share as images', edit: 'Edit', moveA: 'Move earlier', moveB: 'Move later', add: 'Add page',
     ocrRun: 'Extract text', copy: 'Copy', copied: 'Copied', txt: 'TXT file', ocrLoad: 'Loading OCR engine…', ocrFail: 'Could not load OCR engine (internet needed first time)', camFail: 'Camera unavailable, pick an image', hint: 'Point the camera at the document',
-    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text' }
+    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash' }
 };
 const t = k => TR[cfg.lang][k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
@@ -55,6 +55,7 @@ const DB = {
   all() { return this.rq(this.st('readonly').getAll()) }, get(id) { return this.rq(this.st('readonly').get(id)) },
   put(d) { return this.rq(this.st('readwrite').put(d)) }, del(id) { return this.rq(this.st('readwrite').delete(id)) }, clear() { return this.rq(this.st('readwrite').clear()) }
 };
+async function softDel(id) { const d = await DB.get(id); if (d) { d.deleted = Date.now(); await DB.put(d) } }
 async function saveDoc(d) { d.updated = Date.now(); d.thumb = d.pages[0]?.thumb || ''; await DB.put(d) }
 
 /* ===== UI plumbing ===== */
@@ -181,8 +182,9 @@ function applyFilter(c, f, br = 0, ct = 0) {
 const STI = new Map(), loadI = src => STI.has(src) ? Promise.resolve(STI.get(src)) : new Promise(r => { const i = new Image(); i.onload = () => { STI.set(src, i); r(i) }; i.src = src });
 function drawStamps(c, p) {
   const x = c.getContext('2d'); for (const s of p.stamps || []) {
-    x.save(); x.translate(s.x * c.width, s.y * c.height); if (s.rot) x.rotate(s.rot);
+    x.save(); if (s.type !== 'path') { x.translate(s.x * c.width, s.y * c.height); if (s.rot) x.rotate(s.rot) }
     if (s.type === 'img') { const i = STI.get(s.src); if (i) { const w = s.w * c.width, h = w * i.height / i.width; x.drawImage(i, -w / 2, -h / 2, w, h) } }
+    else if (s.type === 'path') { x.restore(); x.save(); x.globalAlpha = s.alpha; x.strokeStyle = s.color; x.lineWidth = s.lw * c.width; x.lineCap = x.lineJoin = 'round'; x.beginPath(); s.pts.forEach(([a, b], i) => { const X = a * c.width, Y = b * c.height; i ? x.lineTo(X, Y) : x.moveTo(X, Y) }); if (s.pts.length === 1) x.lineTo(s.pts[0][0] * c.width + .1, s.pts[0][1] * c.height); x.stroke() }
     else { x.font = `bold ${s.w * c.width}px sans-serif`; x.fillStyle = s.color; x.globalAlpha = s.alpha ?? 1; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s.text, 0, 0) }
     x.restore();
   }
@@ -240,12 +242,12 @@ async function shareFiles(files, title) {
 const safe = s => s.replace(/[\\/:*?"<>|]/g, '_');
 
 /* ===== OCR ===== */
-let tessP; const loadTess = () => tessP || (tessP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload = res; s.onerror = () => { tessP = null; rej() }; document.head.appendChild(s) }));
+let tessP; const loadTess = () => tessP || (tessP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'ocr/tesseract.min.js'; s.onload = res; s.onerror = () => { tessP = null; rej() }; document.head.appendChild(s) }));
 async function runOCR(doc, idxs) {
   const s = sheet(`<h2>${t('ocrRun')}</h2><div id="st">${t('ocrLoad')}</div><div class="prog"><i id="pr"></i></div>`);
   try { await loadTess() } catch { s.close(); toast(t('ocrFail')); return }
   const pg = i => $('#pr', s.el) && ($('#pr', s.el).style.width = i + '%'); let cur = 0;
-  const wk = await Tesseract.createWorker('ara+eng', 1, { logger: m => { if (m.status === 'recognizing text') pg(((cur + m.progress) / idxs.length) * 100) } });
+  const wk = await Tesseract.createWorker('ara+eng', 1, { workerPath: 'ocr/worker.min.js', corePath: 'ocr/', langPath: 'ocr/lang', workerBlobURL: false, logger: m => { if (m.status === 'recognizing text') pg(((cur + m.progress) / idxs.length) * 100) } });
   const out = [];
   for (let k = 0; k < idxs.length; k++) { cur = k; $('#st', s.el) && ($('#st', s.el).textContent = `${k + 1} / ${idxs.length}`); const r = await wk.recognize(doc.pages[idxs[k]].res); doc.pages[idxs[k]].text = r.data.text.trim(); out.push(doc.pages[idxs[k]].text) }
   await wk.terminate(); await saveDoc(doc);
@@ -257,7 +259,7 @@ async function runOCR(doc, idxs) {
 /* ===== screens: HOME ===== */
 const S = { tab: 'docs', docs: [], q: '', sel: null, folder: '' };
 async function home(tab) {
-  if (tab) S.tab = tab; S.docs = (await DB.all()).sort((a, b) => b.updated - a.updated); S.sel = null; drawHome();
+  if (tab) S.tab = tab; const all = await DB.all(), now = Date.now(); for (const d of all) if (d.deleted && now - d.deleted > 30 * 864e5) await DB.del(d.id); S.docs = all.filter(d => !d.deleted).sort((a, b) => b.updated - a.updated); S.sel = null; drawHome();
 }
 function fmtDate(ts) { return new Date(ts).toLocaleDateString(cfg.lang === 'ar' ? 'ar' : 'en', { year: 'numeric', month: 'short', day: 'numeric' }) }
 function drawHome() {
@@ -268,7 +270,7 @@ function drawHome() {
   if ($('#vw', el)) $('#vw', el).onclick = () => { cfg.view = cfg.view === 'grid' ? 'list' : 'grid'; saveCfg(); drawHome() };
   if ($('#sl', el)) $('#sl', el).onclick = () => { S.sel = new Set(); drawHome() };
   if ($('#x', el)) $('#x', el).onclick = () => { S.sel = null; drawHome() };
-  if ($('#dl', el)) $('#dl', el).onclick = async () => { if (!sel.size || !await confirm2(t('delQ'))) return; for (const id of sel) await DB.del(id); home() };
+  if ($('#dl', el)) $('#dl', el).onclick = async () => { if (!sel.size || !await confirm2(t('delQ'))) return; for (const id of sel) await softDel(id); toast(t('moved')); home() };
   if ($('#mg', el)) $('#mg', el).onclick = async () => { if (sel.size < 2) return; const ds = S.docs.filter(d => sel.has(d.id)), m = { id: uid(), name: ds[0].name + ' +', created: Date.now(), pages: ds.flatMap(d => d.pages) }; await saveDoc(m); toast(t('mergeDone')); home() };
   const bd = $('#bd', el);
   if (S.tab === 'docs') homeDocs(bd); else if (S.tab === 'tools') homeTools(bd); else homeSettings(bd);
@@ -298,9 +300,12 @@ function homeSettings(bd) {
   <div class="row"><span>${t('pdfSize')}</span><select id="s2">${opt(cfg.pdf, [['a4', t('a4')], ['fit', t('fit')]])}</select></div>
   <div class="row"><span>${t('quality')}</span><select id="s3">${opt(cfg.q, [[.7, '70%'], [.85, '85%'], [.95, '95%']])}</select></div>
   <div class="row"><span>${t('defFilter')}</span><select id="s4">${opt(cfg.filter, ['magic', 'orig', 'bw', 'gray', 'light'].map(k => [k, t(k)]))}</select></div>
+  <div class="row" id="pn"><span>${t('pinLock')}</span><span class="sw ${cfg.pin ? 'on' : ''}"></span></div>
+  <div class="row" id="tr"><span>${t('trash')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="clr" style="color:var(--red)"><span>${t('clear')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div>`;
   $('#s1', bd).onchange = e => { cfg.lang = e.target.value; saveCfg(); applyLang(); drawHome() };
   $('#s2', bd).onchange = e => { cfg.pdf = e.target.value; saveCfg() }; $('#s3', bd).onchange = e => { cfg.q = +e.target.value; saveCfg() }; $('#s4', bd).onchange = e => { cfg.filter = e.target.value; saveCfg() };
+  $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
   $('#clr', bd).onclick = async () => { if (await confirm2(t('clearQ'))) { await DB.clear(); home() } };
 }
 function pickFiles(multiple = true) {
@@ -385,7 +390,7 @@ async function openDoc(id) {
   const pdf = async (share) => { const dn = busy(); try { const b = await makePDF(doc.pages), f = new File([b], safe(doc.name) + '.pdf', { type: 'application/pdf' }); share ? await shareFiles([f], doc.name) : download(f, f.name) } finally { dn() } };
   $('#a1', el).onclick = () => openCamera({ mode: 'doc', docId: id }); $('#a2', el).onclick = () => pdf(true); $('#a3', el).onclick = () => runOCR(doc, doc.pages.map((_, i) => i)); $('#a4', el).onclick = () => importImages(id);
   $('#mo', el).onclick = () => menu([{ ic: 'edit', label: t('rename'), fn: rename }, { ic: 'folder', label: t('folder'), fn: async () => { const n = await prompt2(t('folderQ'), doc.folder || ''); if (n !== null) { doc.folder = n; await saveDoc(doc); toast(n || '—') } } }, { ic: 'pdf', label: t('dlPdf'), fn: () => pdf(false) }, { ic: 'img', label: t('imgs'), fn: () => shareFiles(doc.pages.map((p, i) => new File([p.res], `${safe(doc.name)}-${i + 1}.jpg`, { type: 'image/jpeg' })), doc.name) },
-  { ic: 'trash', label: t('del'), d: 1, fn: async () => { if (await confirm2(t('delQ'))) { await DB.del(id); home() } } }]);
+  { ic: 'trash', label: t('del'), d: 1, fn: async () => { if (await confirm2(t('delQ'))) { await softDel(id); toast(t('moved')); home() } } }]);
   $$('.pg', el).forEach(pg => pg.onclick = () => {
     const i = +pg.dataset.i, mv = async d => { const j = i + d; if (j < 0 || j >= doc.pages.length) return; [doc.pages[i], doc.pages[j]] = [doc.pages[j], doc.pages[i]]; await saveDoc(doc); openDoc(id) };
     menu([{ ic: 'edit', label: t('edit'), fn: () => editPage(doc, i) }, { ic: 'rot', label: t('rotate'), fn: async () => { const dn = busy(); const p = doc.pages[i]; p.rot = ((p.rot || 0) + 90) % 360; await bake(p); await saveDoc(doc); dn(); openDoc(id) } },
@@ -401,16 +406,19 @@ async function editPage(doc, idx, st) {
   const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('edit')}</h1><button class="pill" id="sv" style="background:#fff;color:var(--p);padding:8px 20px">${t('save')}</button></div><div class="stage" id="stg"><canvas id="pv"></canvas></div>
   <div class="sliders"><label>${t('bright')}<input type="range" id="br" min="-50" max="50" value="${p.bright || 0}"></label><label>${t('contrast')}<input type="range" id="ct" min="-50" max="50" value="${p.contrast || 0}"></label></div>
   <div class="bar" id="fb">${F.map(f => `<button class="act ${f === p.filter ? 'on' : ''}" data-f="${f}"><span class="fth" data-f="${f}"></span>${t(f)}</button>`).join('')}</div>
-  <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div><div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button></div>`, { back });
+  <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div><div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button></div>`, { back });
   const pv = $('#pv', el); let tk = 0;
   p.stamps = p.stamps ? p.stamps.map(s => ({ ...s })) : []; let baseC = null, sel = -1, last = -1;
   const paint = () => { if (!baseC) return; pv.width = baseC.width; pv.height = baseC.height; pv.getContext('2d').drawImage(baseC, 0, 0); drawStamps(pv, p); $('#sb', el).style.display = p.stamps.length ? '' : 'none' };
   const draw = async () => { const k = ++tk, c = await renderPage(p, 1100, sc, true); if (k !== tk) return; baseC = c; paint() };
   const addStamp = async s => { if (s.src) await loadI(s.src); p.stamps.push(s); last = p.stamps.length - 1; paint() };
   const np = e => { const r = pv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r] };
-  pv.onpointerdown = e => { const [nx, ny, r] = np(e); let bd = .25, bi = -1; p.stamps.forEach((s, i) => { const d = Math.hypot(s.x - nx, (s.y - ny) * r.height / r.width); if (d < bd) { bd = d; bi = i } }); sel = bi; if (bi >= 0) { last = bi; pv.setPointerCapture(e.pointerId) } };
-  pv.onpointermove = e => { if (sel < 0) return; const [nx, ny] = np(e); p.stamps[sel].x = clamp(nx, 0, 1); p.stamps[sel].y = clamp(ny, 0, 1); paint() }; pv.onpointerup = pv.onpointercancel = () => sel = -1;
-  const sz = f => { const s = p.stamps[last]; if (s) { s.w *= f; paint() } };
+  let dm = null, stroke = false; const setDm = m => { dm = dm === m ? null : m; $('#dw', el).classList.toggle('on', dm === 'pen'); $('#hl', el).classList.toggle('on', dm === 'hl') };
+  $('#dw', el).onclick = () => setDm('pen'); $('#hl', el).onclick = () => setDm('hl');
+  pv.onpointerdown = e => { const [nx, ny, r] = np(e);
+    if (dm) { p.stamps.push(dm === 'pen' ? { type: 'path', pts: [[nx, ny]], color: '#e5231b', lw: .004, alpha: 1 } : { type: 'path', pts: [[nx, ny]], color: '#ffe600', lw: .025, alpha: .4 }); last = sel = p.stamps.length - 1; stroke = true; pv.setPointerCapture(e.pointerId); paint(); return } let bd = .25, bi = -1; p.stamps.forEach((s, i) => { const d = Math.hypot(s.x - nx, (s.y - ny) * r.height / r.width); if (d < bd) { bd = d; bi = i } }); sel = bi; if (bi >= 0) { last = bi; pv.setPointerCapture(e.pointerId) } };
+  pv.onpointermove = e => { if (sel < 0) return; const [nx, ny] = np(e); if (stroke) { p.stamps[sel].pts.push([nx, ny]); paint(); return } p.stamps[sel].x = clamp(nx, 0, 1); p.stamps[sel].y = clamp(ny, 0, 1); paint() }; pv.onpointerup = pv.onpointercancel = () => { sel = -1; stroke = false };
+  const sz = f => { const s = p.stamps[last]; if (s && s.w) { s.w *= f; paint() } };
   $('#sm', el).onclick = () => sz(.88); $('#sp', el).onclick = () => sz(1.14); $('#sd', el).onclick = () => { if (p.stamps[last]) { p.stamps.splice(last, 1); last = p.stamps.length - 1; paint() } };
   $('#tt', el).onclick = async () => { const v = await prompt2(t('textQ'), ''); if (v) addStamp({ type: 'text', text: v, x: .5, y: .5, w: .05, color: '#111', alpha: 1, rot: 0 }) };
   $('#wm', el).onclick = async () => { const v = await prompt2(t('wm'), ''); if (v) addStamp({ type: 'text', text: v, x: .5, y: .5, w: .1, color: '#888', alpha: .3, rot: -.6 }) };
@@ -434,6 +442,36 @@ function signPad(done) {
   $('#ok', s.el).onclick = () => { if (!any) return; const d = x.getImageData(0, 0, cv.width, cv.height).data; let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0; for (let i = 3; i < d.length; i += 4)if (d[i] > 20) { const k = (i - 3) / 4, px = k % cv.width, py = (k / cv.width) | 0; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py) }
     const o = cnv(x1 - x0 + 12, y1 - y0 + 12); o.getContext('2d').drawImage(cv, x0 - 6, y0 - 6, o.width, o.height, 0, 0, o.width, o.height); const u = o.toDataURL('image/png'); LS.set('sig', u); s.close(); done(u) };
 }
+
+/* ===== TRASH / PIN ===== */
+async function trashScreen() {
+  const ds = (await DB.all()).filter(d => d.deleted).sort((a, b) => b.deleted - a.deleted);
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('trash')}</h1></div><div class="body">${ds.length ? ds.map(d => `<div class="row" data-id="${d.id}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.name.replace(/</g, '&lt;')}</span><button class="act" data-r>${ic('up')}${t('restore')}</button><button class="act" data-x style="color:var(--red)">${ic('trash')}${t('delForever')}</button></div>`).join('') : `<div class="empty">${ic('trash')}<div>${t('trashEmpty')}</div></div>`}</div>`, { back: () => home('me') });
+  $('#bk', el).onclick = () => home('me');
+  $$('.row', el).forEach(r => { const id = r.dataset.id; $('[data-r]', r).onclick = async () => { const d = await DB.get(id); delete d.deleted; await DB.put(d); trashScreen() }; $('[data-x]', r).onclick = async () => { if (await confirm2(t('delQ'))) { await DB.del(id); trashScreen() } } });
+}
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('scanner:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+function pinPad(title, cancellable) {
+  return new Promise(res => {
+    const o = document.createElement('div'); o.className = 'lock'; let v = '';
+    const done = r => { o.remove(); res(r) };
+    const draw = () => { o.innerHTML = `<h2>${title}</h2><div class="dots">${[0, 1, 2, 3].map(i => `<i class="${i < v.length ? 'f' : ''}"></i>`).join('')}</div><div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, cancellable ? 'x' : '', 0, '<'].map(k => `<button data-k="${k}">${k === '<' ? '⌫' : k === 'x' ? '✕' : k}</button>`).join('')}</div>`;
+      $$('[data-k]', o).forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'x') done(null); else if (k === '<') { v = v.slice(0, -1); draw() } else if (k !== '') { v += k; draw(); if (v.length === 4) setTimeout(() => done(v), 120) } }) };
+    draw(); document.body.appendChild(o);
+  });
+}
+let locking = false, hideT = 0;
+async function lockApp() {
+  if (!cfg.pin || locking) return; locking = true;
+  for (; ;) { const v = await pinPad(t('enterPin'), false); if (await sha(v) === cfg.pin) break; toast(t('wrongPin')) }
+  locking = false;
+}
+async function togglePin() {
+  if (cfg.pin) { const v = await pinPad(t('enterPin'), true); if (v === null) return; if (await sha(v) !== cfg.pin) { toast(t('wrongPin')); return } cfg.pin = ''; saveCfg(); drawHome(); return }
+  const a = await pinPad(t('setPin'), true); if (a === null) return; const b = await pinPad(t('confirmPin'), true); if (b === null) return;
+  if (a !== b) { toast(t('pinMismatch')); return } cfg.pin = await sha(a); saveCfg(); drawHome();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) hideT = Date.now(); else if (cfg.pin && Date.now() - hideT > 15000) lockApp() });
 
 /* ===== QR ===== */
 async function qrScreen() {
@@ -469,6 +507,6 @@ async function cropScreen(sc, corners, onDone, onCancel) {
 
 /* ===== boot ===== */
 (async () => {
-  applyLang(); await DB.open(); home();
+  applyLang(); await DB.open(); home(); lockApp();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
 })();

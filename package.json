@@ -1,1 +1,20 @@
-{"name":"doc-scanner","version":"1.0.0","private":true,"scripts":{"web":"rm -rf www && mkdir www && cp index.html style.css app.js sw.js manifest.webmanifest www/ && cp -r icons www/","sync":"npm run web && cap sync android"},"dependencies":{"@capacitor/android":"^7.6.11","@capacitor/cli":"^7.6.11","@capacitor/core":"^7.6.11","@capacitor/filesystem":"^7.1.9","@capacitor/share":"^7.0.4"}}
+{
+ "name": "doc-scanner",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "web": "node build-web.js",
+  "sync": "npm run web && cap sync android"
+ },
+ "dependencies": {
+  "@capacitor/android": "^7.6.11",
+  "@capacitor/cli": "^7.6.11",
+  "@capacitor/core": "^7.6.11",
+  "@capacitor/filesystem": "^7.1.9",
+  "@capacitor/share": "^7.0.4",
+  "@tesseract.js-data/ara": "^1.0.0",
+  "@tesseract.js-data/eng": "^1.0.0",
+  "tesseract.js": "^5.1.1",
+  "tesseract.js-core": "^5.1.1"
+ }
+}
