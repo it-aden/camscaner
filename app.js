@@ -17,15 +17,15 @@ const TR = {
     lang: 'اللغة', pdfSize: 'حجم PDF', a4: 'A4', fit: 'حسب الصورة', quality: 'جودة الصور', defFilter: 'الفلتر الافتراضي', clear: 'حذف كل البيانات', clearQ: 'حذف جميع المستندات نهائياً؟',
     magic: 'تلقائي', orig: 'الأصل', bw: 'أبيض وأسود', gray: 'رمادي', light: 'إضاءة', crop: 'قص', rotate: 'تدوير', save: 'حفظ', cancel: 'إلغاء', done: 'تم', auto: 'تلقائي', full: 'كامل',
     bright: 'السطوع', contrast: 'التباين', rename: 'إعادة تسمية', del: 'حذف', delQ: 'حذف نهائياً؟', share: 'مشاركة PDF', dlPdf: 'تنزيل PDF', imgs: 'مشاركة كصور', edit: 'تعديل', moveA: 'تقديم', moveB: 'تأخير', add: 'إضافة صفحة',
-    ocrRun: 'استخراج النص', copy: 'نسخ', copied: 'تم النسخ', txt: 'ملف TXT', ocrLoad: 'جارٍ تحميل محرك النص…', ocrFail: 'تعذر تحميل محرك النص (يلزم إنترنت لأول مرة)', camFail: 'تعذر فتح الكاميرا، اختر صورة', hint: 'وجّه الكاميرا نحو المستند',
-    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة', spdf: 'PDF قابل للبحث', selPages: 'تحديد صفحات', folders: 'المجلدات', emptyT: 'لا توجد مستندات بعد', emptyP: 'صوّر أول مستند، أو استورد صوراً وملفات PDF من الأدوات.', folderHint: 'لتنظيم مستنداتك، افتح قائمة المستند (⋮) واختر «نقل إلى مجلد».', erase: 'ممحاة', sharp: 'حاد', importPdf: 'استيراد PDF', sort: 'ترتيب المستندات', byDate: 'الأحدث', byName: 'الاسم', pdfBuild: 'جارٍ إنشاء PDF قابل للبحث…' },
+    ocrRun: 'استخراج النص', copy: 'نسخ', copied: 'تم النسخ', txt: 'ملف TXT', ocrLoad: 'جارٍ تحميل محرك النص…', ocrFail: 'تعذّر تشغيل محرك استخراج النص', camFail: 'تعذر فتح الكاميرا، اختر صورة', hint: 'وجّه الكاميرا نحو المستند',
+    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة', spdf: 'PDF قابل للبحث', selPages: 'تحديد صفحات', undo: 'تراجع', redo: 'إعادة', fltr: 'فلاتر', adj: 'ضبط', addT: 'إضافة', drawT: 'رسم', cropHint: 'اسحب الزوايا والحواف لضبط حدود المستند', folders: 'المجلدات', emptyT: 'لا توجد مستندات بعد', emptyP: 'صوّر أول مستند، أو استورد صوراً وملفات PDF من الأدوات.', folderHint: 'لتنظيم مستنداتك، افتح قائمة المستند (⋮) واختر «نقل إلى مجلد».', erase: 'ممحاة', sharp: 'حاد', importPdf: 'استيراد PDF', sort: 'ترتيب المستندات', byDate: 'الأحدث', byName: 'الاسم', pdfBuild: 'جارٍ إنشاء PDF قابل للبحث…' },
   en: { app: 'Doc Scanner', docs: 'Documents', tools: 'Tools', me: 'Settings', search: 'Search documents & text', empty: 'No documents yet<br>Tap the camera button to scan', page: 'page', pages: 'pages',
     doc: 'Document', id: 'ID Card', ocr: 'Text', importImg: 'Import images', merge: 'Merge docs', scanDoc: 'Scan document', scanId: 'ID card', scanOcr: 'Extract text', settings: 'Settings',
     lang: 'Language', pdfSize: 'PDF size', a4: 'A4', fit: 'Fit image', quality: 'Image quality', defFilter: 'Default filter', clear: 'Delete all data', clearQ: 'Delete all documents permanently?',
     magic: 'Auto', orig: 'Original', bw: 'B&W', gray: 'Gray', light: 'Light', crop: 'Crop', rotate: 'Rotate', save: 'Save', cancel: 'Cancel', done: 'Done', auto: 'Auto', full: 'Full',
     bright: 'Brightness', contrast: 'Contrast', rename: 'Rename', del: 'Delete', delQ: 'Delete permanently?', share: 'Share PDF', dlPdf: 'Download PDF', imgs: 'Share as images', edit: 'Edit', moveA: 'Move earlier', moveB: 'Move later', add: 'Add page',
-    ocrRun: 'Extract text', copy: 'Copy', copied: 'Copied', txt: 'TXT file', ocrLoad: 'Loading OCR engine…', ocrFail: 'Could not load OCR engine (internet needed first time)', camFail: 'Camera unavailable, pick an image', hint: 'Point the camera at the document',
-    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', spdf: 'Searchable PDF', selPages: 'Select pages', folders: 'Folders', emptyT: 'No documents yet', emptyP: 'Scan your first document, or import images and PDFs from Tools.', folderHint: 'To organize documents, open a document menu (⋮) and choose “Move to folder”.', erase: 'Eraser', sharp: 'Sharp', importPdf: 'Import PDF', sort: 'Sort documents', byDate: 'Newest', byName: 'Name', pdfBuild: 'Building searchable PDF…' }
+    ocrRun: 'Extract text', copy: 'Copy', copied: 'Copied', txt: 'TXT file', ocrLoad: 'Loading OCR engine…', ocrFail: 'Could not start the text engine', camFail: 'Camera unavailable, pick an image', hint: 'Point the camera at the document',
+    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', spdf: 'Searchable PDF', selPages: 'Select pages', undo: 'Undo', redo: 'Redo', fltr: 'Filters', adj: 'Adjust', addT: 'Add', drawT: 'Draw', cropHint: 'Drag corners and edges to fit the document', folders: 'Folders', emptyT: 'No documents yet', emptyP: 'Scan your first document, or import images and PDFs from Tools.', folderHint: 'To organize documents, open a document menu (⋮) and choose “Move to folder”.', erase: 'Eraser', sharp: 'Sharp', importPdf: 'Import PDF', sort: 'Sort documents', byDate: 'Newest', byName: 'Name', pdfBuild: 'Building searchable PDF…' }
 };
 const t = k => TR[cfg.lang][k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
@@ -39,7 +39,7 @@ const P = {
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
   id: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M13 10h6M13 14h5M5 16.5c.8-1.5 4.2-1.5 5 0"/>', home: '<path d="M3 11l9-8 9 8v10H3z"/><path d="M9 21v-7h6v7"/>', tools: '<path d="M14 6l4 4-9 9H5v-4zM12 8l4 4"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', merge: '<path d="M6 3v6a6 6 0 006 6h0a6 6 0 016 6M18 3v6a6 6 0 01-6 6"/>', up: '<path d="M12 19V5M5 12l7-7 7 7"/>', down: '<path d="M12 5v14M5 12l7 7 7-7"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
-  docI: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', flip: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', full: '<rect x="4" y="4" width="16" height="16"/>', scan: '<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/>', pen: '<path d="M3 21l3-1 13-13-2-2L4 18zM14 6l4 4"/>', qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>', folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
+  docI: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', flip: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', full: '<rect x="4" y="4" width="16" height="16"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>', redo: '<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>', scan: '<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/>', pen: '<path d="M3 21l3-1 13-13-2-2L4 18zM14 6l4 4"/>', qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>', folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
   auto: '<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M9 12h6"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24">${P[n]}</svg>`;
@@ -68,7 +68,7 @@ function mount(html, { cls = '', cleanup = null, back = null, lv = 1 } = {}) {
   const up = lv === 'up', L = up ? 3 : lv, dir = up ? 'up' : L > curLv ? 'fwd' : L < curLv ? 'bck' : ''; curLv = L;
   if (cleanupFn) { try { cleanupFn() } catch { } } cleanupFn = cleanup; backFn = back;
   app.innerHTML = ''; const el = document.createElement('div'); el.className = 'screen ' + cls + ' ' + dir; el.innerHTML = html; app.appendChild(el);
-  history.pushState({}, ''); return el;
+  if (!NATIVE) history.pushState({}, ''); return el;
 }
 addEventListener('popstate', () => { if (backFn) backFn() });
 let toastT; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2200) }
@@ -140,7 +140,7 @@ async function renderBase(p, max, sc) {
     let sid = sids.get(sc);
     if (!sid) { sid = ++sidN; sids.set(sc, sid); const bmp = await createImageBitmap(sc); W.postMessage({ t: 'load', sid, bmp }, [bmp]) }
     const id = ++jid, m = await withTimeout(new Promise(r => { waits.set(id, r); W && W.postMessage({ t: 'render', id, sid, corners: p.corners, max, rot: p.rot || 0, filter: p.filter, br: p.bright || 0, ct: p.contrast || 0 }) }), 30000);
-    if (m.missing) { sids.delete(sc); continue } if (m.error || !m.bmp) break;
+    if (m.missing) { sids.delete(sc); continue } if (m.error || !m.bmp) { if (m.error === 'timeout') W = null; break }
     const c = cnv(m.bmp.width, m.bmp.height); c.getContext('2d').drawImage(m.bmp, 0, 0); m.bmp.close(); return c;
   }
   return coreRender(sc, p.corners.map(([x, y]) => [x * sc.width, y * sc.height]), max, p.rot || 0, p.filter, p.bright || 0, p.contrast || 0);
@@ -261,10 +261,12 @@ async function restoreBackup() {
 }
 const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
 const b64 = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(blob) });
+const nat = (p, m, o) => Capacitor.nativePromise(p, m, o || {});
 async function nativeShare(files, title) {
-  const { Filesystem, Share } = Capacitor.Plugins, urls = [];
-  for (const f of files) { const r = await Filesystem.writeFile({ path: 'share/' + f.name, data: await b64(f), directory: 'CACHE', recursive: true }); urls.push(r.uri) }
-  await Share.share({ title, files: urls, dialogTitle: title }).catch(() => { });
+  try {
+    const urls = []; for (const f of files) { const r = await nat('Filesystem', 'writeFile', { path: 'share/' + f.name, data: await b64(f), directory: 'CACHE', recursive: true }); urls.push(r.uri) }
+    await nat('Share', 'share', { title, files: urls, dialogTitle: title });
+  } catch (e) { if (!/cancel/i.test(String(e && (e.message || e)))) toast(String(e && (e.message || e)).slice(0, 80)) }
 }
 function download(blob, name) {
   if (NATIVE) { nativeShare([new File([blob], name, { type: blob.type })], name); return }
@@ -279,11 +281,23 @@ const safe = s => s.replace(/[\\/:*?"<>|]/g, '_');
 
 /* ===== OCR ===== */
 let tessP; const loadTess = () => tessP || (tessP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'ocr/tesseract.min.js'; s.onload = res; s.onerror = () => { tessP = null; rej() }; document.head.appendChild(s) }));
+const absU = u => new URL(u, document.baseURI).href;
+async function ocrWorker(extra) { // absolute URLs; falls back to a blob worker if the direct one cannot start
+  let last; for (const blob of [false, true]) {
+    try { return await Promise.race([Tesseract.createWorker('ara+eng', 1, { workerPath: absU('ocr/worker.min.js'), corePath: absU('ocr/'), langPath: absU('ocr/lang'), workerBlobURL: blob, ...extra }), new Promise((_, rej) => setTimeout(() => rej(new Error('OCR engine timeout')), 40000))]) } catch (e) { last = e }
+  } throw last;
+}
 async function runOCR(doc, idxs) {
+  try { await runOCR0(doc, idxs) } catch (e) {
+    console.error(e); $$('.sheet-bg').forEach(x => x.remove()); const m = String(e && (e.message || e)).slice(0, 160);
+    const s = sheet(`<h2>${t('ocrRun')}</h2><p>${t('ocrFail')}</p><p style="color:var(--mu);font-size:12px;direction:ltr;user-select:text">${esc(m)}</p><div class="btns"><button class="pill" id="cl">${t('done')}</button></div>`); $('#cl', s.el).onclick = s.close;
+  }
+}
+async function runOCR0(doc, idxs) {
   const s = sheet(`<h2>${t('ocrRun')}</h2><div id="st">${t('ocrLoad')}</div><div class="prog"><i id="pr"></i></div>`);
   try { await loadTess() } catch { s.close(); toast(t('ocrFail')); return }
   const pg = i => $('#pr', s.el) && ($('#pr', s.el).style.width = i + '%'); let cur = 0;
-  const wk = await Tesseract.createWorker('ara+eng', 1, { workerPath: 'ocr/worker.min.js', corePath: 'ocr/', langPath: 'ocr/lang', workerBlobURL: false, logger: m => { if (m.status === 'recognizing text') pg(((cur + m.progress) / idxs.length) * 100) } });
+  const wk = await ocrWorker({ logger: m => { if (m.status === 'recognizing text') pg(((cur + m.progress) / idxs.length) * 100) } });
   const out = [];
   for (let k = 0; k < idxs.length; k++) { cur = k; $('#st', s.el) && ($('#st', s.el).textContent = `${k + 1} / ${idxs.length}`); const r = await wk.recognize(doc.pages[idxs[k]].res); doc.pages[idxs[k]].text = r.data.text.trim(); out.push(doc.pages[idxs[k]].text) }
   await wk.terminate();
@@ -300,13 +314,13 @@ async function searchablePDF(doc) { // OCR text layer (any language) via Tessera
   try {
     await Promise.all([loadTess(), loadPdfLib()]); const todo = doc.pages.map((p, i) => i).filter(i => !doc.pages[i].pdf); let cur = 0;
     if (todo.length) {
-      const wk = await Tesseract.createWorker('ara+eng', 1, { workerPath: 'ocr/worker.min.js', corePath: 'ocr/', langPath: 'ocr/lang', workerBlobURL: false, logger: m => { if (m.status === 'recognizing text' && $('#pr', s.el)) $('#pr', s.el).style.width = ((cur + m.progress) / todo.length) * 100 + '%' } });
+      const wk = await ocrWorker({ logger: m => { if (m.status === 'recognizing text' && $('#pr', s.el)) $('#pr', s.el).style.width = ((cur + m.progress) / todo.length) * 100 + '%' } });
       for (let k = 0; k < todo.length; k++) { cur = k; $('#st', s.el).textContent = `${t('pdfBuild')} ${k + 1} / ${todo.length}`; const p = doc.pages[todo[k]], r = await wk.recognize(p.res, { pdfTitle: doc.name }, { text: true, pdf: true }); p.text = r.data.text.trim(); p.pdf = new Blob([new Uint8Array(r.data.pdf)], { type: 'application/pdf' }) }
       await wk.terminate(); await saveDoc(doc);
     }
     const out = await PDFLib.PDFDocument.create(); for (const p of doc.pages) { const src = await PDFLib.PDFDocument.load(await p.pdf.arrayBuffer()), [pg] = await out.copyPages(src, [0]); out.addPage(pg) }
     out.setTitle(doc.name); const blob = new Blob([await out.save()], { type: 'application/pdf' }); s.close(); return blob;
-  } catch (e) { s.close(); toast(t('ocrFail')); return null }
+  } catch (e) { s.close(); console.error(e); toast(t('ocrFail') + ': ' + String(e && (e.message || e)).slice(0, 60)); return null }
 }
 
 /* ===== VIEWER ===== */
@@ -350,7 +364,7 @@ function drawHome() {
   const sel = S.sel, hdr = sel ? `${ibtn('close', 'x')}<h1>${sel.size} ${t('selN')}</h1>${ibtn('merge', 'mg')}${ibtn('trash', 'dl')}` : `<h1>${t(S.tab)}</h1>${S.tab === 'docs' ? ibtn(cfg.view === 'grid' ? 'list' : 'grid', 'vw') + ibtn('check', 'sl') : ''}`;
   const tb = (k, n) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${ic(n)}${t(k)}</button>`;
   const tabs = `<nav class="dock">${tb('docs', 'home')}${tb('folders', 'folder')}<button class="scan" id="fab" aria-label="${t('scanDoc')}">${ic('scan')}</button>${tb('tools', 'tools')}${tb('me', 'user')}</nav>`;
-  const el = mount(`<div class="hdr ${sel ? '' : 'big'}">${hdr}</div><div class="body" id="bd"></div>${tabs}`, { lv: 0, back: () => { if (S.sel) { S.sel = null; drawHome() } else if (S.tab !== 'docs') { S.tab = 'docs'; drawHome() } } });
+  const el = mount(`<div class="hdr ${sel ? '' : 'big'}">${hdr}</div><div class="body" id="bd"></div>${tabs}`, { lv: 0, back: () => { if (S.sel) { S.sel = null; drawHome(); return true } if (S.tab !== 'docs') { S.tab = 'docs'; drawHome(); return true } return false } });
   $$('.tab', el).forEach(b => b.onclick = () => { S.tab = b.dataset.t; S.sel = null; drawHome() }); $('#fab', el).onclick = () => openCamera({ mode: 'doc' });
   if ($('#vw', el)) $('#vw', el).onclick = () => { cfg.view = cfg.view === 'grid' ? 'list' : 'grid'; saveCfg(); drawHome() };
   if ($('#sl', el)) $('#sl', el).onclick = () => { S.sel = new Set(); drawHome() };
@@ -476,8 +490,8 @@ async function openCamera({ mode = 'doc', docId = null } = {}) {
 let PSEL = null;
 async function openDoc(id, keepSel) {
   if (!keepSel) PSEL = null; const doc = await DB.get(id); if (!doc) return home(); const urls = [];
-  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="ttl">${doc.name.replace(/</g, '&lt;')}</h1>${ibtn('more', 'mo')}</div><div class="body" style="padding-bottom:90px"><div class="pages">${doc.pages.map((p, i) => { const u = URL.createObjectURL(p.res); urls.push(u); return `<div class="pg ${PSEL && PSEL.has(i) ? 'sel' : ''}" data-i="${i}"><img src="${u}"><span class="n">${i + 1}</span>${PSEL ? `<span class="chk">${PSEL.has(i) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : '<button class="pgm" data-m>⋮</button>'}</div>` }).join('')}</div></div>
-  <div class="bar c" style="position:absolute;bottom:0;inset-inline:0"><button class="act" id="a1">${ic('cam')}${t('add')}</button><button class="act" id="a2">${ic('share')}${t('share')}</button><button class="act" id="a3">${ic('text')}${t('ocrRun')}</button><button class="act" id="a4">${ic('img')}${t('importImg')}</button></div>`, { lv: 1, cleanup: () => urls.forEach(URL.revokeObjectURL), back: () => home() });
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="ttl">${doc.name.replace(/</g, '&lt;')}</h1>${ibtn('more', 'mo')}</div><div class="body" style="padding-bottom:120px"><div class="pages">${doc.pages.map((p, i) => { const u = URL.createObjectURL(p.res); urls.push(u); return `<div class="pg ${PSEL && PSEL.has(i) ? 'sel' : ''}" data-i="${i}"><img src="${u}"><span class="n">${i + 1}</span>${PSEL ? `<span class="chk">${PSEL.has(i) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : '<button class="pgm" data-m>⋮</button>'}</div>` }).join('')}</div></div>
+  <div class="bar c fl"><button class="act" id="a1">${ic('cam')}${t('add')}</button><button class="act" id="a2">${ic('share')}${t('share')}</button><button class="act" id="a3">${ic('text')}${t('ocrRun')}</button><button class="act" id="a4">${ic('img')}${t('importImg')}</button></div>`, { lv: 1, cleanup: () => urls.forEach(URL.revokeObjectURL), back: () => home() });
   $('#bk', el).onclick = () => home();
   const rename = async () => { const n = await prompt2(t('name'), doc.name); if (n) { doc.name = n; doc.auto = false; await saveDoc(doc); $('#ttl', el).textContent = n } };
   $('#ttl', el).onclick = rename;
@@ -503,32 +517,52 @@ async function openDoc(id, keepSel) {
 async function editPage(doc, idx, st) {
   const p = st || { ...doc.pages[idx], corners: doc.pages[idx].corners.map(c => [...c]) }; const back = () => openDoc(doc.id);
   const sc = await srcCanvas(p.orig), F = ['magic', 'sharp', 'orig', 'light', 'gray', 'bw'];
-  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('edit')}</h1><button class="pill sm" id="sv">${t('save')}</button></div><div class="stage" id="stg"><canvas id="pv"></canvas></div>
-  <div class="sliders"><label>${t('bright')}<input type="range" id="br" min="-50" max="50" value="${p.bright || 0}"></label><label>${t('contrast')}<input type="range" id="ct" min="-50" max="50" value="${p.contrast || 0}"></label></div>
-  <div class="bar" id="fb">${F.map(f => `<button class="act ${f === p.filter ? 'on' : ''}" data-f="${f}"><span class="fth" data-f="${f}"></span>${t(f)}</button>`).join('')}</div>
-  <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div><div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button><button class="act" id="er">${ic('close')}${t('erase')}</button></div>`, { lv: 2, back });
-  const pv = $('#pv', el); let tk = 0;
-  p.stamps = p.stamps ? p.stamps.map(s => ({ ...s })) : []; let baseC = null, sel = -1, last = -1;
+  const tab = (k, n, l, on) => `<button data-t="${k}" class="${on ? 'on' : ''}">${ic(n)}${t(l)}</button>`;
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('edit')}</h1>${ibtn('undo', 'un')}${ibtn('redo', 're')}<button class="pill sm" id="sv">${t('save')}</button></div>
+  <div class="stage" id="stg"><canvas id="pv"></canvas></div>
+  <div class="panel">
+   <div class="pn on" data-p="f"><div class="bar" id="fb">${F.map(f => `<button class="act ${f === p.filter ? 'on' : ''}" data-f="${f}"><span class="fth" data-f="${f}"></span>${t(f)}</button>`).join('')}</div></div>
+   <div class="pn" data-p="a"><div class="sliders"><label>${t('bright')}<input type="range" id="br" min="-50" max="50" value="${p.bright || 0}"></label><label>${t('contrast')}<input type="range" id="ct" min="-50" max="50" value="${p.contrast || 0}"></label></div>
+    <div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button></div></div>
+   <div class="pn" data-p="s"><div class="bar c"><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button></div>
+    <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div></div>
+   <div class="pn" data-p="d"><div class="bar c"><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button><button class="act" id="er">${ic('close')}${t('erase')}</button></div></div>
+  </div>
+  <div class="ptabs">${tab('f', 'filter', 'fltr', 1)}${tab('a', 'crop', 'adj')}${tab('s', 'plus', 'addT')}${tab('d', 'edit', 'drawT')}</div>`, { lv: 2, cls: 'ed', back });
+  const pv = $('#pv', el); p.stamps = p.stamps ? p.stamps.map(s => ({ ...s })) : []; let baseC = null, sel = -1, last = -1, moved = false;
+  /* history (undo / redo) */
+  const snapOf = () => JSON.parse(JSON.stringify({ corners: p.corners, filter: p.filter, rot: p.rot || 0, bright: p.bright || 0, contrast: p.contrast || 0, stamps: p.stamps }));
+  const syncUI = () => { $('#br', el).value = p.bright || 0; $('#ct', el).value = p.contrast || 0; $$('#fb .act', el).forEach(x => x.classList.toggle('on', x.dataset.f === p.filter)); $('#un', el).disabled = p._i <= 0; $('#re', el).disabled = p._i >= p._h.length - 1 };
+  const commit = () => { p._h.splice(p._i + 1); p._h.push(snapOf()); if (p._h.length > 60) p._h.shift(); p._i = p._h.length - 1; syncUI() };
+  const jump = i => { p._i = i; Object.assign(p, JSON.parse(JSON.stringify(p._h[i]))); last = -1; syncUI(); draw() };
   const paint = () => { if (!baseC) return; pv.width = baseC.width; pv.height = baseC.height; pv.getContext('2d').drawImage(baseC, 0, 0); drawStamps(pv, p); $('#sb', el).style.display = p.stamps.length ? '' : 'none' };
   let drawing = false, again = false;
   const draw = async () => { if (drawing) { again = true; return } drawing = true; do { again = false; baseC = await renderPage(p, 1100, sc, true); paint() } while (again); drawing = false };
-  const addStamp = async s => { if (s.src) await loadI(s.src); p.stamps.push(s); last = p.stamps.length - 1; paint() };
+  if (!p._h) { p._h = [snapOf()]; p._i = 0 } else if (JSON.stringify(snapOf()) !== JSON.stringify(p._h[p._i])) commit();
+  const addStamp = async s => { if (s.src) await loadI(s.src); p.stamps.push(s); last = p.stamps.length - 1; paint(); commit() };
   const np = e => { const r = pv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r] };
-  let dm = null, stroke = false; const setDm = m => { dm = dm === m ? null : m; $('#dw', el).classList.toggle('on', dm === 'pen'); $('#hl', el).classList.toggle('on', dm === 'hl'); $('#er', el).classList.toggle('on', dm === 'er') };
+  /* tabs */
+  let dm = null; const setDm = m => { dm = dm === m ? null : m; $('#dw', el).classList.toggle('on', dm === 'pen'); $('#hl', el).classList.toggle('on', dm === 'hl'); $('#er', el).classList.toggle('on', dm === 'er') };
+  $$('.ptabs button', el).forEach(b => b.onclick = () => { $$('.ptabs button', el).forEach(x => x.classList.toggle('on', x === b)); $$('.pn', el).forEach(x => x.classList.toggle('on', x.dataset.p === b.dataset.t)); if (b.dataset.t !== 'd' && dm) setDm(dm) });
   $('#dw', el).onclick = () => setDm('pen'); $('#hl', el).onclick = () => setDm('hl'); $('#er', el).onclick = () => setDm('er');
-  pv.onpointerdown = e => { const [nx, ny, r] = np(e);
-    if (dm) { p.stamps.push(dm === 'er' ? { type: 'path', pts: [[nx, ny]], color: '#ffffff', lw: .03, alpha: 1 } : dm === 'pen' ? { type: 'path', pts: [[nx, ny]], color: '#e5231b', lw: .004, alpha: 1 } : { type: 'path', pts: [[nx, ny]], color: '#ffe600', lw: .025, alpha: .4 }); last = sel = p.stamps.length - 1; stroke = true; pv.setPointerCapture(e.pointerId); paint(); return } let bd = .25, bi = -1; p.stamps.forEach((s, i) => { const d = Math.hypot(s.x - nx, (s.y - ny) * r.height / r.width); if (d < bd) { bd = d; bi = i } }); sel = bi; if (bi >= 0) { last = bi; pv.setPointerCapture(e.pointerId) } };
-  pv.onpointermove = e => { if (sel < 0) return; const [nx, ny] = np(e); if (stroke) { p.stamps[sel].pts.push([nx, ny]); paint(); return } p.stamps[sel].x = clamp(nx, 0, 1); p.stamps[sel].y = clamp(ny, 0, 1); paint() }; pv.onpointerup = pv.onpointercancel = () => { sel = -1; stroke = false };
-  const sz = f => { const s = p.stamps[last]; if (s && s.w) { s.w *= f; paint() } };
-  $('#sm', el).onclick = () => sz(.88); $('#sp', el).onclick = () => sz(1.14); $('#sd', el).onclick = () => { if (p.stamps[last]) { p.stamps.splice(last, 1); last = p.stamps.length - 1; paint() } };
+  let stroke = false;
+  pv.onpointerdown = e => { const [nx, ny, r] = np(e); moved = false;
+    if (dm) { p.stamps.push(dm === 'er' ? { type: 'path', pts: [[nx, ny]], color: '#ffffff', lw: .03, alpha: 1 } : dm === 'pen' ? { type: 'path', pts: [[nx, ny]], color: '#e5231b', lw: .004, alpha: 1 } : { type: 'path', pts: [[nx, ny]], color: '#ffe600', lw: .025, alpha: .4 }); last = sel = p.stamps.length - 1; stroke = true; pv.setPointerCapture(e.pointerId); paint(); return }
+    let bd = .25, bi = -1; p.stamps.forEach((s, i) => { const d = Math.hypot(s.x - nx, (s.y - ny) * r.height / r.width); if (d < bd) { bd = d; bi = i } }); sel = bi; if (bi >= 0) { last = bi; pv.setPointerCapture(e.pointerId) } };
+  pv.onpointermove = e => { if (sel < 0) return; const [nx, ny] = np(e); moved = true; if (stroke) { p.stamps[sel].pts.push([nx, ny]); paint(); return } p.stamps[sel].x = clamp(nx, 0, 1); p.stamps[sel].y = clamp(ny, 0, 1); paint() };
+  pv.onpointerup = pv.onpointercancel = () => { if (sel >= 0 && (stroke || moved)) commit(); sel = -1; stroke = false; moved = false };
+  const sz = f => { const s = p.stamps[last]; if (s && s.w) { s.w *= f; paint(); commit() } };
+  $('#sm', el).onclick = () => sz(.88); $('#sp', el).onclick = () => sz(1.14); $('#sd', el).onclick = () => { if (p.stamps[last]) { p.stamps.splice(last, 1); last = p.stamps.length - 1; paint(); commit() } };
   $('#tt', el).onclick = async () => { const v = await prompt2(t('textQ'), ''); if (v) addStamp({ type: 'text', text: v, x: .5, y: .5, w: .05, color: '#111', alpha: 1, rot: 0 }) };
   $('#wm', el).onclick = async () => { const v = await prompt2(t('wm'), ''); if (v) addStamp({ type: 'text', text: v, x: .5, y: .5, w: .1, color: '#888', alpha: .3, rot: -.6 }) };
   $('#sg', el).onclick = () => signPad(src => addStamp({ type: 'img', src, x: .72, y: .85, w: .3, rot: 0 }));
-  draw();
+  syncUI(); draw();
   setTimeout(async () => { for (const f of F) { const c = await renderPage({ ...p, filter: f, bright: 0, contrast: 0, stamps: [] }, 130, sc), s = $(`.fth[data-f=${f}]`, el); if (s) s.style.backgroundImage = `url(${c.toDataURL('image/jpeg', .6)})` } }, 50);
-  $$('#fb .act', el).forEach(b => b.onclick = () => { p.filter = b.dataset.f; $$('#fb .act', el).forEach(x => x.classList.toggle('on', x === b)); draw() });
+  $$('#fb .act', el).forEach(b => b.onclick = () => { p.filter = b.dataset.f; syncUI(); draw(); commit() });
   $('#br', el).oninput = e => { p.bright = +e.target.value; draw() }; $('#ct', el).oninput = e => { p.contrast = +e.target.value; draw() };
-  $('#rl', el).onclick = () => { p.rot = ((p.rot || 0) + 90) % 360; draw() };
+  $('#br', el).onchange = $('#ct', el).onchange = commit;
+  $('#rl', el).onclick = () => { p.rot = ((p.rot || 0) + 90) % 360; draw(); commit() };
+  $('#un', el).onclick = () => p._i > 0 && jump(p._i - 1); $('#re', el).onclick = () => p._i < p._h.length - 1 && jump(p._i + 1);
   $('#bk', el).onclick = back;
   $('#cr', el).onclick = () => cropScreen(sc, p.corners, c => { p.corners = c; editPage(doc, idx, p) }, () => editPage(doc, idx, p));
   $('#sv', el).onclick = async () => { const dn = busy(); const t2 = doc.pages[idx]; Object.assign(t2, { corners: p.corners, filter: p.filter, rot: p.rot, bright: p.bright, contrast: p.contrast, stamps: p.stamps }); await bake(t2, sc); await saveDoc(doc); dn(); openDoc(doc.id) };
@@ -588,20 +622,20 @@ async function qrScreen() {
 
 /* ===== CROP ===== */
 async function cropScreen(sc, corners, onDone, onCancel) {
-  let pts = corners.map(c => [...c]); const el = mount(`<div class="hdr">${ibtn('close', 'cx')}<h1>${t('crop')}</h1>${ibtn('check', 'ok')}</div><div class="stage" id="stg"><canvas class="h" id="cv" style="max-width:none;max-height:none;width:100%;height:100%"></canvas></div>
-  <div class="bar c"><button class="act" id="au">${ic('auto')}${t('auto')}</button><button class="act" id="fu">${ic('full')}${t('full')}</button></div>`, { lv: 3, back: onCancel, cleanup: () => removeEventListener('resize', layout) });
-  const cv = $('#cv', el), stg = $('#stg', el), dpr = devicePixelRatio || 1; let R, drag = -1;
+  let pts = corners.map(c => [...c]); const el = mount(`<div class="hdr">${ibtn('close', 'cx')}<h1>${t('crop')}</h1>${ibtn('check', 'ok')}</div><div class="stage" id="stg"><canvas class="h" id="cv" style="max-width:none;max-height:none;width:100%;height:100%"></canvas><div class="hint2">${t('cropHint')}</div></div>
+  <div class="bar c"><button class="act" id="au">${ic('auto')}${t('auto')}</button><button class="act" id="fu">${ic('full')}${t('full')}</button></div>`, { lv: 3, cls: 'ed', back: onCancel, cleanup: () => removeEventListener('resize', layout) });
+  const cv = $('#cv', el), stg = $('#stg', el), dpr = devicePixelRatio || 1; let R, drag = -1, lastP = [0, 0];
   const layout = () => { const w = stg.clientWidth, h = stg.clientHeight; cv.width = w * dpr; cv.height = h * dpr; const m = 28, s = Math.min((w - 2 * m) / sc.width, (h - 2 * m) / sc.height); R = { s, x: (w - sc.width * s) / 2, y: (h - sc.height * s) / 2 }; draw() };
   const toS = ([a, b]) => [R.x + a * sc.width * R.s, R.y + b * sc.height * R.s];
   function draw() {
     const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(sc, R.x, R.y, sc.width * R.s, sc.height * R.s);
-    if (drag >= 0) { const [px, py] = pts[drag], r = 54, W = cv.width / dpr, [fx] = toS(pts[drag]), lx = fx < W / 2 ? W - r - 12 : r + 12, ly = r + 12, half = r / (R.s * 2.5); x.save(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.clip(); x.fillStyle = '#000'; x.fillRect(lx - r, ly - r, 2 * r, 2 * r); x.drawImage(sc, px * sc.width - half, py * sc.height - half, 2 * half, 2 * half, lx - r, ly - r, 2 * r, 2 * r); x.restore(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.beginPath(); x.moveTo(lx - 8, ly); x.lineTo(lx + 8, ly); x.moveTo(lx, ly - 8); x.lineTo(lx, ly + 8); x.strokeStyle = '#2457F5'; x.lineWidth = 1.5; x.stroke() }
-    const P2 = pts.map(toS); x.beginPath(); P2.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = 'rgba(36,87,245,.22)'; x.fill(); x.strokeStyle = '#2457F5'; x.lineWidth = 2.5; x.stroke();
-    P2.forEach(([a, b], i) => { x.beginPath(); x.arc(a, b, 13, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#2457F5'; x.lineWidth = 3; x.stroke(); const [c, d] = P2[(i + 1) % 4], mx = (a + c) / 2, my = (b + d) / 2; x.beginPath(); x.arc(mx, my, 7, 0, 7); x.fillStyle = 'rgba(255,255,255,.85)'; x.fill() });
+    if (drag >= 0) { const dp = drag < 4 ? pts[drag] : [(pts[drag - 4][0] + pts[(drag - 3) % 4][0]) / 2, (pts[drag - 4][1] + pts[(drag - 3) % 4][1]) / 2], [px, py] = dp, r = 54, W = cv.width / dpr, [fx] = toS(dp), lx = fx < W / 2 ? W - r - 12 : r + 12, ly = r + 12, half = r / (R.s * 2.5); x.save(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.clip(); x.fillStyle = '#000'; x.fillRect(lx - r, ly - r, 2 * r, 2 * r); x.drawImage(sc, px * sc.width - half, py * sc.height - half, 2 * half, 2 * half, lx - r, ly - r, 2 * r, 2 * r); x.restore(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.beginPath(); x.moveTo(lx - 8, ly); x.lineTo(lx + 8, ly); x.moveTo(lx, ly - 8); x.lineTo(lx, ly + 8); x.strokeStyle = '#2457F5'; x.lineWidth = 1.5; x.stroke() }
+    const P2 = pts.map(toS); x.save(); x.beginPath(); x.rect(R.x, R.y, sc.width * R.s, sc.height * R.s); P2.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = 'rgba(8,11,24,.55)'; x.fill('evenodd'); x.restore(); x.beginPath(); P2.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.strokeStyle = '#fff'; x.lineWidth = 2; x.stroke();
+    P2.forEach(([a, b], i) => { x.beginPath(); x.arc(a, b, 13, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#2457F5'; x.lineWidth = 3; x.stroke(); const [c, d] = P2[(i + 1) % 4], mx = (a + c) / 2, my = (b + d) / 2; x.beginPath(); x.arc(mx, my, 8, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#2457F5'; x.lineWidth = 2.5; x.stroke() });
   }
   const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
-  cv.onpointerdown = e => { const [mx, my] = pos(e); let bd = 44, bi = -1; pts.map(toS).forEach(([a, b], i) => { const d = Math.hypot(a - mx, b - my); if (d < bd) { bd = d; bi = i } }); drag = bi; if (bi >= 0) cv.setPointerCapture(e.pointerId) };
-  cv.onpointermove = e => { if (drag < 0) return; const [mx, my] = pos(e); pts[drag] = [clamp((mx - R.x) / (sc.width * R.s), 0, 1), clamp((my - R.y) / (sc.height * R.s), 0, 1)]; draw() };
+  cv.onpointerdown = e => { const [mx, my] = pos(e); lastP = [mx, my]; let bd = 44, bi = -1; const P2 = pts.map(toS); P2.forEach(([a, b], i) => { const d = Math.hypot(a - mx, b - my); if (d < bd) { bd = d; bi = i } }); if (bi < 0) { bd = 36; P2.forEach(([a, b], i) => { const [c, d2] = P2[(i + 1) % 4], d = Math.hypot((a + c) / 2 - mx, (b + d2) / 2 - my); if (d < bd) { bd = d; bi = 4 + i } }) } drag = bi; if (bi >= 0) cv.setPointerCapture(e.pointerId) };
+  cv.onpointermove = e => { if (drag < 0) return; const [mx, my] = pos(e); if (drag >= 4) { const i = drag - 4, dx = (mx - lastP[0]) / (sc.width * R.s), dy = (my - lastP[1]) / (sc.height * R.s); for (const k of [i, (i + 1) % 4]) pts[k] = [clamp(pts[k][0] + dx, 0, 1), clamp(pts[k][1] + dy, 0, 1)]; lastP = [mx, my]; draw(); return } pts[drag] = [clamp((mx - R.x) / (sc.width * R.s), 0, 1), clamp((my - R.y) / (sc.height * R.s), 0, 1)]; draw() };
   cv.onpointerup = cv.onpointercancel = () => drag = -1;
   $('#cx', el).onclick = onCancel; $('#ok', el).onclick = () => onDone(pts); $('#fu', el).onclick = () => { pts = [[0, 0], [1, 0], [1, 1], [0, 1]]; draw() }; $('#au', el).onclick = () => { pts = detect(sc, sc.width, sc.height) || DEF.map(a => [...a]); draw() };
   layout(); addEventListener('resize', layout);
@@ -610,5 +644,9 @@ async function cropScreen(sc, corners, onDone, onCancel) {
 /* ===== boot ===== */
 (async () => {
   applyLang(); await DB.open(); home(); lockApp();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+  if (NATIVE) Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, () => {
+    const sh = $$('.sheet-bg'); if (sh.length) { sh[sh.length - 1].remove(); return } if ($('.lock')) return;
+    const r = backFn ? backFn() : false; if (r === false) nat('App', 'exitApp');
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => { }); if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => { });
 })();
