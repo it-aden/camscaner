@@ -5,6 +5,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { localStorage.setItem(k, JSON.stringify(v)) } };
 const cfg = Object.assign({ sort: 'date', lang: 'ar', pdf: 'a4', q: 0.85, filter: 'magic', view: 'grid' }, LS.get('cfg', {}));
 const saveCfg = () => LS.set('cfg', cfg);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const cnv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
 const toBlob = (c, q = .9) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
@@ -19,14 +20,14 @@ const TR = {
     magic: 'تلقائي', orig: 'الأصل', bw: 'أبيض وأسود', gray: 'رمادي', light: 'إضاءة', crop: 'قص', rotate: 'تدوير', save: 'حفظ', cancel: 'إلغاء', done: 'تم', auto: 'تلقائي', full: 'كامل',
     bright: 'السطوع', contrast: 'التباين', rename: 'إعادة تسمية', del: 'حذف', delQ: 'حذف نهائياً؟', share: 'مشاركة PDF', dlPdf: 'تنزيل PDF', imgs: 'مشاركة كصور', edit: 'تعديل', moveA: 'تقديم', moveB: 'تأخير', add: 'إضافة صفحة',
     ocrRun: 'استخراج النص', copy: 'نسخ', copied: 'تم النسخ', txt: 'ملف TXT', ocrLoad: 'جارٍ تحميل محرك النص…', ocrFail: 'تعذر تحميل محرك النص (يلزم إنترنت لأول مرة)', camFail: 'تعذر فتح الكاميرا، اختر صورة', hint: 'وجّه الكاميرا نحو المستند',
-    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة', spdf: 'PDF قابل للبحث', selPages: 'تحديد صفحات', erase: 'ممحاة', sharp: 'حاد', importPdf: 'استيراد PDF', sort: 'ترتيب المستندات', byDate: 'الأحدث', byName: 'الاسم', pdfBuild: 'جارٍ إنشاء PDF قابل للبحث…' },
+    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة', spdf: 'PDF قابل للبحث', selPages: 'تحديد صفحات', folders: 'المجلدات', emptyT: 'لا توجد مستندات بعد', emptyP: 'صوّر أول مستند، أو استورد صوراً وملفات PDF من الأدوات.', folderHint: 'لتنظيم مستنداتك، افتح قائمة المستند (⋮) واختر «نقل إلى مجلد».', erase: 'ممحاة', sharp: 'حاد', importPdf: 'استيراد PDF', sort: 'ترتيب المستندات', byDate: 'الأحدث', byName: 'الاسم', pdfBuild: 'جارٍ إنشاء PDF قابل للبحث…' },
   en: { app: 'Doc Scanner', docs: 'Documents', tools: 'Tools', me: 'Settings', search: 'Search documents & text', empty: 'No documents yet<br>Tap the camera button to scan', page: 'page', pages: 'pages',
     doc: 'Document', id: 'ID Card', ocr: 'Text', importImg: 'Import images', merge: 'Merge docs', scanDoc: 'Scan document', scanId: 'ID card', scanOcr: 'Extract text', settings: 'Settings',
     lang: 'Language', pdfSize: 'PDF size', a4: 'A4', fit: 'Fit image', quality: 'Image quality', defFilter: 'Default filter', clear: 'Delete all data', clearQ: 'Delete all documents permanently?',
     magic: 'Auto', orig: 'Original', bw: 'B&W', gray: 'Gray', light: 'Light', crop: 'Crop', rotate: 'Rotate', save: 'Save', cancel: 'Cancel', done: 'Done', auto: 'Auto', full: 'Full',
     bright: 'Brightness', contrast: 'Contrast', rename: 'Rename', del: 'Delete', delQ: 'Delete permanently?', share: 'Share PDF', dlPdf: 'Download PDF', imgs: 'Share as images', edit: 'Edit', moveA: 'Move earlier', moveB: 'Move later', add: 'Add page',
     ocrRun: 'Extract text', copy: 'Copy', copied: 'Copied', txt: 'TXT file', ocrLoad: 'Loading OCR engine…', ocrFail: 'Could not load OCR engine (internet needed first time)', camFail: 'Camera unavailable, pick an image', hint: 'Point the camera at the document',
-    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', spdf: 'Searchable PDF', selPages: 'Select pages', erase: 'Eraser', sharp: 'Sharp', importPdf: 'Import PDF', sort: 'Sort documents', byDate: 'Newest', byName: 'Name', pdfBuild: 'Building searchable PDF…' }
+    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', spdf: 'Searchable PDF', selPages: 'Select pages', folders: 'Folders', emptyT: 'No documents yet', emptyP: 'Scan your first document, or import images and PDFs from Tools.', folderHint: 'To organize documents, open a document menu (⋮) and choose “Move to folder”.', erase: 'Eraser', sharp: 'Sharp', importPdf: 'Import PDF', sort: 'Sort documents', byDate: 'Newest', byName: 'Name', pdfBuild: 'Building searchable PDF…' }
 };
 const t = k => TR[cfg.lang][k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
@@ -40,7 +41,7 @@ const P = {
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
   id: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.2"/><path d="M13 10h6M13 14h5M5 16.5c.8-1.5 4.2-1.5 5 0"/>', home: '<path d="M3 11l9-8 9 8v10H3z"/><path d="M9 21v-7h6v7"/>', tools: '<path d="M14 6l4 4-9 9H5v-4zM12 8l4 4"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', merge: '<path d="M6 3v6a6 6 0 006 6h0a6 6 0 016 6M18 3v6a6 6 0 01-6 6"/>', up: '<path d="M12 19V5M5 12l7-7 7 7"/>', down: '<path d="M12 5v14M5 12l7 7 7-7"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
-  docI: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', flip: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', full: '<rect x="4" y="4" width="16" height="16"/>', pen: '<path d="M3 21l3-1 13-13-2-2L4 18zM14 6l4 4"/>', qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>', folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
+  docI: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', flip: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', full: '<rect x="4" y="4" width="16" height="16"/>', scan: '<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/>', pen: '<path d="M3 21l3-1 13-13-2-2L4 18zM14 6l4 4"/>', qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>', folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
   auto: '<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M9 12h6"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24">${P[n]}</svg>`;
@@ -390,9 +391,10 @@ async function home(tab) {
 }
 function fmtDate(ts) { return new Date(ts).toLocaleDateString(cfg.lang === 'ar' ? 'ar' : 'en', { year: 'numeric', month: 'short', day: 'numeric' }) }
 function drawHome() {
-  const sel = S.sel, hdr = sel ? `${ibtn('close', 'x')}<h1>${sel.size} ${t('selN')}</h1>${ibtn('merge', 'mg')}${ibtn('trash', 'dl')}` : `<h1>${t('app')}</h1>${S.tab === 'docs' ? ibtn(cfg.view === 'grid' ? 'list' : 'grid', 'vw') + ibtn('check', 'sl') : ''}`;
-  const tabs = `<div class="tabs"><button class="tab ${S.tab === 'docs' ? 'on' : ''}" data-t="docs">${ic('home')}${t('docs')}</button><div class="gap"></div><button class="tab ${S.tab === 'tools' ? 'on' : ''}" data-t="tools">${ic('tools')}${t('tools')}</button><button class="tab ${S.tab === 'me' ? 'on' : ''}" data-t="me">${ic('user')}${t('me')}</button></div>`;
-  const el = mount(`<div class="hdr">${hdr}</div><div class="body" id="bd"></div>${tabs}<button class="fab" id="fab">${ic('cam')}</button>`, { back: () => { if (S.sel) { S.sel = null; drawHome() } else if (S.tab !== 'docs') { S.tab = 'docs'; drawHome() } } });
+  const sel = S.sel, hdr = sel ? `${ibtn('close', 'x')}<h1>${sel.size} ${t('selN')}</h1>${ibtn('merge', 'mg')}${ibtn('trash', 'dl')}` : `<h1>${t(S.tab)}</h1>${S.tab === 'docs' ? ibtn(cfg.view === 'grid' ? 'list' : 'grid', 'vw') + ibtn('check', 'sl') : ''}`;
+  const tb = (k, n) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${ic(n)}${t(k)}</button>`;
+  const tabs = `<nav class="dock">${tb('docs', 'home')}${tb('folders', 'folder')}<button class="scan" id="fab" aria-label="${t('scanDoc')}">${ic('scan')}</button>${tb('tools', 'tools')}${tb('me', 'user')}</nav>`;
+  const el = mount(`<div class="hdr ${sel ? '' : 'big'}">${hdr}</div><div class="body" id="bd"></div>${tabs}`, { back: () => { if (S.sel) { S.sel = null; drawHome() } else if (S.tab !== 'docs') { S.tab = 'docs'; drawHome() } } });
   $$('.tab', el).forEach(b => b.onclick = () => { S.tab = b.dataset.t; S.sel = null; drawHome() }); $('#fab', el).onclick = () => openCamera({ mode: 'doc' });
   if ($('#vw', el)) $('#vw', el).onclick = () => { cfg.view = cfg.view === 'grid' ? 'list' : 'grid'; saveCfg(); drawHome() };
   if ($('#sl', el)) $('#sl', el).onclick = () => { S.sel = new Set(); drawHome() };
@@ -400,14 +402,14 @@ function drawHome() {
   if ($('#dl', el)) $('#dl', el).onclick = async () => { if (!sel.size || !await confirm2(t('delQ'))) return; for (const id of sel) await softDel(id); toast(t('moved')); home() };
   if ($('#mg', el)) $('#mg', el).onclick = async () => { if (sel.size < 2) return; const ds = S.docs.filter(d => sel.has(d.id)), m = { id: uid(), name: ds[0].name + ' +', created: Date.now(), pages: ds.flatMap(d => d.pages) }; await saveDoc(m); toast(t('mergeDone')); home() };
   const bd = $('#bd', el);
-  if (S.tab === 'docs') homeDocs(bd); else if (S.tab === 'tools') homeTools(bd); else homeSettings(bd);
-  $('#fab', el).style.display = sel ? 'none' : '';
+  if (S.tab === 'docs') homeDocs(bd); else if (S.tab === 'folders') homeFolders(bd); else if (S.tab === 'tools') homeTools(bd); else homeSettings(bd);
+  $('.dock', el).style.display = sel ? 'none' : '';
 }
 function homeDocs(bd) {
   bd.innerHTML = `<div class="search">${ic('search')}<input id="q" placeholder="${t('search')}" value="${S.q.replace(/"/g, '&quot;')}"></div><div class="chips">${[''].concat([...new Set(S.docs.map(d => d.folder).filter(Boolean))]).map(f => `<button class="chip ${S.folder === f ? 'on' : ''}" data-f="${f.replace(/"/g, '&quot;')}">${f || t('all')}</button>`).join('')}</div><div id="gl"></div>`; $$('.chip', bd).forEach(c => c.onclick = () => { S.folder = c.dataset.f; drawHome() });
   const draw = () => {
     const q = S.q.toLowerCase(), ds = S.docs.filter(d => (!S.folder || d.folder === S.folder) && (!q || d.name.toLowerCase().includes(q) || d.pages.some(p => (p.text || '').toLowerCase().includes(q)))), gl = $('#gl', bd);
-    if (!ds.length) { gl.innerHTML = `<div class="empty">${ic('docI')}<div>${t('empty')}</div></div>`; return }
+    if (!ds.length) { gl.innerHTML = `<div class="empty"><svg class="eill" viewBox="0 0 128 128" fill="none"><rect x="30" y="16" width="68" height="92" rx="10" fill="var(--card)" stroke="var(--bd)" stroke-width="2"/><rect x="42" y="34" width="44" height="6" rx="3" fill="var(--pt)"/><rect x="42" y="48" width="44" height="6" rx="3" fill="var(--pt)"/><rect x="42" y="62" width="28" height="6" rx="3" fill="var(--pt)"/><rect x="18" y="80" width="92" height="5" rx="2.5" fill="#FFB020"/></svg><h2>${t('emptyT')}</h2><p>${t('emptyP')}</p><button class="pill" id="e1">${t('scanDoc')}</button></div>`; $('#e1', gl).onclick = () => openCamera({ mode: 'doc' }); return }
     gl.innerHTML = `<div class="grid ${cfg.view}">` + ds.map(d => `<div class="card ${S.sel && S.sel.has(d.id) ? 'sel' : ''}" data-id="${d.id}"><div class="th" style="background-image:url(${d.thumb})"></div><span class="badge">${d.pages.length}</span>${S.sel ? `<span class="chk">${S.sel.has(d.id) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : ''}<div class="meta"><div class="nm">${d.name.replace(/</g, '&lt;')}</div><div class="sub">${fmtDate(d.updated)}</div></div></div>`).join('') + '</div>';
     $$('.card', gl).forEach(c => {
       let tm, lp = false; const id = c.dataset.id;
@@ -417,13 +419,18 @@ function homeDocs(bd) {
   };
   $('#q', bd).oninput = e => { S.q = e.target.value; draw() }; draw();
 }
+function homeFolders(bd) {
+  const fs = [...new Set(S.docs.map(d => d.folder).filter(Boolean))], row = (f, label, n) => `<button class="frow" data-f="${esc(f)}"><span class="fi">${ic('folder')}</span><span class="fn">${esc(label)}</span><span class="fc">${n}</span></button>`;
+  bd.innerHTML = `<div class="grp">${row('', t('all'), S.docs.length)}${fs.map(f => row(f, f, S.docs.filter(d => d.folder === f).length)).join('')}</div>${fs.length ? '' : `<p class="note">${t('folderHint')}</p>`}`;
+  $$('.frow', bd).forEach(b => b.onclick = () => { S.folder = b.dataset.f; S.tab = 'docs'; drawHome() });
+}
 function homeTools(bd) {
   const T = [['cam', t('scanDoc'), () => openCamera({ mode: 'doc' })], ['id', t('scanId'), () => openCamera({ mode: 'id' })], ['text', t('scanOcr'), () => openCamera({ mode: 'ocr' })], ['img', t('importImg'), () => importImages()], ['pdf', t('importPdf'), () => importPdf()], ['qr', t('qr'), () => qrScreen()], ['merge', t('merge'), () => { S.tab = 'docs'; S.sel = new Set(); drawHome() }], ['gear', t('settings'), () => { S.tab = 'me'; drawHome() }]];
   bd.innerHTML = `<div class="tools">${T.map((x, i) => `<button class="tool" data-i="${i}">${ic(x[0])}<span>${x[1]}</span></button>`).join('')}</div>`; $$('.tool', bd).forEach(b => b.onclick = T[b.dataset.i][2]);
 }
 function homeSettings(bd) {
   const opt = (v, arr) => arr.map(([k, l]) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${l}</option>`).join('');
-  bd.innerHTML = `<div class="row"><span>${t('lang')}</span><select id="s1">${opt(cfg.lang, [['ar', 'العربية'], ['en', 'English']])}</select></div>
+  bd.innerHTML = `<div class="grp"><div class="row"><span>${t('lang')}</span><select id="s1">${opt(cfg.lang, [['ar', 'العربية'], ['en', 'English']])}</select></div>
   <div class="row"><span>${t('sort')}</span><select id="s5">${opt(cfg.sort, [['date', t('byDate')], ['name', t('byName')]])}</select></div>
   <div class="row"><span>${t('pdfSize')}</span><select id="s2">${opt(cfg.pdf, [['a4', t('a4')], ['fit', t('fit')]])}</select></div>
   <div class="row"><span>${t('quality')}</span><select id="s3">${opt(cfg.q, [[.7, '70%'], [.85, '85%'], [.95, '95%']])}</select></div>
@@ -432,7 +439,7 @@ function homeSettings(bd) {
   <div class="row" id="bk1"><span>${t('backup')}</span>${ic('share').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="bk2"><span>${t('restoreB')}</span>${ic('down').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="tr"><span>${t('trash')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div>
-  <div class="row" id="clr" style="color:var(--red)"><span>${t('clear')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div>`;
+  <div class="row" id="clr" style="color:var(--red)"><span>${t('clear')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div></div>`;
   $('#s1', bd).onchange = e => { cfg.lang = e.target.value; saveCfg(); applyLang(); drawHome() };
   $('#s5', bd).onchange = e => { cfg.sort = e.target.value; saveCfg() }; $('#s2', bd).onchange = e => { cfg.pdf = e.target.value; saveCfg() }; $('#s3', bd).onchange = e => { cfg.q = +e.target.value; saveCfg() }; $('#s4', bd).onchange = e => { cfg.filter = e.target.value; saveCfg() };
   $('#bk1', bd).onclick = backupAll; $('#bk2', bd).onclick = restoreBackup; $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
@@ -456,7 +463,7 @@ async function openCamera({ mode = 'doc', docId = null } = {}) {
   let stream, timer, track, torch = false, shots = [], idStage = 0, autoOn = LS.get('auto', true), lastQ = null, stable = 0, cool = 0;
   const stop = () => { clearInterval(timer); stream && stream.getTracks().forEach(t => t.stop()) };
   const close = () => { stop(); docId ? openDoc(docId) : home() };
-  const el = mount(`<video playsinline muted autoplay></video><canvas class="ov"></canvas>
+  const el = mount(`<video playsinline muted autoplay></video><div class="vf"><i></i><i></i><i></i><i></i><b class="beam"></b></div><canvas class="ov"></canvas>
   <div class="top">${ibtn('close', 'cx')}<span><button class="ib" id="au" title="${t('autoCap')}">${ic('auto')}</button><button class="ib" id="fl">${ic('flash')}</button></span></div>
   <div class="hint"><span id="hn">${mode === 'id' ? t('idFront') : t('hint')}</span></div>
   <div class="bot"><div class="modes">${[['doc', t('doc')], ['id', t('id')], ['ocr', t('ocr')]].map(([k, l]) => `<button data-m="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -504,7 +511,7 @@ async function openCamera({ mode = 'doc', docId = null } = {}) {
       if (lastQ && ar > .25 && q.every((p1, i) => Math.hypot(p1[0] - lastQ[i][0], p1[1] - lastQ[i][1]) < .02)) stable++; else stable = 0; lastQ = q;
       if (autoOn && stable >= 3 && Date.now() > cool) { cool = Date.now() + 2500; stable = 0; $('#sh', el).click() }
       const s = Math.max(cw / v.videoWidth, ch / v.videoHeight), ox = (cw - v.videoWidth * s) / 2, oy = (ch - v.videoHeight * s) / 2;
-      x.beginPath(); q.forEach(([a, b], i) => { const X = a * v.videoWidth * s + ox, Y = b * v.videoHeight * s + oy; i ? x.lineTo(X, Y) : x.moveTo(X, Y) }); x.closePath(); x.fillStyle = 'rgba(25,188,170,.22)'; x.fill(); x.strokeStyle = '#19bcaa'; x.lineWidth = 3; x.stroke();
+      x.beginPath(); q.forEach(([a, b], i) => { const X = a * v.videoWidth * s + ox, Y = b * v.videoHeight * s + oy; i ? x.lineTo(X, Y) : x.moveTo(X, Y) }); x.closePath(); x.fillStyle = 'rgba(36,87,245,.28)'; x.fill(); x.strokeStyle = '#FFB020'; x.lineWidth = 3; x.stroke();
     }, 450);
   } catch { stream = null; toast(t('camFail')); }
 }
@@ -540,7 +547,7 @@ async function openDoc(id, keepSel) {
 async function editPage(doc, idx, st) {
   const p = st || { ...doc.pages[idx], corners: doc.pages[idx].corners.map(c => [...c]) }; const back = () => openDoc(doc.id);
   const sc = await srcCanvas(p.orig), F = ['magic', 'sharp', 'orig', 'light', 'gray', 'bw'];
-  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('edit')}</h1><button class="pill" id="sv" style="background:#fff;color:var(--p);padding:8px 20px">${t('save')}</button></div><div class="stage" id="stg"><canvas id="pv"></canvas></div>
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('edit')}</h1><button class="pill sm" id="sv">${t('save')}</button></div><div class="stage" id="stg"><canvas id="pv"></canvas></div>
   <div class="sliders"><label>${t('bright')}<input type="range" id="br" min="-50" max="50" value="${p.bright || 0}"></label><label>${t('contrast')}<input type="range" id="ct" min="-50" max="50" value="${p.contrast || 0}"></label></div>
   <div class="bar" id="fb">${F.map(f => `<button class="act ${f === p.filter ? 'on' : ''}" data-f="${f}"><span class="fth" data-f="${f}"></span>${t(f)}</button>`).join('')}</div>
   <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div><div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button><button class="act" id="er">${ic('close')}${t('erase')}</button></div>`, { back });
@@ -631,9 +638,9 @@ async function cropScreen(sc, corners, onDone, onCancel) {
   const toS = ([a, b]) => [R.x + a * sc.width * R.s, R.y + b * sc.height * R.s];
   function draw() {
     const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(sc, R.x, R.y, sc.width * R.s, sc.height * R.s);
-    if (drag >= 0) { const [px, py] = pts[drag], r = 54, W = cv.width / dpr, [fx] = toS(pts[drag]), lx = fx < W / 2 ? W - r - 12 : r + 12, ly = r + 12, half = r / (R.s * 2.5); x.save(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.clip(); x.fillStyle = '#000'; x.fillRect(lx - r, ly - r, 2 * r, 2 * r); x.drawImage(sc, px * sc.width - half, py * sc.height - half, 2 * half, 2 * half, lx - r, ly - r, 2 * r, 2 * r); x.restore(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.beginPath(); x.moveTo(lx - 8, ly); x.lineTo(lx + 8, ly); x.moveTo(lx, ly - 8); x.lineTo(lx, ly + 8); x.strokeStyle = '#19bcaa'; x.lineWidth = 1.5; x.stroke() }
-    const P2 = pts.map(toS); x.beginPath(); P2.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = 'rgba(25,188,170,.2)'; x.fill(); x.strokeStyle = '#19bcaa'; x.lineWidth = 2.5; x.stroke();
-    P2.forEach(([a, b], i) => { x.beginPath(); x.arc(a, b, 13, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#19bcaa'; x.lineWidth = 3; x.stroke(); const [c, d] = P2[(i + 1) % 4], mx = (a + c) / 2, my = (b + d) / 2; x.beginPath(); x.arc(mx, my, 7, 0, 7); x.fillStyle = 'rgba(255,255,255,.85)'; x.fill() });
+    if (drag >= 0) { const [px, py] = pts[drag], r = 54, W = cv.width / dpr, [fx] = toS(pts[drag]), lx = fx < W / 2 ? W - r - 12 : r + 12, ly = r + 12, half = r / (R.s * 2.5); x.save(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.clip(); x.fillStyle = '#000'; x.fillRect(lx - r, ly - r, 2 * r, 2 * r); x.drawImage(sc, px * sc.width - half, py * sc.height - half, 2 * half, 2 * half, lx - r, ly - r, 2 * r, 2 * r); x.restore(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.beginPath(); x.moveTo(lx - 8, ly); x.lineTo(lx + 8, ly); x.moveTo(lx, ly - 8); x.lineTo(lx, ly + 8); x.strokeStyle = '#2457F5'; x.lineWidth = 1.5; x.stroke() }
+    const P2 = pts.map(toS); x.beginPath(); P2.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = 'rgba(36,87,245,.22)'; x.fill(); x.strokeStyle = '#2457F5'; x.lineWidth = 2.5; x.stroke();
+    P2.forEach(([a, b], i) => { x.beginPath(); x.arc(a, b, 13, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#2457F5'; x.lineWidth = 3; x.stroke(); const [c, d] = P2[(i + 1) % 4], mx = (a + c) / 2, my = (b + d) / 2; x.beginPath(); x.arc(mx, my, 7, 0, 7); x.fillStyle = 'rgba(255,255,255,.85)'; x.fill() });
   }
   const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
   cv.onpointerdown = e => { const [mx, my] = pos(e); let bd = 44, bi = -1; pts.map(toS).forEach(([a, b], i) => { const d = Math.hypot(a - mx, b - my); if (d < bd) { bd = d; bi = i } }); drag = bi; if (bi >= 0) cv.setPointerCapture(e.pointerId) };

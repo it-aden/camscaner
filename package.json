@@ -12,6 +12,7 @@
   "@capacitor/core": "^7.6.11",
   "@capacitor/filesystem": "^7.1.9",
   "@capacitor/share": "^7.0.4",
+  "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
   "@tesseract.js-data/ara": "^1.0.0",
   "@tesseract.js-data/eng": "^1.0.0",
   "pdf-lib": "^1.17.1",

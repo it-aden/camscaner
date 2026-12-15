@@ -16,3 +16,5 @@ fs.mkdirSync(path.join(out, 'lib'), { recursive: true });
 cp(nm + 'pdf-lib/dist/pdf-lib.min.js', 'lib/pdf-lib.min.js');
 cp(nm + 'pdfjs-dist/build/pdf.min.js', 'lib/pdf.min.js');
 cp(nm + 'pdfjs-dist/build/pdf.worker.min.js', 'lib/pdf.worker.min.js');
+fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
+for (const w of [400, 500, 700]) for (const sub of ['arabic', 'latin']) cp(`${nm}@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-${sub}-${w}-normal.woff2`, `fonts/${sub}-${w}.woff2`);
