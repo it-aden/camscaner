@@ -19,14 +19,14 @@ const TR = {
     magic: 'تلقائي', orig: 'الأصل', bw: 'أبيض وأسود', gray: 'رمادي', light: 'إضاءة', crop: 'قص', rotate: 'تدوير', save: 'حفظ', cancel: 'إلغاء', done: 'تم', auto: 'تلقائي', full: 'كامل',
     bright: 'السطوع', contrast: 'التباين', rename: 'إعادة تسمية', del: 'حذف', delQ: 'حذف نهائياً؟', share: 'مشاركة PDF', dlPdf: 'تنزيل PDF', imgs: 'مشاركة كصور', edit: 'تعديل', moveA: 'تقديم', moveB: 'تأخير', add: 'إضافة صفحة',
     ocrRun: 'استخراج النص', copy: 'نسخ', copied: 'تم النسخ', txt: 'ملف TXT', ocrLoad: 'جارٍ تحميل محرك النص…', ocrFail: 'تعذر تحميل محرك النص (يلزم إنترنت لأول مرة)', camFail: 'تعذر فتح الكاميرا، اختر صورة', hint: 'وجّه الكاميرا نحو المستند',
-    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة' },
+    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة' },
   en: { app: 'Doc Scanner', docs: 'Documents', tools: 'Tools', me: 'Settings', search: 'Search documents & text', empty: 'No documents yet<br>Tap the camera button to scan', page: 'page', pages: 'pages',
     doc: 'Document', id: 'ID Card', ocr: 'Text', importImg: 'Import images', merge: 'Merge docs', scanDoc: 'Scan document', scanId: 'ID card', scanOcr: 'Extract text', settings: 'Settings',
     lang: 'Language', pdfSize: 'PDF size', a4: 'A4', fit: 'Fit image', quality: 'Image quality', defFilter: 'Default filter', clear: 'Delete all data', clearQ: 'Delete all documents permanently?',
     magic: 'Auto', orig: 'Original', bw: 'B&W', gray: 'Gray', light: 'Light', crop: 'Crop', rotate: 'Rotate', save: 'Save', cancel: 'Cancel', done: 'Done', auto: 'Auto', full: 'Full',
     bright: 'Brightness', contrast: 'Contrast', rename: 'Rename', del: 'Delete', delQ: 'Delete permanently?', share: 'Share PDF', dlPdf: 'Download PDF', imgs: 'Share as images', edit: 'Edit', moveA: 'Move earlier', moveB: 'Move later', add: 'Add page',
     ocrRun: 'Extract text', copy: 'Copy', copied: 'Copied', txt: 'TXT file', ocrLoad: 'Loading OCR engine…', ocrFail: 'Could not load OCR engine (internet needed first time)', camFail: 'Camera unavailable, pick an image', hint: 'Point the camera at the document',
-    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash' }
+    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored' }
 };
 const t = k => TR[cfg.lang][k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
@@ -205,23 +205,93 @@ async function newPage(blob, corners, filter) {
 }
 
 /* ===== PDF / share ===== */
-async function makePDF(pages) {
-  const enc = new TextEncoder(), parts = [], off = []; let len = 0;
+function md5(bytes) {
+  const K = new Uint32Array(64), S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21]; for (let i = 0; i < 64; i++)K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+  const n = bytes.length, l = ((n + 8) >> 6) + 1, w = new Uint32Array(l * 16); for (let i = 0; i < n; i++)w[i >> 2] |= bytes[i] << ((i & 3) * 8); w[n >> 2] |= 0x80 << ((n & 3) * 8); w[l * 16 - 2] = (n * 8) >>> 0; w[l * 16 - 1] = Math.floor(n / 536870912);
+  let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+  for (let i = 0; i < l; i++) {
+    let A = a0, B = b0, C = c0, D = d0;
+    for (let j = 0; j < 64; j++) { let F, g; const r = j >> 4; if (r == 0) { F = (B & C) | (~B & D); g = j } else if (r == 1) { F = (D & B) | (~D & C); g = (5 * j + 1) & 15 } else if (r == 2) { F = B ^ C ^ D; g = (3 * j + 5) & 15 } else { F = C ^ (B | ~D); g = (7 * j) & 15 }
+      F = (F + A + K[j] + w[i * 16 + g]) >>> 0; A = D; D = C; C = B; const sh = S[(r << 2) | (j & 3)]; B = (B + ((F << sh) | (F >>> (32 - sh)))) >>> 0 }
+    a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+  }
+  const o = new Uint8Array(16), dv = new DataView(o.buffer); dv.setUint32(0, a0, true); dv.setUint32(4, b0, true); dv.setUint32(8, c0, true); dv.setUint32(12, d0, true); return o;
+}
+function rc4(key, data) { const s = new Uint8Array(256); for (let i = 0; i < 256; i++)s[i] = i; let j = 0; for (let i = 0; i < 256; i++) { j = (j + s[i] + key[i % key.length]) & 255;[s[i], s[j]] = [s[j], s[i]] } const o = new Uint8Array(data.length); let a = 0, b = 0; for (let k = 0; k < data.length; k++) { a = (a + 1) & 255; b = (b + s[a]) & 255;[s[a], s[b]] = [s[b], s[a]]; o[k] = data[k] ^ s[(s[a] + s[b]) & 255] } return o }
+const cat = (...a) => { const o = new Uint8Array(a.reduce((x, y) => x + y.length, 0)); let p = 0; for (const y of a) { o.set(y, p); p += y.length } return o };
+const hex = u => [...u].map(b => b.toString(16).padStart(2, '0')).join('');
+function pdfCrypt(pw) { // standard security handler, RC4 128-bit (V2/R3)
+  const PAD = Uint8Array.from([0x28, 0xBF, 0x4E, 0x5E, 0x4E, 0x75, 0x8A, 0x41, 0x64, 0x00, 0x4E, 0x56, 0xFF, 0xFA, 0x01, 0x08, 0x2E, 0x2E, 0x00, 0xB6, 0xD0, 0x68, 0x3E, 0x80, 0x2F, 0x0C, 0xA9, 0xFE, 0x64, 0x53, 0x69, 0x7A]);
+  const pad = s => { const b = new TextEncoder().encode(s).slice(0, 32), o = new Uint8Array(32); o.set(b); o.set(PAD.slice(0, 32 - b.length), b.length); return o };
+  const ownerPad = pad(hex(crypto.getRandomValues(new Uint8Array(12)))); let h = md5(ownerPad); for (let i = 0; i < 50; i++)h = md5(h); const ok = h.slice(0, 16);
+  let O = rc4(ok, pad(pw)); for (let i = 1; i <= 19; i++)O = rc4(ok.map(b => b ^ i), O);
+  const P = Uint8Array.from([0xFC, 0xFF, 0xFF, 0xFF]), id = crypto.getRandomValues(new Uint8Array(16));
+  let k = md5(cat(pad(pw), O, P, id)); for (let i = 0; i < 50; i++)k = md5(k.slice(0, 16)); const key = k.slice(0, 16);
+  let U = rc4(key, md5(cat(PAD, id))); for (let i = 1; i <= 19; i++)U = rc4(key.map(b => b ^ i), U); U = cat(U, new Uint8Array(16));
+  return { O, U, id, enc: (n, d) => rc4(md5(cat(key, Uint8Array.from([n & 255, (n >> 8) & 255, (n >> 16) & 255, 0, 0]))).slice(0, 16), d) };
+}
+async function makePDF(pages, pw) {
+  const enc = new TextEncoder(), parts = [], off = []; let len = 0, cr = pw ? pdfCrypt(pw) : null;
   const push = d => { const u = typeof d === 'string' ? enc.encode(d) : d; parts.push(u); len += u.length };
   const begin = id => { off[id] = len; push(`${id} 0 obj\n`) };
   push('%PDF-1.4\n'); const N = pages.length, kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
   begin(1); push('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n'); begin(2); push(`<< /Type /Pages /Kids [${kids}] /Count ${N} >>\nendobj\n`);
   for (let i = 0; i < N; i++) {
-    const p = pages[i], jpg = new Uint8Array(await p.res.arrayBuffer()), pg = 3 + i * 3; let pw, ph, dw, dh, dx = 0, dy = 0;
-    if (cfg.pdf === 'a4') { pw = 595; ph = 842; const s = Math.min(pw / p.w, ph / p.h); dw = p.w * s; dh = p.h * s; dx = (pw - dw) / 2; dy = (ph - dh) / 2 } else { pw = dw = Math.round(p.w * .75); ph = dh = Math.round(p.h * .75) }
-    begin(pg); push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${pg + 2} 0 R >> >> /Contents ${pg + 1} 0 R >>\nendobj\n`);
-    const cs = `q ${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${dx.toFixed(2)} ${dy.toFixed(2)} cm /Im0 Do Q`; begin(pg + 1); push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
+    const p = pages[i], pg = 3 + i * 3; let jpg = new Uint8Array(await p.res.arrayBuffer()), pw_, ph, dw, dh, dx = 0, dy = 0;
+    if (cfg.pdf === 'a4') { pw_ = 595; ph = 842; const sc = Math.min(pw_ / p.w, ph / p.h); dw = p.w * sc; dh = p.h * sc; dx = (pw_ - dw) / 2; dy = (ph - dh) / 2 } else { pw_ = dw = Math.round(p.w * .75); ph = dh = Math.round(p.h * .75) }
+    begin(pg); push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw_} ${ph}] /Resources << /XObject << /Im0 ${pg + 2} 0 R >> >> /Contents ${pg + 1} 0 R >>\nendobj\n`);
+    let cs = enc.encode(`q ${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${dx.toFixed(2)} ${dy.toFixed(2)} cm /Im0 Do Q`); if (cr) { cs = cr.enc(pg + 1, cs); jpg = cr.enc(pg + 2, jpg) }
+    begin(pg + 1); push(`<< /Length ${cs.length} >>\nstream\n`); push(cs); push('\nendstream\nendobj\n');
     begin(pg + 2); push(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); push(jpg); push('\nendstream\nendobj\n');
   }
-  const total = 3 + N * 3, xr = len; push(`xref\n0 ${total}\n0000000000 65535 f \n`);
+  let total = 3 + N * 3; const eid = cr ? total++ : 0;
+  if (cr) { begin(eid); push(`<< /Filter /Standard /V 2 /R 3 /Length 128 /P -4 /O <${hex(cr.O)}> /U <${hex(cr.U)}> >>\nendobj\n`) }
+  const xr = len; push(`xref\n0 ${total}\n0000000000 65535 f \n`);
   for (let i = 1; i < total; i++)push(String(off[i]).padStart(10, '0') + ' 00000 n \n');
-  push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+  push(`trailer\n<< /Size ${total} /Root 1 0 R${cr ? ` /Encrypt ${eid} 0 R /ID [<${hex(cr.id)}> <${hex(cr.id)}>]` : ''} >>\nstartxref\n${xr}\n%%EOF`);
   return new Blob(parts, { type: 'application/pdf' });
+}
+/* ===== ZIP / DOCX / BACKUP ===== */
+const crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++)c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return t })();
+const crc32 = d => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++)c = crcT[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0 };
+function zip(files, mime) {
+  const parts = [], cd = [], enc = new TextEncoder(); let off = 0;
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, f.data.length, true); lh.setUint32(22, f.data.length, true); lh.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(lh.buffer), nm, f.data);
+    const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, f.data.length, true); ch.setUint32(24, f.data.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    cd.push(new Uint8Array(ch.buffer), nm); off += 30 + nm.length + f.data.length;
+  }
+  const cds = cd.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cds, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cd, new Uint8Array(e.buffer)], { type: mime });
+}
+async function makeDocx(doc) {
+  const enc = new TextEncoder(), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), files = [], rels = []; let body = ''; const n = doc.pages.length;
+  for (let i = 0; i < n; i++) {
+    const p = doc.pages[i], k = i + 1; files.push({ name: `word/media/img${k}.jpg`, data: new Uint8Array(await p.res.arrayBuffer()) });
+    rels.push(`<Relationship Id="rI${k}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img${k}.jpg"/>`);
+    let w = 5400000, h = Math.round(w * p.h / p.w); if (h > 7600000) { w = Math.round(w * 7600000 / h); h = 7600000 }
+    body += `<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${w}" cy="${h}"/><wp:docPr id="${k}" name="img${k}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${k}" name="img${k}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rI${k}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+    if (p.text) for (const line of p.text.split('\n')) { if (!line.trim()) continue; const rtl = /[؀-ۿ]/.test(line); body += `<w:p>${rtl ? '<w:pPr><w:bidi/></w:pPr>' : ''}<w:r>${rtl ? '<w:rPr><w:rtl/></w:rPr>' : ''}<w:t xml:space="preserve">${esc(line)}</w:t></w:r></w:p>` }
+    if (i < n - 1) body += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  }
+  const x = s => ({ name: s[0], data: enc.encode(s[1]) }), H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zip([x(['[Content_Types].xml', `${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`]),
+  x(['_rels/.rels', `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`]),
+  x(['word/_rels/document.xml.rels', `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels.join('')}</Relationships>`]),
+  x(['word/document.xml', `${H}<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}</w:body></w:document>`]), ...files], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+}
+const du = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b) });
+async function backupAll() {
+  const dn = busy(); try {
+    const out = []; for (const d of await DB.all()) { const c = { ...d, pages: [] }; for (const p of d.pages) c.pages.push({ ...p, orig: await du(p.orig), res: await du(p.res) }); out.push(c) }
+    const f = new File([new Blob([JSON.stringify({ v: 1, docs: out })])], `scanner-backup-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' }); await shareFiles([f], 'Backup');
+  } finally { dn() }
+}
+async function restoreBackup() {
+  const [f] = await pickFiles(false, '.json,application/json'); if (!f) return; const dn = busy();
+  try { const j = JSON.parse(await f.text()); for (const d of j.docs) { for (const p of d.pages) { p.orig = await (await fetch(p.orig)).blob(); p.res = await (await fetch(p.res)).blob() } await DB.put(d) } toast(t('restored')); home() } catch { toast('✕') } finally { dn() }
 }
 const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
 const b64 = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(blob) });
@@ -250,7 +320,9 @@ async function runOCR(doc, idxs) {
   const wk = await Tesseract.createWorker('ara+eng', 1, { workerPath: 'ocr/worker.min.js', corePath: 'ocr/', langPath: 'ocr/lang', workerBlobURL: false, logger: m => { if (m.status === 'recognizing text') pg(((cur + m.progress) / idxs.length) * 100) } });
   const out = [];
   for (let k = 0; k < idxs.length; k++) { cur = k; $('#st', s.el) && ($('#st', s.el).textContent = `${k + 1} / ${idxs.length}`); const r = await wk.recognize(doc.pages[idxs[k]].res); doc.pages[idxs[k]].text = r.data.text.trim(); out.push(doc.pages[idxs[k]].text) }
-  await wk.terminate(); await saveDoc(doc);
+  await wk.terminate();
+  if (doc.auto) { const ln = (doc.pages[idxs[0]].text || '').split('\n').map(z => z.trim()).find(z => z.length >= 4); if (ln) { doc.name = ln.slice(0, 40); doc.auto = false; toast(doc.name) } }
+  await saveDoc(doc);
   const text = out.join('\n\n').trim(); s.el.innerHTML = `<h2>${t('ocrRun')}</h2><textarea id="tx" dir="auto">${text.replace(/</g, '&lt;') || t('noText')}</textarea><div class="btns"><button class="pill o" id="cp">${t('copy')}</button><button class="pill o" id="tf">${t('txt')}</button><button class="pill" id="cl">${t('done')}</button></div>`;
   $('#cp', s.el).onclick = async () => { try { await navigator.clipboard.writeText($('#tx', s.el).value); toast(t('copied')) } catch { $('#tx', s.el).select(); document.execCommand('copy'); toast(t('copied')) } };
   $('#tf', s.el).onclick = () => download(new Blob([$('#tx', s.el).value], { type: 'text/plain;charset=utf-8' }), safe(doc.name) + '.txt'); $('#cl', s.el).onclick = s.close;
@@ -301,15 +373,17 @@ function homeSettings(bd) {
   <div class="row"><span>${t('quality')}</span><select id="s3">${opt(cfg.q, [[.7, '70%'], [.85, '85%'], [.95, '95%']])}</select></div>
   <div class="row"><span>${t('defFilter')}</span><select id="s4">${opt(cfg.filter, ['magic', 'orig', 'bw', 'gray', 'light'].map(k => [k, t(k)]))}</select></div>
   <div class="row" id="pn"><span>${t('pinLock')}</span><span class="sw ${cfg.pin ? 'on' : ''}"></span></div>
+  <div class="row" id="bk1"><span>${t('backup')}</span>${ic('share').replace('<svg', '<svg width=22 height=22')}</div>
+  <div class="row" id="bk2"><span>${t('restoreB')}</span>${ic('down').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="tr"><span>${t('trash')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="clr" style="color:var(--red)"><span>${t('clear')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div>`;
   $('#s1', bd).onchange = e => { cfg.lang = e.target.value; saveCfg(); applyLang(); drawHome() };
   $('#s2', bd).onchange = e => { cfg.pdf = e.target.value; saveCfg() }; $('#s3', bd).onchange = e => { cfg.q = +e.target.value; saveCfg() }; $('#s4', bd).onchange = e => { cfg.filter = e.target.value; saveCfg() };
-  $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
+  $('#bk1', bd).onclick = backupAll; $('#bk2', bd).onclick = restoreBackup; $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
   $('#clr', bd).onclick = async () => { if (await confirm2(t('clearQ'))) { await DB.clear(); home() } };
 }
-function pickFiles(multiple = true) {
-  return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = multiple; i.onchange = () => res([...i.files]); i.oncancel = () => res([]); i.click() });
+function pickFiles(multiple = true, accept = 'image/*') {
+  return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = multiple; i.onchange = () => res([...i.files]); i.oncancel = () => res([]); i.click() });
 }
 async function importImages(docId) {
   const files = await pickFiles(); if (!files.length) return; const done = busy();
@@ -317,7 +391,7 @@ async function importImages(docId) {
 }
 async function addPages(pages, docId, name) {
   let d = docId ? await DB.get(docId) : null;
-  if (!d) d = { id: uid(), name: name || `${t('scan')} ${new Date().toLocaleString(cfg.lang === 'ar' ? 'ar' : 'en', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`, created: Date.now(), pages: [] };
+  if (!d) d = { id: uid(), auto: !name, name: name || `${t('scan')} ${new Date().toLocaleString(cfg.lang === 'ar' ? 'ar' : 'en', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`, created: Date.now(), pages: [] };
   d.pages.push(...pages); await saveDoc(d); openDoc(d.id); return d;
 }
 
@@ -385,11 +459,11 @@ async function openDoc(id) {
   const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="ttl">${doc.name.replace(/</g, '&lt;')}</h1>${ibtn('more', 'mo')}</div><div class="body" style="padding-bottom:90px"><div class="pages">${doc.pages.map((p, i) => { const u = URL.createObjectURL(p.res); urls.push(u); return `<div class="pg" data-i="${i}"><img src="${u}"><span class="n">${i + 1}</span></div>` }).join('')}</div></div>
   <div class="bar c" style="position:absolute;bottom:0;inset-inline:0"><button class="act" id="a1">${ic('cam')}${t('add')}</button><button class="act" id="a2">${ic('share')}${t('share')}</button><button class="act" id="a3">${ic('text')}${t('ocrRun')}</button><button class="act" id="a4">${ic('img')}${t('importImg')}</button></div>`, { cleanup: () => urls.forEach(URL.revokeObjectURL), back: () => home() });
   $('#bk', el).onclick = () => home();
-  const rename = async () => { const n = await prompt2(t('name'), doc.name); if (n) { doc.name = n; await saveDoc(doc); $('#ttl', el).textContent = n } };
+  const rename = async () => { const n = await prompt2(t('name'), doc.name); if (n) { doc.name = n; doc.auto = false; await saveDoc(doc); $('#ttl', el).textContent = n } };
   $('#ttl', el).onclick = rename;
-  const pdf = async (share) => { const dn = busy(); try { const b = await makePDF(doc.pages), f = new File([b], safe(doc.name) + '.pdf', { type: 'application/pdf' }); share ? await shareFiles([f], doc.name) : download(f, f.name) } finally { dn() } };
+  const pdf = async (share, pw) => { const dn = busy(); try { const b = await makePDF(doc.pages, pw), f = new File([b], safe(doc.name) + '.pdf', { type: 'application/pdf' }); share ? await shareFiles([f], doc.name) : download(f, f.name) } finally { dn() } };
   $('#a1', el).onclick = () => openCamera({ mode: 'doc', docId: id }); $('#a2', el).onclick = () => pdf(true); $('#a3', el).onclick = () => runOCR(doc, doc.pages.map((_, i) => i)); $('#a4', el).onclick = () => importImages(id);
-  $('#mo', el).onclick = () => menu([{ ic: 'edit', label: t('rename'), fn: rename }, { ic: 'folder', label: t('folder'), fn: async () => { const n = await prompt2(t('folderQ'), doc.folder || ''); if (n !== null) { doc.folder = n; await saveDoc(doc); toast(n || '—') } } }, { ic: 'pdf', label: t('dlPdf'), fn: () => pdf(false) }, { ic: 'img', label: t('imgs'), fn: () => shareFiles(doc.pages.map((p, i) => new File([p.res], `${safe(doc.name)}-${i + 1}.jpg`, { type: 'image/jpeg' })), doc.name) },
+  $('#mo', el).onclick = () => menu([{ ic: 'edit', label: t('rename'), fn: rename }, { ic: 'folder', label: t('folder'), fn: async () => { const n = await prompt2(t('folderQ'), doc.folder || ''); if (n !== null) { doc.folder = n; await saveDoc(doc); toast(n || '—') } } }, { ic: 'pdf', label: t('dlPdf'), fn: () => pdf(false) }, { ic: 'pdf', label: t('pdfPw'), fn: async () => { const pw = await prompt2(t('pwQ'), ''); if (pw) pdf(true, pw) } }, { ic: 'docI', label: t('word'), fn: async () => { const dn = busy(); try { await shareFiles([new File([await makeDocx(doc)], safe(doc.name) + '.docx')], doc.name) } finally { dn() } } }, { ic: 'img', label: t('imgs'), fn: () => shareFiles(doc.pages.map((p, i) => new File([p.res], `${safe(doc.name)}-${i + 1}.jpg`, { type: 'image/jpeg' })), doc.name) },
   { ic: 'trash', label: t('del'), d: 1, fn: async () => { if (await confirm2(t('delQ'))) { await softDel(id); toast(t('moved')); home() } } }]);
   $$('.pg', el).forEach(pg => pg.onclick = () => {
     const i = +pg.dataset.i, mv = async d => { const j = i + d; if (j < 0 || j >= doc.pages.length) return; [doc.pages[i], doc.pages[j]] = [doc.pages[j], doc.pages[i]]; await saveDoc(doc); openDoc(id) };
@@ -494,6 +568,7 @@ async function cropScreen(sc, corners, onDone, onCancel) {
   const toS = ([a, b]) => [R.x + a * sc.width * R.s, R.y + b * sc.height * R.s];
   function draw() {
     const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(sc, R.x, R.y, sc.width * R.s, sc.height * R.s);
+    if (drag >= 0) { const [px, py] = pts[drag], r = 54, W = cv.width / dpr, [fx] = toS(pts[drag]), lx = fx < W / 2 ? W - r - 12 : r + 12, ly = r + 12, half = r / (R.s * 2.5); x.save(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.clip(); x.fillStyle = '#000'; x.fillRect(lx - r, ly - r, 2 * r, 2 * r); x.drawImage(sc, px * sc.width - half, py * sc.height - half, 2 * half, 2 * half, lx - r, ly - r, 2 * r, 2 * r); x.restore(); x.beginPath(); x.arc(lx, ly, r, 0, 7); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); x.beginPath(); x.moveTo(lx - 8, ly); x.lineTo(lx + 8, ly); x.moveTo(lx, ly - 8); x.lineTo(lx, ly + 8); x.strokeStyle = '#19bcaa'; x.lineWidth = 1.5; x.stroke() }
     const P2 = pts.map(toS); x.beginPath(); P2.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = 'rgba(25,188,170,.2)'; x.fill(); x.strokeStyle = '#19bcaa'; x.lineWidth = 2.5; x.stroke();
     P2.forEach(([a, b], i) => { x.beginPath(); x.arc(a, b, 13, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#19bcaa'; x.lineWidth = 3; x.stroke(); const [c, d] = P2[(i + 1) % 4], mx = (a + c) / 2, my = (b + d) / 2; x.beginPath(); x.arc(mx, my, 7, 0, 7); x.fillStyle = 'rgba(255,255,255,.85)'; x.fill() });
   }
