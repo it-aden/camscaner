@@ -3,7 +3,10 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { localStorage.setItem(k, JSON.stringify(v)) } };
-const cfg = Object.assign({ sort: 'date', lang: 'ar', pdf: 'a4', q: 0.85, filter: 'magic', view: 'grid' }, LS.get('cfg', {}));
+const LANGS = [['ar', 'العربية'], ['en', 'English'], ['fr', 'Français'], ['es', 'Español'], ['de', 'Deutsch'], ['tr', 'Türkçe'], ['pt', 'Português']];
+const OCRL = [['ara', 'العربية'], ['eng', 'English'], ['fra', 'Français'], ['spa', 'Español'], ['deu', 'Deutsch'], ['tur', 'Türkçe'], ['por', 'Português'], ['ita', 'Italiano'], ['rus', 'Русский'], ['ind', 'Bahasa Indonesia'], ['hin', 'हिन्दी'], ['urd', 'اردو'], ['fas', 'فارسی'], ['chi_sim', '简体中文'], ['jpn', '日本語'], ['kor', '한국어']], BUNDLED = ['ara', 'eng'];
+const devL = (navigator.language || 'en').toLowerCase(), DL = LANGS.some(l => l[0] === devL.slice(0, 2)) ? devL.slice(0, 2) : 'en';
+const cfg = Object.assign({ sort: 'date', lang: DL, ocrLangs: ['ara', 'eng'], pdf: /-(us|ca|mx|ph)$/.test(devL) ? 'letter' : 'a4', q: 0.85, filter: 'magic', view: 'grid' }, LS.get('cfg', {}));
 const saveCfg = () => LS.set('cfg', cfg);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -18,16 +21,17 @@ const TR = {
     magic: 'تلقائي', orig: 'الأصل', bw: 'أبيض وأسود', gray: 'رمادي', light: 'إضاءة', crop: 'قص', rotate: 'تدوير', save: 'حفظ', cancel: 'إلغاء', done: 'تم', auto: 'تلقائي', full: 'كامل',
     bright: 'السطوع', contrast: 'التباين', rename: 'إعادة تسمية', del: 'حذف', delQ: 'حذف نهائياً؟', share: 'مشاركة PDF', dlPdf: 'تنزيل PDF', imgs: 'مشاركة كصور', edit: 'تعديل', moveA: 'تقديم', moveB: 'تأخير', add: 'إضافة صفحة',
     ocrRun: 'استخراج النص', copy: 'نسخ', copied: 'تم النسخ', txt: 'ملف TXT', ocrLoad: 'جارٍ تحميل محرك النص…', ocrFail: 'تعذّر تشغيل محرك استخراج النص', camFail: 'تعذر فتح الكاميرا، اختر صورة', hint: 'وجّه الكاميرا نحو المستند',
-    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة', spdf: 'PDF قابل للبحث', selPages: 'تحديد صفحات', undo: 'تراجع', redo: 'إعادة', fltr: 'فلاتر', adj: 'ضبط', addT: 'إضافة', drawT: 'رسم', cropHint: 'اسحب الزوايا والحواف لضبط حدود المستند', folders: 'المجلدات', emptyT: 'لا توجد مستندات بعد', emptyP: 'صوّر أول مستند، أو استورد صوراً وملفات PDF من الأدوات.', folderHint: 'لتنظيم مستنداتك، افتح قائمة المستند (⋮) واختر «نقل إلى مجلد».', erase: 'ممحاة', sharp: 'حاد', importPdf: 'استيراد PDF', sort: 'ترتيب المستندات', byDate: 'الأحدث', byName: 'الاسم', pdfBuild: 'جارٍ إنشاء PDF قابل للبحث…' },
+    idBack: 'الآن صوّر الوجه الخلفي', idFront: 'صوّر الوجه الأمامي', processing: 'جارٍ المعالجة…', select: 'تحديد', selN: 'محدد', mergeDone: 'تم الدمج', retake: 'إعادة', noText: 'لم يُعثر على نص', name: 'الاسم', ok: 'موافق', scan: 'مسح', lang2: 'English', tourch: 'الفلاش', created: 'تم الإنشاء', sign: 'توقيع', textT: 'نص', wm: 'علامة مائية', qr: 'قارئ QR', folder: 'نقل إلى مجلد', folderQ: 'اسم المجلد (فارغ = بدون)', all: 'الكل', autoCap: 'التقاط تلقائي', clearSig: 'مسح', useSaved: 'التوقيع المحفوظ', qrNo: 'المتصفح لا يدعم قراءة QR', open: 'فتح', signHere: 'وقّع هنا', textQ: 'النص', trash: 'سلة المحذوفات', restore: 'استعادة', delForever: 'حذف نهائي', trashEmpty: 'السلة فارغة', pinLock: 'قفل التطبيق (PIN)', setPin: 'أدخل رمزاً من 4 أرقام', confirmPin: 'أعد إدخال الرمز', enterPin: 'أدخل الرمز', wrongPin: 'رمز خاطئ', pinMismatch: 'الرمزان غير متطابقين', draw: 'رسم', hl: 'تمييز', moved: 'نُقل إلى السلة', word: 'تصدير Word', pdfPw: 'PDF بكلمة سر', pwQ: 'كلمة السر', backup: 'نسخ احتياطي لكل المستندات', restoreB: 'استعادة نسخة احتياطية', restored: 'تمت الاستعادة', letter: 'Letter (أمريكي)', ocrLangs: 'لغات استخراج النص', ocrLangsHint: 'العربية والإنجليزية تعملان دون إنترنت. اللغات الأخرى تُنزَّل مرة واحدة.', needNet: 'يلزم اتصال بالإنترنت لتنزيل اللغة', spdf: 'PDF قابل للبحث', selPages: 'تحديد صفحات', undo: 'تراجع', redo: 'إعادة', fltr: 'فلاتر', adj: 'ضبط', addT: 'إضافة', drawT: 'رسم', cropHint: 'اسحب الزوايا والحواف لضبط حدود المستند', folders: 'المجلدات', emptyT: 'لا توجد مستندات بعد', emptyP: 'صوّر أول مستند، أو استورد صوراً وملفات PDF من الأدوات.', folderHint: 'لتنظيم مستنداتك، افتح قائمة المستند (⋮) واختر «نقل إلى مجلد».', erase: 'ممحاة', sharp: 'حاد', importPdf: 'استيراد PDF', sort: 'ترتيب المستندات', byDate: 'الأحدث', byName: 'الاسم', pdfBuild: 'جارٍ إنشاء PDF قابل للبحث…' },
   en: { app: 'Doc Scanner', docs: 'Documents', tools: 'Tools', me: 'Settings', search: 'Search documents & text', empty: 'No documents yet<br>Tap the camera button to scan', page: 'page', pages: 'pages',
     doc: 'Document', id: 'ID Card', ocr: 'Text', importImg: 'Import images', merge: 'Merge docs', scanDoc: 'Scan document', scanId: 'ID card', scanOcr: 'Extract text', settings: 'Settings',
     lang: 'Language', pdfSize: 'PDF size', a4: 'A4', fit: 'Fit image', quality: 'Image quality', defFilter: 'Default filter', clear: 'Delete all data', clearQ: 'Delete all documents permanently?',
     magic: 'Auto', orig: 'Original', bw: 'B&W', gray: 'Gray', light: 'Light', crop: 'Crop', rotate: 'Rotate', save: 'Save', cancel: 'Cancel', done: 'Done', auto: 'Auto', full: 'Full',
     bright: 'Brightness', contrast: 'Contrast', rename: 'Rename', del: 'Delete', delQ: 'Delete permanently?', share: 'Share PDF', dlPdf: 'Download PDF', imgs: 'Share as images', edit: 'Edit', moveA: 'Move earlier', moveB: 'Move later', add: 'Add page',
     ocrRun: 'Extract text', copy: 'Copy', copied: 'Copied', txt: 'TXT file', ocrLoad: 'Loading OCR engine…', ocrFail: 'Could not start the text engine', camFail: 'Camera unavailable, pick an image', hint: 'Point the camera at the document',
-    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', spdf: 'Searchable PDF', selPages: 'Select pages', undo: 'Undo', redo: 'Redo', fltr: 'Filters', adj: 'Adjust', addT: 'Add', drawT: 'Draw', cropHint: 'Drag corners and edges to fit the document', folders: 'Folders', emptyT: 'No documents yet', emptyP: 'Scan your first document, or import images and PDFs from Tools.', folderHint: 'To organize documents, open a document menu (⋮) and choose “Move to folder”.', erase: 'Eraser', sharp: 'Sharp', importPdf: 'Import PDF', sort: 'Sort documents', byDate: 'Newest', byName: 'Name', pdfBuild: 'Building searchable PDF…' }
+    idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', letter: 'US Letter', ocrLangs: 'Text languages', ocrLangsHint: 'Arabic and English work offline. Other languages download once.', needNet: 'Internet is needed to download the language', spdf: 'Searchable PDF', selPages: 'Select pages', undo: 'Undo', redo: 'Redo', fltr: 'Filters', adj: 'Adjust', addT: 'Add', drawT: 'Draw', cropHint: 'Drag corners and edges to fit the document', folders: 'Folders', emptyT: 'No documents yet', emptyP: 'Scan your first document, or import images and PDFs from Tools.', folderHint: 'To organize documents, open a document menu (⋮) and choose “Move to folder”.', erase: 'Eraser', sharp: 'Sharp', importPdf: 'Import PDF', sort: 'Sort documents', byDate: 'Newest', byName: 'Name', pdfBuild: 'Building searchable PDF…' }
 };
-const t = k => TR[cfg.lang][k] ?? k;
+Object.assign(TR, typeof I18N_EXTRA !== 'undefined' ? I18N_EXTRA : {});
+const t = k => TR[cfg.lang]?.[k] ?? TR.en[k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
 
 /* ===== icons ===== */
@@ -204,7 +208,7 @@ async function makePDF(pages, pw) {
   begin(1); push('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n'); begin(2); push(`<< /Type /Pages /Kids [${kids}] /Count ${N} >>\nendobj\n`);
   for (let i = 0; i < N; i++) {
     const p = pages[i], pg = 3 + i * 3; let jpg = new Uint8Array(await p.res.arrayBuffer()), pw_, ph, dw, dh, dx = 0, dy = 0;
-    if (cfg.pdf === 'a4') { pw_ = 595; ph = 842; const sc = Math.min(pw_ / p.w, ph / p.h); dw = p.w * sc; dh = p.h * sc; dx = (pw_ - dw) / 2; dy = (ph - dh) / 2 } else { pw_ = dw = Math.round(p.w * .75); ph = dh = Math.round(p.h * .75) }
+    if (cfg.pdf === 'a4' || cfg.pdf === 'letter') { [pw_, ph] = cfg.pdf === 'a4' ? [595, 842] : [612, 792]; const sc = Math.min(pw_ / p.w, ph / p.h); dw = p.w * sc; dh = p.h * sc; dx = (pw_ - dw) / 2; dy = (ph - dh) / 2 } else { pw_ = dw = Math.round(p.w * .75); ph = dh = Math.round(p.h * .75) }
     begin(pg); push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw_} ${ph}] /Resources << /XObject << /Im0 ${pg + 2} 0 R >> >> /Contents ${pg + 1} 0 R >>\nendobj\n`);
     let cs = enc.encode(`q ${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${dx.toFixed(2)} ${dy.toFixed(2)} cm /Im0 Do Q`); if (cr) { cs = cr.enc(pg + 1, cs); jpg = cr.enc(pg + 2, jpg) }
     begin(pg + 1); push(`<< /Length ${cs.length} >>\nstream\n`); push(cs); push('\nendstream\nendobj\n');
@@ -281,10 +285,15 @@ const safe = s => s.replace(/[\\/:*?"<>|]/g, '_');
 
 /* ===== OCR ===== */
 let tessP; const loadTess = () => tessP || (tessP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'ocr/tesseract.min.js'; s.onload = res; s.onerror = () => { tessP = null; rej() }; document.head.appendChild(s) }));
+function ocrLangsSheet() {
+  const sel = new Set(cfg.ocrLangs), s = sheet(`<h2>${t('ocrLangs')}</h2>${OCRL.map(([c, n]) => `<button class="row" data-c="${c}" style="width:100%;margin-bottom:4px"><span>${n}${BUNDLED.includes(c) ? '' : ' ↓'}</span><span class="sw ${sel.has(c) ? 'on' : ''}"></span></button>`).join('')}<p class="note">${t('ocrLangsHint')}</p>`);
+  $$('[data-c]', s.el).forEach(b => b.onclick = () => { const c = b.dataset.c; if (sel.has(c)) { if (sel.size > 1) sel.delete(c) } else { sel.add(c); if (!BUNDLED.includes(c)) toast(t('needNet')) } $('.sw', b).classList.toggle('on', sel.has(c)); cfg.ocrLangs = [...sel]; saveCfg() });
+  s.close0 = s.close; s.close = () => { s.close0(); drawHome() }; s.el.parentElement.addEventListener('click', e => { if (e.target === s.el.parentElement) drawHome() });
+}
 const absU = u => new URL(u, document.baseURI).href;
 async function ocrWorker(extra) { // absolute URLs; falls back to a blob worker if the direct one cannot start
-  let last; for (const blob of [false, true]) {
-    try { return await Promise.race([Tesseract.createWorker('ara+eng', 1, { workerPath: absU('ocr/worker.min.js'), corePath: absU('ocr/'), langPath: absU('ocr/lang'), workerBlobURL: blob, ...extra }), new Promise((_, rej) => setTimeout(() => rej(new Error('OCR engine timeout')), 40000))]) } catch (e) { last = e }
+  const langs = cfg.ocrLangs?.length ? cfg.ocrLangs : ['ara', 'eng'], local = langs.every(l => BUNDLED.includes(l)); let last; for (const blob of [false, true]) {
+    try { return await Promise.race([Tesseract.createWorker(langs.join('+'), 1, { workerPath: absU('ocr/worker.min.js'), corePath: absU('ocr/'), ...(local ? { langPath: absU('ocr/lang') } : {}), workerBlobURL: blob, ...extra }), new Promise((_, rej) => setTimeout(() => rej(new Error('OCR engine timeout')), local ? 40000 : 180000))]) } catch (e) { last = e }
   } throw last;
 }
 async function runOCR(doc, idxs) {
@@ -359,7 +368,7 @@ const S = { tab: 'docs', docs: [], q: '', sel: null, folder: '' };
 async function home(tab) {
   if (tab) S.tab = tab; const all = await DB.allMeta(), now = Date.now(); for (const d of all) if (d.deleted && now - d.deleted > 30 * 864e5) await DB.del(d.id); S.docs = all.filter(d => !d.deleted).sort((a, b) => cfg.sort === 'name' ? a.name.localeCompare(b.name) : b.updated - a.updated); S.sel = null; drawHome();
 }
-function fmtDate(ts) { return new Date(ts).toLocaleDateString(cfg.lang === 'ar' ? 'ar' : 'en', { year: 'numeric', month: 'short', day: 'numeric' }) }
+function fmtDate(ts) { return new Date(ts).toLocaleDateString(cfg.lang, { year: 'numeric', month: 'short', day: 'numeric' }) }
 function drawHome() {
   const sel = S.sel, hdr = sel ? `${ibtn('close', 'x')}<h1>${sel.size} ${t('selN')}</h1>${ibtn('merge', 'mg')}${ibtn('trash', 'dl')}` : `<h1>${t(S.tab)}</h1>${S.tab === 'docs' ? ibtn(cfg.view === 'grid' ? 'list' : 'grid', 'vw') + ibtn('check', 'sl') : ''}`;
   const tb = (k, n) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${ic(n)}${t(k)}</button>`;
@@ -400,11 +409,12 @@ function homeTools(bd) {
 }
 function homeSettings(bd) {
   const opt = (v, arr) => arr.map(([k, l]) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${l}</option>`).join('');
-  bd.innerHTML = `<div class="grp"><div class="row"><span>${t('lang')}</span><select id="s1">${opt(cfg.lang, [['ar', 'العربية'], ['en', 'English']])}</select></div>
+  bd.innerHTML = `<div class="grp"><div class="row"><span>${t('lang')}</span><select id="s1">${opt(cfg.lang, LANGS)}</select></div>
   <div class="row"><span>${t('sort')}</span><select id="s5">${opt(cfg.sort, [['date', t('byDate')], ['name', t('byName')]])}</select></div>
-  <div class="row"><span>${t('pdfSize')}</span><select id="s2">${opt(cfg.pdf, [['a4', t('a4')], ['fit', t('fit')]])}</select></div>
+  <div class="row"><span>${t('pdfSize')}</span><select id="s2">${opt(cfg.pdf, [['a4', t('a4')], ['letter', t('letter')], ['fit', t('fit')]])}</select></div>
   <div class="row"><span>${t('quality')}</span><select id="s3">${opt(cfg.q, [[.7, '70%'], [.85, '85%'], [.95, '95%']])}</select></div>
   <div class="row"><span>${t('defFilter')}</span><select id="s4">${opt(cfg.filter, ['magic', 'sharp', 'orig', 'bw', 'gray', 'light'].map(k => [k, t(k)]))}</select></div>
+  <div class="row" id="ol"><span>${t('ocrLangs')}</span><span style="color:var(--mu);font-size:13px">${cfg.ocrLangs.join(' + ')}</span></div>
   <div class="row" id="pn"><span>${t('pinLock')}</span><span class="sw ${cfg.pin ? 'on' : ''}"></span></div>
   <div class="row" id="bk1"><span>${t('backup')}</span>${ic('share').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="bk2"><span>${t('restoreB')}</span>${ic('down').replace('<svg', '<svg width=22 height=22')}</div>
@@ -412,7 +422,7 @@ function homeSettings(bd) {
   <div class="row" id="clr" style="color:var(--red)"><span>${t('clear')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div></div>`;
   $('#s1', bd).onchange = e => { cfg.lang = e.target.value; saveCfg(); applyLang(); drawHome() };
   $('#s5', bd).onchange = e => { cfg.sort = e.target.value; saveCfg() }; $('#s2', bd).onchange = e => { cfg.pdf = e.target.value; saveCfg() }; $('#s3', bd).onchange = e => { cfg.q = +e.target.value; saveCfg() }; $('#s4', bd).onchange = e => { cfg.filter = e.target.value; saveCfg() };
-  $('#bk1', bd).onclick = backupAll; $('#bk2', bd).onclick = restoreBackup; $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
+  $('#bk1', bd).onclick = backupAll; $('#bk2', bd).onclick = restoreBackup; $('#ol', bd).onclick = ocrLangsSheet; $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
   $('#clr', bd).onclick = async () => { if (await confirm2(t('clearQ'))) { await DB.clear(); home() } };
 }
 function pickFiles(multiple = true, accept = 'image/*') {
@@ -424,7 +434,7 @@ async function importImages(docId) {
 }
 async function addPages(pages, docId, name) {
   let d = docId ? await DB.get(docId) : null;
-  if (!d) d = { id: uid(), auto: !name, name: name || `${t('scan')} ${new Date().toLocaleString(cfg.lang === 'ar' ? 'ar' : 'en', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`, created: Date.now(), pages: [] };
+  if (!d) d = { id: uid(), auto: !name, name: name || `${t('scan')} ${new Date().toLocaleString(cfg.lang, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`, created: Date.now(), pages: [] };
   d.pages.push(...pages); await saveDoc(d); openDoc(d.id); return d;
 }
 

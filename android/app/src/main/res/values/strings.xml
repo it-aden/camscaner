@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">ماسح المستندات</string>
-    <string name="title_activity_main">ماسح المستندات</string>
+    <string name="app_name">Doc Scanner</string>
+    <string name="title_activity_main">Doc Scanner</string>
     <string name="package_name">com.docscanner.app</string>
     <string name="custom_url_scheme">com.docscanner.app</string>
 </resources>
