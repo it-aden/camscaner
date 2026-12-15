@@ -113,3 +113,4 @@ html[dir=ltr] .flip{transform:scaleX(-1)}
 .keys{display:grid;grid-template-columns:repeat(3,76px);gap:16px}.keys button{height:76px;border-radius:50%;background:#ffffff26;font-size:28px;color:#fff}.keys button:active{background:#ffffff55}.keys button[data-k=""]{visibility:hidden}
 .pgm{position:absolute;top:6px;inset-inline-end:6px;width:30px;height:30px;border-radius:50%;background:#0008;color:#fff;font-size:18px;line-height:1}
 .viewer{background:#000}.vw{flex:1;position:relative;overflow:hidden;touch-action:none;display:grid;place-items:center}.vw img{max-width:100%;max-height:100%;transform-origin:center;will-change:transform;user-select:none}
+.pg.sel{outline:3px solid var(--p)}.pg .chk{position:absolute;top:8px;inset-inline-end:8px;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--p);display:grid;place-items:center;color:#fff}.pg.sel .chk{background:var(--p)}

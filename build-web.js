@@ -14,3 +14,5 @@ cp(nm + '@tesseract.js-data/ara/4.0.0_best_int/ara.traineddata.gz', 'ocr/lang/ar
 cp(nm + '@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz', 'ocr/lang/eng.traineddata.gz');
 fs.mkdirSync(path.join(out, 'lib'), { recursive: true });
 cp(nm + 'pdf-lib/dist/pdf-lib.min.js', 'lib/pdf-lib.min.js');
+cp(nm + 'pdfjs-dist/build/pdf.min.js', 'lib/pdf.min.js');
+cp(nm + 'pdfjs-dist/build/pdf.worker.min.js', 'lib/pdf.worker.min.js');
