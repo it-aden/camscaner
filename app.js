@@ -35,6 +35,8 @@ Object.assign(TR.ar, { k_inv: 'فواتير', k_con: 'عقود', k_id: 'هويا
 Object.assign(TR.en, { k_inv: 'Invoices', k_con: 'Contracts', k_id: 'IDs', k_rec: 'Receipts', k_frm: 'Forms', kind: 'Auto category', diag: 'Diagnostics log', diagE: 'No events', diagC: 'Copy' });
 Object.assign(TR.ar, { book: 'كتاب', exp: 'المصروفات', expTot: 'الإجمالي', expCsv: 'تصدير CSV', expE: 'صوّر إيصالاتك واستخرج نصها لتظهر هنا', expAll: 'كل المستندات', expAmt: 'المبلغ', expMer: 'المتجر', expDate: 'التاريخ', bio: 'فتح بالبصمة / الوجه', bioReason: 'افتح التطبيق', bioNo: 'البصمة غير متاحة على هذا الجهاز', fDate: 'تاريخ اليوم', fNote: 'ملاحظة', fNoteQ: 'نص الملاحظة' });
 Object.assign(TR.en, { book: 'Book', exp: 'Expenses', expTot: 'Total', expCsv: 'Export CSV', expE: 'Scan receipts and run text extraction to list them here', expAll: 'All documents', expAmt: 'Amount', expMer: 'Merchant', expDate: 'Date', bio: 'Fingerprint / Face unlock', bioReason: 'Unlock the app', bioNo: 'Biometrics unavailable on this device', fDate: "Today's date", fNote: 'Note', fNoteQ: 'Note text' });
+Object.assign(TR.ar, { redact: 'تعتيم', ln: 'خط', ar: 'سهم', rc: 'مربع', el: 'دائرة', size: 'الحجم', opac: 'الشفافية', rotT: 'تدوير', editT: 'تعديل', dup: 'تكرار', front: 'للأمام', addImg: 'صورة', fontT: 'الخط', colorT: 'اللون', width: 'السمك', applyAll: 'تطبيق على كل الصفحات', applied: 'تم التطبيق', stPaid: 'مدفوع', stOk: 'معتمد', stDraft: 'مسودة', stCopy: 'نسخة', stConf: 'سري', stamps: 'أختام', shapes: 'أشكال' });
+Object.assign(TR.en, { redact: 'Redact', ln: 'Line', ar: 'Arrow', rc: 'Box', el: 'Circle', size: 'Size', opac: 'Opacity', rotT: 'Rotate', editT: 'Edit', dup: 'Duplicate', front: 'To front', addImg: 'Image', fontT: 'Font', colorT: 'Color', width: 'Width', applyAll: 'Apply to all pages', applied: 'Applied', stPaid: 'PAID', stOk: 'APPROVED', stDraft: 'DRAFT', stCopy: 'COPY', stConf: 'CONFIDENTIAL', stamps: 'Stamps', shapes: 'Shapes' });
 if (typeof I18N_UX !== 'undefined') for (const k in I18N_UX) TR[k] = Object.assign(TR[k] || {}, I18N_UX[k]);
 const t = k => TR[cfg.lang]?.[k] ?? TR.en[k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
@@ -171,13 +173,26 @@ async function renderBase(p, max, sc) {
   }
   return coreRender(sc, p.corners.map(([x, y]) => [x * sc.width, y * sc.height]), max, p.rot || 0, p.filter, p.bright || 0, p.contrast || 0);
 }
+const FONTS = { sans: 'sans-serif', serif: 'Georgia,"Times New Roman",serif', mono: 'ui-monospace,Menlo,monospace', hand: '"Segoe Print","Comic Sans MS",cursive' };
+const COLS = ['#111111', '#ffffff', '#e5231b', '#ff7a00', '#ffd400', '#0a8f3c', '#1a5cff', '#7c3aed'];
+const fontOf = (s, c) => `${s.bold === false ? '' : 'bold '}${s.w * c.width}px ${FONTS[s.font || 'sans']}`;
+function stampBox(c, s) {
+  if (s.type === 'img') { const i = STI.get(s.src); if (!i) return null; const w = s.w * c.width; return { w, h: w * i.height / i.width } }
+  const x = c.getContext('2d'); x.save(); x.font = fontOf(s, c); const m = x.measureText(s.text); x.restore(); const pd = s.w * c.width * .4; return { w: m.width + pd, h: s.w * c.width * 1.5 };
+}
 const STI = new Map(), loadI = src => STI.has(src) ? Promise.resolve(STI.get(src)) : new Promise(r => { const i = new Image(); i.onload = () => { STI.set(src, i); r(i) }; i.src = src });
 function drawStamps(c, p) {
   const x = c.getContext('2d'); for (const s of p.stamps || []) {
-    x.save(); if (s.type !== 'path') { x.translate(s.x * c.width, s.y * c.height); if (s.rot) x.rotate(s.rot) }
-    if (s.type === 'img') { const i = STI.get(s.src); if (i) { const w = s.w * c.width, h = w * i.height / i.width; x.drawImage(i, -w / 2, -h / 2, w, h) } }
+    x.save(); if (s.type !== 'path' && s.type !== 'shape') { x.translate(s.x * c.width, s.y * c.height); if (s.rot) x.rotate(s.rot) }
+    if (s.type === 'shape') {
+      x.globalAlpha = s.alpha ?? 1; x.strokeStyle = x.fillStyle = s.color; x.lineWidth = s.lw * c.width; x.lineCap = x.lineJoin = 'round'; const X1 = s.x1 * c.width, Y1 = s.y1 * c.height, X2 = s.x2 * c.width, Y2 = s.y2 * c.height; x.beginPath();
+      if (s.kind === 'rect') { s.fill ? x.fillRect(Math.min(X1, X2), Math.min(Y1, Y2), Math.abs(X2 - X1), Math.abs(Y2 - Y1)) : x.strokeRect(Math.min(X1, X2), Math.min(Y1, Y2), Math.abs(X2 - X1), Math.abs(Y2 - Y1)) }
+      else if (s.kind === 'ellipse') { x.ellipse((X1 + X2) / 2, (Y1 + Y2) / 2, Math.abs(X2 - X1) / 2 || 1, Math.abs(Y2 - Y1) / 2 || 1, 0, 0, 7); x.stroke() }
+      else { x.moveTo(X1, Y1); x.lineTo(X2, Y2); if (s.kind === 'arrow') { const a = Math.atan2(Y2 - Y1, X2 - X1), L = Math.max(14, s.lw * c.width * 4); x.moveTo(X2, Y2); x.lineTo(X2 - L * Math.cos(a - .45), Y2 - L * Math.sin(a - .45)); x.moveTo(X2, Y2); x.lineTo(X2 - L * Math.cos(a + .45), Y2 - L * Math.sin(a + .45)) } x.stroke() }
+    }
+    else if (s.type === 'img') { const i = STI.get(s.src); if (i) { const w = s.w * c.width, h = w * i.height / i.width; x.drawImage(i, -w / 2, -h / 2, w, h) } }
     else if (s.type === 'path') { x.restore(); x.save(); x.globalAlpha = s.alpha; x.strokeStyle = s.color; x.lineWidth = s.lw * c.width; x.lineCap = x.lineJoin = 'round'; x.beginPath(); s.pts.forEach(([a, b], i) => { const X = a * c.width, Y = b * c.height; i ? x.lineTo(X, Y) : x.moveTo(X, Y) }); if (s.pts.length === 1) x.lineTo(s.pts[0][0] * c.width + .1, s.pts[0][1] * c.height); x.stroke() }
-    else { x.font = `bold ${s.w * c.width}px sans-serif`; x.globalAlpha = s.alpha ?? 1; x.textAlign = 'center'; x.textBaseline = 'middle'; if (s.bg) { const m = x.measureText(s.text), pd = s.w * c.width * .35; x.fillStyle = s.bg; x.fillRect(-m.width / 2 - pd, -s.w * c.width * .75, m.width + pd * 2, s.w * c.width * 1.5) } x.fillStyle = s.color; x.fillText(s.text, 0, 0) }
+    else { x.font = fontOf(s, c); x.globalAlpha = s.alpha ?? 1; x.textAlign = 'center'; x.textBaseline = 'middle'; if (s.bg) { const m = x.measureText(s.text), pd = s.w * c.width * .35; x.fillStyle = s.bg; x.fillRect(-m.width / 2 - pd, -s.w * c.width * .75, m.width + pd * 2, s.w * c.width * 1.5) } x.fillStyle = s.color; x.fillText(s.text, 0, 0); if (s.box) { const b = stampBox(c, s); x.strokeStyle = s.color; x.lineWidth = s.w * c.width * .1; x.strokeRect(-b.w / 2, -b.h / 2 + s.w * c.width * .1, b.w, b.h) } }
     x.restore();
   }
 }
@@ -572,38 +587,63 @@ async function editPage(doc, idx, st) {
   const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('edit')}</h1>${ibtn('undo', 'un')}${ibtn('redo', 're')}<button class="pill sm" id="sv">${t('save')}</button></div>
   <div class="stage" id="stg"><canvas id="pv"></canvas></div>
   <div class="panel">
-   <div class="pn on" data-p="f"><div class="bar" id="fb">${F.map(f => `<button class="act ${f === p.filter ? 'on' : ''}" data-f="${f}"><span class="fth" data-f="${f}"></span>${t(f)}</button>`).join('')}</div></div>
+   <div class="pn on" data-p="f"><div class="bar" id="fb">${F.map(f => `<button class="act ${f === p.filter ? 'on' : ''}" data-f="${f}"><span class="fth" data-f="${f}"></span>${t(f)}</button>`).join('')}</div><div class="bar c"><button class="act wide" id="fa">${ic('check')}${t('applyAll')}</button></div></div>
    <div class="pn" data-p="a"><div class="sliders"><label>${t('bright')}<input type="range" id="br" min="-50" max="50" value="${p.bright || 0}"></label><label>${t('contrast')}<input type="range" id="ct" min="-50" max="50" value="${p.contrast || 0}"></label></div>
     <div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button></div></div>
-   <div class="pn" data-p="s"><div class="bar c"><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button><button class="act" id="fk">✓</button><button class="act" id="fx">✗</button><button class="act" id="fd">${ic('docI')}${t('fDate')}</button><button class="act" id="fn">${ic('edit')}${t('fNote')}</button></div>
-    <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div></div>
-   <div class="pn" data-p="d"><div class="bar c"><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button><button class="act" id="er">${ic('close')}${t('erase')}</button></div></div>
+   <div class="pn" data-p="s"><div class="bar c"><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="ai">${ic('img')}${t('addImg')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button><button class="act" id="fk">✓</button><button class="act" id="fx">✗</button><button class="act" id="fd">${ic('docI')}${t('fDate')}</button><button class="act" id="fn">${ic('edit')}${t('fNote')}</button></div>
+    <div class="bar c sm2">${[['stPaid', '#0a8f3c'], ['stOk', '#1a5cff'], ['stDraft', '#e5231b'], ['stCopy', '#7c3aed'], ['stConf', '#e5231b']].map(([k, c]) => `<button class="act stp" data-s="${k}" data-c="${c}" style="color:${c};border:2px solid ${c}">${t(k)}</button>`).join('')}</div></div>
+   <div class="pn" data-p="d"><div class="bar c"><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button><button class="act" id="er">${ic('close')}${t('erase')}</button><button class="act" data-sh="line">／<br>${t('ln')}</button><button class="act" data-sh="arrow">↗<br>${t('ar')}</button><button class="act" data-sh="rect">▭<br>${t('rc')}</button><button class="act" data-sh="ellipse">◯<br>${t('el')}</button><button class="act" data-sh="redact">█<br>${t('redact')}</button></div>
+    <div class="bar c sws" id="dcs">${COLS.map(c => `<button class="sw2 ${c === '#e5231b' ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}<label class="lw">${t('width')}<input type="range" id="dlw" min="1" max="30" value="6"></label></div></div>
+   <div class="pn" data-p="i"><div class="bar c sws" id="ics">${COLS.map(c => `<button class="sw2" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+    <div class="sliders"><label>${t('size')}<input type="range" id="isz" min="1" max="100"></label><label>${t('opac')}<input type="range" id="iop" min="10" max="100"></label><label>${t('rotT')}<input type="range" id="irt" min="-180" max="180"></label></div>
+    <div class="bar c"><button class="act" id="ied">${ic('edit')}${t('editT')}</button><button class="act" id="ifn">Aa</button><button class="act" id="ibd"><b>B</b></button><button class="act" id="idp">${ic('merge')}${t('dup')}</button><button class="act" id="ifr">${ic('up')}${t('front')}</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div></div>
   </div>
   <div class="ptabs">${tab('f', 'filter', 'fltr', 1)}${tab('a', 'crop', 'adj')}${tab('s', 'plus', 'addT')}${tab('d', 'edit', 'drawT')}</div>`, { lv: 2, cls: 'ed', back });
-  const pv = $('#pv', el); p.stamps = p.stamps ? p.stamps.map(s => ({ ...s })) : []; let baseC = null, sel = -1, last = -1, moved = false;
+  const pv = $('#pv', el); p.stamps = p.stamps ? p.stamps.map(s => ({ ...s })) : []; let baseC = null, sel = -1, last = -1, moved = false, inspOn = false, curTab = 'f';
   /* history (undo / redo) */
   const snapOf = () => JSON.parse(JSON.stringify({ corners: p.corners, filter: p.filter, rot: p.rot || 0, bright: p.bright || 0, contrast: p.contrast || 0, stamps: p.stamps }));
   const syncUI = () => { $('#br', el).value = p.bright || 0; $('#ct', el).value = p.contrast || 0; $$('#fb .act', el).forEach(x => x.classList.toggle('on', x.dataset.f === p.filter)); $('#un', el).disabled = p._i <= 0; $('#re', el).disabled = p._i >= p._h.length - 1 };
   const commit = () => { p._h.splice(p._i + 1); p._h.push(snapOf()); if (p._h.length > 60) p._h.shift(); p._i = p._h.length - 1; syncUI() };
-  const jump = i => { p._i = i; Object.assign(p, JSON.parse(JSON.stringify(p._h[i]))); last = -1; syncUI(); draw() };
-  const paint = () => { if (!baseC) return; pv.width = baseC.width; pv.height = baseC.height; pv.getContext('2d').drawImage(baseC, 0, 0); drawStamps(pv, p); $('#sb', el).style.display = p.stamps.length ? '' : 'none' };
+  const jump = i => { p._i = i; Object.assign(p, JSON.parse(JSON.stringify(p._h[i]))); select(-1); syncUI(); draw() };
+  const paint = () => { if (!baseC) return; pv.width = baseC.width; pv.height = baseC.height; const x = pv.getContext('2d'); x.drawImage(baseC, 0, 0); drawStamps(pv, p);
+    const q = p.stamps[last]; if (q && q.x !== undefined && inspOn) { const b = stampBox(pv, q); if (b) { x.save(); x.translate(q.x * pv.width, q.y * pv.height); if (q.rot) x.rotate(q.rot); x.setLineDash([10, 7]); x.lineWidth = 3; x.strokeStyle = '#38e1ff'; x.shadowColor = '#000'; x.shadowBlur = 4; x.strokeRect(-b.w / 2 - 6, -b.h / 2 - 6, b.w + 12, b.h + 12); x.restore() } } };
+  const showPn = k => $$('.pn', el).forEach(x => x.classList.toggle('on', x.dataset.p === k));
+  const fillInsp = () => { const q = p.stamps[last]; if (!q) return; const isT = q.type === 'text'; $('#isz', el).value = q.type === 'img' ? q.w * 100 : q.w * 400; $('#iop', el).value = (q.alpha ?? 1) * 100; $('#irt', el).value = Math.round((q.rot || 0) * 180 / Math.PI);
+    ['#ics', '#ied', '#ifn', '#ibd'].forEach(z => $(z, el).style.display = isT ? '' : 'none'); $$('#ics .sw2', el).forEach(b => b.classList.toggle('on', b.dataset.c === q.color)) };
+  function select(i) { last = i; const q = p.stamps[i]; if (q && q.x !== undefined) { inspOn = true; fillInsp(); showPn('i') } else if (inspOn) { inspOn = false; showPn(curTab) } if (baseC) paint() }
   let drawing = false, again = false;
   const draw = async () => { if (drawing) { again = true; return } drawing = true; do { again = false; baseC = await renderPage(p, 1100, sc, true); paint() } while (again); drawing = false };
   if (!p._h) { p._h = [snapOf()]; p._i = 0 } else if (JSON.stringify(snapOf()) !== JSON.stringify(p._h[p._i])) commit();
-  const addStamp = async s => { if (s.src) await loadI(s.src); p.stamps.push(s); last = p.stamps.length - 1; paint(); commit() };
+  const addStamp = async s => { if (s.src) await loadI(s.src); p.stamps.push(s); commit(); select(p.stamps.length - 1) };
   const np = e => { const r = pv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r] };
   /* tabs */
-  let dm = null; const setDm = m => { dm = dm === m ? null : m; $('#dw', el).classList.toggle('on', dm === 'pen'); $('#hl', el).classList.toggle('on', dm === 'hl'); $('#er', el).classList.toggle('on', dm === 'er') };
-  $$('.ptabs button', el).forEach(b => b.onclick = () => { $$('.ptabs button', el).forEach(x => x.classList.toggle('on', x === b)); $$('.pn', el).forEach(x => x.classList.toggle('on', x.dataset.p === b.dataset.t)); if (b.dataset.t !== 'd' && dm) setDm(dm) });
+  let dm = null, dcol = '#e5231b', dlw = .006; const setDm = m => { dm = dm === m ? null : m; $('#dw', el).classList.toggle('on', dm === 'pen'); $('#hl', el).classList.toggle('on', dm === 'hl'); $('#er', el).classList.toggle('on', dm === 'er'); $$('[data-sh]', el).forEach(b => b.classList.toggle('on', dm === 'sh:' + b.dataset.sh)); if (dm) { inspOn = false; last = -1; paint() } };
+  $$('[data-sh]', el).forEach(b => b.onclick = () => setDm('sh:' + b.dataset.sh));
+  $$('#dcs .sw2', el).forEach(b => b.onclick = () => { dcol = b.dataset.c; $$('#dcs .sw2', el).forEach(x => x.classList.toggle('on', x === b)) }); $('#dlw', el).oninput = e => dlw = e.target.value / 1000;
+  $$('.ptabs button', el).forEach(b => b.onclick = () => { curTab = b.dataset.t; inspOn = false; last = -1; $$('.ptabs button', el).forEach(x => x.classList.toggle('on', x === b)); showPn(curTab); if (b.dataset.t !== 'd' && dm) setDm(dm); paint() });
   $('#dw', el).onclick = () => setDm('pen'); $('#hl', el).onclick = () => setDm('hl'); $('#er', el).onclick = () => setDm('er');
   let stroke = false;
   pv.onpointerdown = e => { const [nx, ny, r] = np(e); moved = false;
-    if (dm) { p.stamps.push(dm === 'er' ? { type: 'path', pts: [[nx, ny]], color: '#ffffff', lw: .03, alpha: 1 } : dm === 'pen' ? { type: 'path', pts: [[nx, ny]], color: '#e5231b', lw: .004, alpha: 1 } : { type: 'path', pts: [[nx, ny]], color: '#ffe600', lw: .025, alpha: .4 }); last = sel = p.stamps.length - 1; stroke = true; pv.setPointerCapture(e.pointerId); paint(); return }
-    let bd = .25, bi = -1; p.stamps.forEach((s, i) => { const d = Math.hypot(s.x - nx, (s.y - ny) * r.height / r.width); if (d < bd) { bd = d; bi = i } }); sel = bi; if (bi >= 0) { last = bi; pv.setPointerCapture(e.pointerId) } };
-  pv.onpointermove = e => { if (sel < 0) return; const [nx, ny] = np(e); moved = true; if (stroke) { p.stamps[sel].pts.push([nx, ny]); paint(); return } p.stamps[sel].x = clamp(nx, 0, 1); p.stamps[sel].y = clamp(ny, 0, 1); paint() };
+    if (dm) { const sh = dm.startsWith('sh:') ? dm.slice(3) : '';
+      p.stamps.push(sh ? { type: 'shape', kind: sh === 'redact' ? 'rect' : sh, fill: sh === 'redact', x1: nx, y1: ny, x2: nx, y2: ny, color: sh === 'redact' ? '#000000' : dcol, lw: dlw, alpha: 1 } : dm === 'er' ? { type: 'path', pts: [[nx, ny]], color: '#ffffff', lw: .03, alpha: 1 } : dm === 'pen' ? { type: 'path', pts: [[nx, ny]], color: dcol, lw: dlw * .7, alpha: 1 } : { type: 'path', pts: [[nx, ny]], color: dcol === '#111111' ? '#ffe600' : dcol, lw: .025, alpha: .4 }); sel = p.stamps.length - 1; stroke = true; pv.setPointerCapture(e.pointerId); paint(); return }
+    let bd = .25, bi = -1; p.stamps.forEach((s, i) => { if (s.x === undefined) return; const d = Math.hypot(s.x - nx, (s.y - ny) * r.height / r.width); if (d < bd) { bd = d; bi = i } }); sel = bi; if (bi >= 0) { pv.setPointerCapture(e.pointerId); if (bi !== last) select(bi) } else if (inspOn) select(-1) };
+  pv.onpointermove = e => { if (sel < 0) return; const [nx, ny] = np(e); moved = true; if (stroke) { const q = p.stamps[sel]; if (q.type === 'shape') { q.x2 = nx; q.y2 = ny } else q.pts.push([nx, ny]); paint(); return } p.stamps[sel].x = clamp(nx, 0, 1); p.stamps[sel].y = clamp(ny, 0, 1); paint() };
   pv.onpointerup = pv.onpointercancel = () => { if (sel >= 0 && (stroke || moved)) commit(); sel = -1; stroke = false; moved = false };
-  const sz = f => { const s = p.stamps[last]; if (s && s.w) { s.w *= f; paint(); commit() } };
-  $('#sm', el).onclick = () => sz(.88); $('#sp', el).onclick = () => sz(1.14); $('#sd', el).onclick = () => { if (p.stamps[last]) { p.stamps.splice(last, 1); last = p.stamps.length - 1; paint(); commit() } };
+  const Q = () => p.stamps[last], upd = () => { paint() };
+  $('#isz', el).oninput = e => { const q = Q(); if (q) { q.w = q.type === 'img' ? e.target.value / 100 : e.target.value / 400; upd() } };
+  $('#iop', el).oninput = e => { const q = Q(); if (q) { q.alpha = e.target.value / 100; upd() } };
+  $('#irt', el).oninput = e => { const q = Q(); if (q) { q.rot = e.target.value * Math.PI / 180; upd() } };
+  $('#isz', el).onchange = $('#iop', el).onchange = $('#irt', el).onchange = commit;
+  $$('#ics .sw2', el).forEach(b => b.onclick = () => { const q = Q(); if (q) { q.color = b.dataset.c; fillInsp(); paint(); commit() } });
+  $('#ied', el).onclick = async () => { const q = Q(); if (!q) return; const v = await prompt2(t('textQ'), q.text); if (v) { q.text = v; paint(); commit() } };
+  $('#ifn', el).onclick = () => { const q = Q(); if (!q) return; const k = Object.keys(FONTS); q.font = k[(k.indexOf(q.font || 'sans') + 1) % k.length]; paint(); commit() };
+  $('#ibd', el).onclick = () => { const q = Q(); if (!q) return; q.bold = q.bold === false; paint(); commit() };
+  $('#idp', el).onclick = () => { const q = Q(); if (!q) return; p.stamps.push({ ...q, x: clamp(q.x + .05, 0, 1), y: clamp(q.y + .05, 0, 1) }); commit(); select(p.stamps.length - 1) };
+  $('#ifr', el).onclick = () => { const q = Q(); if (!q) return; p.stamps.push(p.stamps.splice(last, 1)[0]); commit(); select(p.stamps.length - 1) };
+  $('#sd', el).onclick = () => { if (Q()) { p.stamps.splice(last, 1); commit(); select(-1) } };
+  $$('.stp', el).forEach(b => b.onclick = () => addStamp({ type: 'text', text: t(b.dataset.s), x: .5, y: .5, w: .07, color: b.dataset.c, alpha: .9, rot: -.25, box: true }));
+  $('#ai', el).onclick = () => { const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.onchange = async () => { const fl = f.files[0]; if (!fl) return; const bm = await createImageBitmap(fl), k = Math.min(1, 700 / Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); addStamp({ type: 'img', src: c.toDataURL('image/png'), x: .5, y: .5, w: .35, rot: 0 }) }; f.click() };
+  $('#fa', el).onclick = async () => { if (!await confirm2(t('applyAll'))) return; const dn = busy(); try { for (let i = 0; i < doc.pages.length; i++) { const pg = i === idx ? doc.pages[i] : doc.pages[i]; pg.filter = p.filter; if (i === idx) Object.assign(pg, { corners: p.corners, rot: p.rot, bright: p.bright, contrast: p.contrast, stamps: p.stamps }); await bake(pg, await srcCanvas(pg.orig)) } await saveDoc(doc) } finally { dn() } toast(t('applied')); openDoc(doc.id) };
   $('#tt', el).onclick = async () => { const v = await prompt2(t('textQ'), ''); if (v) addStamp({ type: 'text', text: v, x: .5, y: .5, w: .05, color: '#111', alpha: 1, rot: 0 }) };
   $('#wm', el).onclick = async () => { const v = await prompt2(t('wm'), ''); if (v) addStamp({ type: 'text', text: v, x: .5, y: .5, w: .1, color: '#888', alpha: .3, rot: -.6 }) };
   const fill = (text, extra) => addStamp({ type: 'text', text, x: .5, y: .5, w: .04, color: '#111', alpha: 1, rot: 0, ...extra });
