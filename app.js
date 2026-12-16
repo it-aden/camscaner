@@ -31,6 +31,7 @@ const TR = {
     idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', letter: 'US Letter', ocrLangs: 'Text languages', ocrLangsHint: 'Arabic and English work offline. Other languages download once.', needNet: 'Internet is needed to download the language', spdf: 'Searchable PDF', selPages: 'Select pages', undo: 'Undo', redo: 'Redo', fltr: 'Filters', adj: 'Adjust', addT: 'Add', drawT: 'Draw', cropHint: 'Drag corners and edges to fit the document', folders: 'Folders', emptyT: 'No documents yet', emptyP: 'Scan your first document, or import images and PDFs from Tools.', folderHint: 'To organize documents, open a document menu (⋮) and choose “Move to folder”.', erase: 'Eraser', sharp: 'Sharp', importPdf: 'Import PDF', sort: 'Sort documents', byDate: 'Newest', byName: 'Name', pdfBuild: 'Building searchable PDF…' }
 };
 Object.assign(TR, typeof I18N_EXTRA !== 'undefined' ? I18N_EXTRA : {});
+if (typeof I18N_UX !== 'undefined') for (const k in I18N_UX) TR[k] = Object.assign(TR[k] || {}, I18N_UX[k]);
 const t = k => TR[cfg.lang]?.[k] ?? TR.en[k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
 
@@ -47,7 +48,8 @@ const P = {
   auto: '<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M9 12h6"/>'
 };
 const ic = n => `<svg viewBox="0 0 24 24">${P[n]}</svg>`;
-const ibtn = (n, id, extra = '') => `<button class="ib ${extra}" id="${id}">${ic(n)}</button>`;
+const ibtn = (n, id, extra = '') => `<button class="ib ${extra}" id="${id}" aria-label="${n === 'back' ? t('aBack') : n === 'more' ? t('aMore') : (TR[cfg.lang]?.[n] ?? TR.en[n] ?? n)}">${ic(n)}</button>`;
+const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms) } catch (e) { } };
 
 /* ===== storage ===== */
 const metaOf = d => ({ id: d.id, name: d.name, folder: d.folder || '', created: d.created, updated: d.updated, deleted: d.deleted || 0, thumb: d.thumb || d.pages[0]?.thumb || '', count: d.pages.length, text: d.pages.map(p => p.text || '').join(' ').toLowerCase().slice(0, 20000) });
@@ -75,7 +77,8 @@ function mount(html, { cls = '', cleanup = null, back = null, lv = 1 } = {}) {
   if (!NATIVE) history.pushState({}, ''); return el;
 }
 addEventListener('popstate', () => { if (backFn) backFn() });
-let toastT; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2200) }
+let toastT; function toast(m, act, fn) { const e = $('#toast'); e.textContent = m; if (act) { const b = document.createElement('button'); b.textContent = act; b.onclick = () => { e.classList.remove('on'); fn() }; e.appendChild(b) } e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), act ? 5000 : 2200) }
+async function restore(ids) { for (const id of ids) { const d = await DB.get(id); if (d) { delete d.deleted; d.deleted = 0; await DB.put(d) } } }
 function busy(msg) { const e = document.createElement('div'); e.className = 'busy'; e.innerHTML = `<div style="text-align:center"><div class="spin" style="margin:auto"></div><div style="margin-top:12px;color:#456">${msg || t('processing')}</div></div>`; app.appendChild(e); return () => e.remove() }
 function sheet(html) {
   const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.innerHTML = `<div class="sheet">${html}</div>`; app.appendChild(bg);
@@ -335,7 +338,7 @@ async function searchablePDF(doc) { // OCR text layer (any language) via Tessera
 /* ===== VIEWER ===== */
 function openViewer(doc, idx, back) {
   let i = idx, sc = 1, tx = 0, ty = 0, url, ps = 1, pd = 1, sx = 0, sy = 0, last = 0; const pts = new Map();
-  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="vt" style="direction:ltr;unicode-bidi:isolate;text-align:center"></h1>${ibtn('edit', 've')}${ibtn('text', 'vo')}</div><div class="vw" id="vw"><img id="vi" draggable="false"></div>`, { lv: 2, cls: 'viewer', back, cleanup: () => url && URL.revokeObjectURL(url) });
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1 id="vt" style="direction:ltr;unicode-bidi:isolate;text-align:center"></h1><span class="ib"></span></div><div class="vw" id="vw"><img id="vi" draggable="false"></div><div class="vbar"><button id="vs">${ic('share')}<span>${t('shareImg')}</span></button><button id="ve2">${ic('edit')}<span>${t('edit')}</span></button><button id="vo2">${ic('text')}<span>OCR</span></button></div>`, { lv: 2, cls: 'viewer', back, cleanup: () => url && URL.revokeObjectURL(url) });
   const img = $('#vi', el), vw = $('#vw', el), apply = () => img.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
   const show = () => { url && URL.revokeObjectURL(url); url = URL.createObjectURL(doc.pages[i].res); img.src = url; sc = 1; tx = ty = 0; apply(); $('#vt', el).textContent = `${i + 1} / ${doc.pages.length}` };
   const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 };
@@ -346,7 +349,8 @@ function openViewer(doc, idx, back) {
     if (sc <= 1.02 && Math.abs(dx) > 60 && Math.abs(dy) < 90) { const j = i + ((dx > 0) === (cfg.lang === 'ar') ? 1 : -1); if (j >= 0 && j < doc.pages.length) { i = j; show() } }
     else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) { if (Date.now() - last < 300) { sc = sc > 1 ? 1 : 2.5; tx = ty = 0; apply(); last = 0 } else last = Date.now() }
   };
-  $('#bk', el).onclick = back; $('#ve', el).onclick = () => editPage(doc, i); $('#vo', el).onclick = () => runOCR(doc, [i]); show();
+  $('#bk', el).onclick = back; $('#vo2', el).onclick = () => runOCR(doc, [i]); $('#ve2', el).onclick = () => editPage(doc, i);
+  $('#vs', el).onclick = () => shareFiles([new File([doc.pages[i].res], safe(doc.name) + '-' + (i + 1) + '.jpg', { type: 'image/jpeg' })], doc.name); show();
 }
 
 let pjP; const loadPdfJs = () => pjP || (pjP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'lib/pdf.min.js'; s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; res() }; s.onerror = () => { pjP = null; rej() }; document.head.appendChild(s) }));
@@ -378,7 +382,7 @@ function drawHome() {
   if ($('#vw', el)) $('#vw', el).onclick = () => { cfg.view = cfg.view === 'grid' ? 'list' : 'grid'; saveCfg(); drawHome() };
   if ($('#sl', el)) $('#sl', el).onclick = () => { S.sel = new Set(); drawHome() };
   if ($('#x', el)) $('#x', el).onclick = () => { S.sel = null; drawHome() };
-  if ($('#dl', el)) $('#dl', el).onclick = async () => { if (!sel.size || !await confirm2(t('delQ'))) return; for (const id of sel) await softDel(id); toast(t('moved')); home() };
+  if ($('#dl', el)) $('#dl', el).onclick = async () => { if (!sel.size || !await confirm2(t('delQ'))) return; const ids = [...sel]; for (const id of ids) await softDel(id); home(); toast(t('moved'), t('undo'), async () => { await restore(ids); home() }) };
   if ($('#mg', el)) $('#mg', el).onclick = async () => { if (sel.size < 2) return; const ds = await Promise.all([...sel].map(i => DB.get(i))), m = { id: uid(), name: ds[0].name + ' +', created: Date.now(), pages: ds.flatMap(d => d.pages) }; await saveDoc(m); toast(t('mergeDone')); home() };
   const bd = $('#bd', el);
   if (S.tab === 'docs') homeDocs(bd); else if (S.tab === 'folders') homeFolders(bd); else if (S.tab === 'tools') homeTools(bd); else homeSettings(bd);
@@ -486,10 +490,10 @@ async function openCamera({ mode = 'doc', docId = null } = {}) {
     $('#fl', el).onclick = async () => { torch = !torch; try { await track.applyConstraints({ advanced: [{ torch }] }) } catch { } $('#fl', el).style.background = torch ? 'var(--p)' : ''; };
     timer = setInterval(() => { // live edge detection overlay
       if (!v.videoWidth) return; const cw = el.clientWidth, ch = el.clientHeight; if (ov.width !== cw) { ov.width = cw; ov.height = ch }
-      const q = mode === 'ocr' || mode === 'doc' || mode === 'id' ? detect(v, v.videoWidth, v.videoHeight) : null, x = ov.getContext('2d'); x.clearRect(0, 0, cw, ch); if (!q) { lastQ = null; stable = 0; return }
+      const q = mode === 'ocr' || mode === 'doc' || mode === 'id' ? detect(v, v.videoWidth, v.videoHeight) : null, x = ov.getContext('2d'); x.clearRect(0, 0, cw, ch); if (!q) { lastQ = null; stable = 0; $('#sh', el).style.setProperty('--pg', 0); return }
       const ar = Math.abs(q.reduce((a, p1, i) => { const p2 = q[(i + 1) % 4]; return a + p1[0] * p2[1] - p2[0] * p1[1] }, 0)) / 2;
-      if (lastQ && ar > .25 && q.every((p1, i) => Math.hypot(p1[0] - lastQ[i][0], p1[1] - lastQ[i][1]) < .02)) stable++; else stable = 0; lastQ = q;
-      if (autoOn && stable >= 3 && Date.now() > cool) { cool = Date.now() + 2500; stable = 0; $('#sh', el).click() }
+      if (lastQ && ar > .25 && q.every((p1, i) => Math.hypot(p1[0] - lastQ[i][0], p1[1] - lastQ[i][1]) < .02)) stable++; else stable = 0; lastQ = q; $('#sh', el).style.setProperty('--pg', autoOn ? Math.min(100, stable / 3 * 100) : 0);
+      if (autoOn && stable >= 3 && Date.now() > cool) { cool = Date.now() + 2500; stable = 0; $('#sh', el).style.setProperty('--pg', 0); buzz(25); $('#sh', el).click() }
       const s = Math.max(cw / v.videoWidth, ch / v.videoHeight), ox = (cw - v.videoWidth * s) / 2, oy = (ch - v.videoHeight * s) / 2;
       x.beginPath(); q.forEach(([a, b], i) => { const X = a * v.videoWidth * s + ox, Y = b * v.videoHeight * s + oy; i ? x.lineTo(X, Y) : x.moveTo(X, Y) }); x.closePath(); x.fillStyle = 'rgba(36,87,245,.28)'; x.fill(); x.strokeStyle = '#FFB020'; x.lineWidth = 3; x.stroke();
     }, 450);
@@ -508,7 +512,7 @@ async function openDoc(id, keepSel) {
   const pdf = async (share, pw) => { const dn = busy(); try { const b = await makePDF(doc.pages, pw), f = new File([b], safe(doc.name) + '.pdf', { type: 'application/pdf' }); share ? await shareFiles([f], doc.name) : download(f, f.name) } finally { dn() } };
   $('#a1', el).onclick = () => openCamera({ mode: 'doc', docId: id }); $('#a2', el).onclick = () => pdf(true); $('#a3', el).onclick = () => runOCR(doc, doc.pages.map((_, i) => i)); $('#a4', el).onclick = () => importImages(id);
   $('#mo', el).onclick = () => menu([{ ic: 'edit', label: t('rename'), fn: rename }, { ic: 'check', label: t('selPages'), fn: () => { PSEL = new Set(); openDoc(id, true) } }, { ic: 'folder', label: t('folder'), fn: async () => { const n = await prompt2(t('folderQ'), doc.folder || ''); if (n !== null) { doc.folder = n; await saveDoc(doc); toast(n || '—') } } }, { ic: 'pdf', label: t('dlPdf'), fn: () => pdf(false) }, { ic: 'pdf', label: t('spdf'), fn: async () => { const b = await searchablePDF(doc); if (b) await shareFiles([new File([b], safe(doc.name) + '.pdf', { type: 'application/pdf' })], doc.name) } }, { ic: 'pdf', label: t('pdfPw'), fn: async () => { const pw = await prompt2(t('pwQ'), ''); if (pw) pdf(true, pw) } }, { ic: 'docI', label: t('word'), fn: async () => { const dn = busy(); try { await shareFiles([new File([await makeDocx(doc)], safe(doc.name) + '.docx')], doc.name) } finally { dn() } } }, { ic: 'img', label: t('imgs'), fn: () => shareFiles(doc.pages.map((p, i) => new File([p.res], `${safe(doc.name)}-${i + 1}.jpg`, { type: 'image/jpeg' })), doc.name) },
-  { ic: 'trash', label: t('del'), d: 1, fn: async () => { if (await confirm2(t('delQ'))) { await softDel(id); toast(t('moved')); home() } } }]);
+  { ic: 'trash', label: t('del'), d: 1, fn: async () => { if (await confirm2(t('delQ'))) { await softDel(id); home(); toast(t('moved'), t('undo'), async () => { await restore([id]); home() }) } } }]);
   $$('.pg', el).forEach(pg => { pg.onclick = e => { const k = +pg.dataset.i; if (PSEL) { PSEL.has(k) ? PSEL.delete(k) : PSEL.add(k); openDoc(id, true); return } if (!e.target.closest('[data-m]')) openViewer(doc, k, () => openDoc(id)) }; const mb = $('[data-m]', pg); if (mb) mb.onclick = () => {
     const i = +pg.dataset.i, mv = async d => { const j = i + d; if (j < 0 || j >= doc.pages.length) return; [doc.pages[i], doc.pages[j]] = [doc.pages[j], doc.pages[i]]; await saveDoc(doc); openDoc(id) };
     menu([{ ic: 'edit', label: t('edit'), fn: () => editPage(doc, i) }, { ic: 'rot', label: t('rotate'), fn: async () => { const dn = busy(); const p = doc.pages[i]; p.rot = ((p.rot || 0) + 90) % 360; await bake(p); await saveDoc(doc); dn(); openDoc(id) } },
@@ -652,8 +656,16 @@ async function cropScreen(sc, corners, onDone, onCancel) {
 }
 
 /* ===== boot ===== */
+function onboard() {
+  const S = [['scan', 1], ['auto', 2], ['user', 3]]; let k = 0;
+  const o = document.createElement('div'); o.className = 'ob'; document.body.appendChild(o);
+  const done = () => { LS.set('ob', true); o.remove() };
+  const draw = () => { const [g, n] = S[k]; o.innerHTML = `<button class="obs" id="obs">${t('skip')}</button><div class="obi">${ic(g)}</div><h2>${t('obT' + n)}</h2><p>${t('obB' + n)}</p><div class="obd">${S.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div><button class="obn" id="obn">${k === 2 ? t('start') : t('next')}</button>`;
+    $('#obs', o).onclick = done; $('#obn', o).onclick = () => { if (k === 2) done(); else { k++; draw() } } };
+  draw();
+}
 (async () => {
-  applyLang(); await DB.open(); home(); lockApp();
+  applyLang(); await DB.open(); home(); lockApp(); if (!LS.get('ob', false)) onboard();
   if (NATIVE) Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, () => {
     const sh = $$('.sheet-bg'); if (sh.length) { sh[sh.length - 1].remove(); return } if ($('.lock')) return;
     const r = backFn ? backFn() : false; if (r === false) nat('App', 'exitApp');
