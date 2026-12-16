@@ -299,6 +299,11 @@ async function ocrWorker(extra) { // absolute URLs; falls back to a blob worker 
     try { return await Promise.race([Tesseract.createWorker(langs.join('+'), 1, { workerPath: absU('ocr/worker.min.js'), corePath: absU('ocr/'), ...(local ? { langPath: absU('ocr/lang') } : {}), workerBlobURL: blob, ...extra }), new Promise((_, rej) => setTimeout(() => rej(new Error('OCR engine timeout')), local ? 40000 : 180000))]) } catch (e) { last = e }
   } throw last;
 }
+async function ocrInput(blob) { // downscale big photos: LSTM time grows with pixels and phones stall on 12MP images
+  try { const bm = await createImageBitmap(blob), k = Math.min(1, 1800 / Math.max(bm.width, bm.height)), c = cnv(Math.round(bm.width * k), Math.round(bm.height * k)); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); bm.close && bm.close(); return c.convertToBlob ? await c.convertToBlob({ type: 'image/png' }) : await new Promise(r => c.toBlob(r, 'image/png')) } catch { return blob }
+}
+const rejTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
+const ST = { 'loading tesseract core': 'ocrLoad', 'initializing tesseract': 'ocrLoad', 'loading language traineddata': 'ocrLoad', 'initializing api': 'ocrLoad' };
 async function runOCR(doc, idxs) {
   try { await runOCR0(doc, idxs) } catch (e) {
     console.error(e); $$('.sheet-bg').forEach(x => x.remove()); const m = String(e && (e.message || e)).slice(0, 160);
@@ -306,12 +311,19 @@ async function runOCR(doc, idxs) {
   }
 }
 async function runOCR0(doc, idxs) {
-  const s = sheet(`<h2>${t('ocrRun')}</h2><div id="st">${t('ocrLoad')}</div><div class="prog"><i id="pr"></i></div>`);
+  const s = sheet(`<h2>${t('ocrRun')}</h2><div id="st">${t('ocrLoad')}</div><div class="prog"><i id="pr"></i></div><div class="btns"><button class="pill o" id="oc">${t('cancel')}</button></div>`);
+  let wk, dead = false; $('#oc', s.el).onclick = () => { dead = true; try { wk && wk.terminate() } catch { } s.close() };
   try { await loadTess() } catch { s.close(); toast(t('ocrFail')); return }
   const pg = i => $('#pr', s.el) && ($('#pr', s.el).style.width = i + '%'); let cur = 0;
-  const wk = await ocrWorker({ logger: m => { if (m.status === 'recognizing text') pg(((cur + m.progress) / idxs.length) * 100) } });
+  const stt = x => { const e = $('#st', s.el); if (e) e.textContent = x };
+  wk = await ocrWorker({ logger: m => { if (m.status === 'recognizing text') { pg(((cur + m.progress) / idxs.length) * 100); stt(`${cur + 1} / ${idxs.length} · ${Math.round(m.progress * 100)}%`) } else if (!dead) stt(t('ocrLoad') + ' · ' + String(m.status || '')) } });
+  if (dead) { try { wk.terminate() } catch { } return }
   const out = [];
-  for (let k = 0; k < idxs.length; k++) { cur = k; $('#st', s.el) && ($('#st', s.el).textContent = `${k + 1} / ${idxs.length}`); const r = await wk.recognize(doc.pages[idxs[k]].res); doc.pages[idxs[k]].text = r.data.text.trim(); out.push(doc.pages[idxs[k]].text) }
+  for (let k = 0; k < idxs.length; k++) {
+    if (dead) return; cur = k; stt(`${k + 1} / ${idxs.length}`);
+    const r = await rejTimeout(wk.recognize(await ocrInput(doc.pages[idxs[k]].res)), 150000, 'OCR timeout (page ' + (k + 1) + ')'); if (dead) return;
+    doc.pages[idxs[k]].text = r.data.text.trim(); out.push(doc.pages[idxs[k]].text)
+  }
   await wk.terminate();
   if (doc.auto) { const ln = (doc.pages[idxs[0]].text || '').split('\n').map(z => z.trim()).find(z => z.length >= 4); if (ln) { doc.name = ln.slice(0, 40); doc.auto = false; toast(doc.name) } }
   await saveDoc(doc);
