@@ -79,7 +79,11 @@ let curLv = 0;
 function mount(html, { cls = '', cleanup = null, back = null, lv = 1 } = {}) {
   const up = lv === 'up', L = up ? 3 : lv, dir = up ? 'up' : L > curLv ? 'fwd' : L < curLv ? 'bck' : ''; curLv = L;
   if (cleanupFn) { try { cleanupFn() } catch { } } cleanupFn = cleanup; backFn = back;
-  app.innerHTML = ''; const el = document.createElement('div'); el.className = 'screen ' + cls + ' ' + dir; el.innerHTML = html; app.appendChild(el);
+  const old = app.lastElementChild; let ghost = null;
+  if (dir && old && old.classList.contains('screen') && !matchMedia('(prefers-reduced-motion:reduce)').matches) { ghost = old.cloneNode(true); ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); ghost.classList.remove('fwd', 'bck', 'up'); ghost.classList.add('ghost', 'g-' + dir); ghost.style.transform = ''; ghost.style.setProperty('--x', (window.SWX || 0) + 'px'); ghost.inert = true }
+  window.SWX = 0; app.innerHTML = ''; const el = document.createElement('div'); el.className = 'screen ' + cls + ' ' + dir; el.innerHTML = html;
+  if (ghost && dir !== 'bck') app.appendChild(ghost); app.appendChild(el); if (ghost && dir === 'bck') app.appendChild(ghost);
+  if (ghost) setTimeout(() => ghost.remove(), 420);
   if (!NATIVE) history.pushState({}, ''); return el;
 }
 addEventListener('popstate', () => { if (backFn) backFn() });
@@ -88,7 +92,13 @@ async function restore(ids) { for (const id of ids) { const d = await DB.get(id)
 function busy(msg) { const e = document.createElement('div'); e.className = 'busy'; e.innerHTML = `<div style="text-align:center"><div class="spin" style="margin:auto"></div><div style="margin-top:12px;color:#456">${msg || t('processing')}</div></div>`; app.appendChild(e); return () => e.remove() }
 function sheet(html) {
   const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.innerHTML = `<div class="sheet">${html}</div>`; app.appendChild(bg);
-  const close = () => bg.remove(); bg.addEventListener('click', e => { if (e.target === bg) close() }); return { el: $('.sheet', bg), close };
+  const sh = $('.sheet', bg), close = () => { if (bg._c) return; bg._c = 1; bg.classList.add('out'); setTimeout(() => bg.remove(), 220) }; bg.addEventListener('click', e => { if (e.target === bg) close() });
+  let y0 = 0, dy = 0, dr = false, t0 = 0, id = -1;
+  sh.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; dr = false; t0 = Date.now(); id = e.pointerId });
+  sh.addEventListener('pointermove', e => { if (e.pointerId !== id) return; dy = e.clientY - y0; if (!dr) { if (dy > 10 && sh.scrollTop <= 0 && !e.target.closest('textarea,input,select')) { dr = true; sh.style.animation = 'none'; sh.style.transition = 'none'; sh.setPointerCapture(id) } else return } sh.style.transform = `translateY(${Math.max(0, dy)}px)`; bg.style.background = `rgba(10,14,30,${.5 * Math.max(0, 1 - dy / 500)})` });
+  const end = () => { if (!dr) return; dr = false; if (dy > 110 || dy / Math.max(1, Date.now() - t0) > .6) { sh.style.transition = 'transform .2s cubic-bezier(.4,0,1,1)'; sh.style.transform = 'translateY(100%)'; close() } else { sh.style.transition = 'transform .25s cubic-bezier(.32,.72,0,1)'; sh.style.transform = ''; bg.style.background = '' } };
+  sh.addEventListener('pointerup', end); sh.addEventListener('pointercancel', end);
+  return { el: sh, close };
 }
 function menu(items) { // [{ic,label,fn,d}]
   const s = sheet(items.map((m, i) => `<button class="mi ${m.d ? 'd' : ''}" data-i="${i}">${ic(m.ic)}<span>${m.label}</span></button>`).join(''));
@@ -395,7 +405,9 @@ function drawHome() {
   const sel = S.sel, hdr = sel ? `${ibtn('close', 'x')}<h1>${sel.size} ${t('selN')}</h1>${ibtn('merge', 'mg')}${ibtn('trash', 'dl')}` : `<h1>${t(S.tab)}</h1>${S.tab === 'docs' ? ibtn(cfg.view === 'grid' ? 'list' : 'grid', 'vw') + ibtn('check', 'sl') : ''}`;
   const tb = (k, n) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${ic(n)}${t(k)}</button>`;
   const tabs = `<nav class="dock">${tb('docs', 'home')}${tb('folders', 'folder')}<button class="scan" id="fab" aria-label="${t('scanDoc')}">${ic('scan')}</button>${tb('tools', 'tools')}${tb('me', 'user')}</nav>`;
+  const fresh = curLv !== 0 || S._pt !== S.tab; S._fresh = fresh; const pt = S._pt; S._pt = S.tab;
   const el = mount(`<div class="hdr ${sel ? '' : 'big'}">${hdr}</div><div class="body" id="bd"></div>${tabs}`, { lv: 0, back: () => { if (S.sel) { S.sel = null; drawHome(); return true } if (S.tab !== 'docs') { S.tab = 'docs'; drawHome(); return true } return false } });
+  if (pt && pt !== S.tab) { const ord = ['docs', 'folders', 'tools', 'me']; $('#bd', el).style.setProperty('--sd', Math.sign(ord.indexOf(S.tab) - ord.indexOf(pt)) * (cfg.lang === 'ar' ? -1 : 1)); $('#bd', el).classList.add('tin') }
   $$('.tab', el).forEach(b => b.onclick = () => { S.tab = b.dataset.t; S.sel = null; drawHome() }); $('#fab', el).onclick = () => openCamera({ mode: 'doc' });
   if ($('#vw', el)) $('#vw', el).onclick = () => { cfg.view = cfg.view === 'grid' ? 'list' : 'grid'; saveCfg(); drawHome() };
   if ($('#sl', el)) $('#sl', el).onclick = () => { S.sel = new Set(); drawHome() };
@@ -411,7 +423,7 @@ function homeDocs(bd) {
   const draw = () => {
     const ws = S.q.toLowerCase().split(/\s+/).filter(Boolean), ds = S.docs.filter(d => (!S.folder || d.folder === S.folder) && (!S.kind || kindOf(d.text) === S.kind) && ws.every(w => d.name.toLowerCase().includes(w) || (d.text || '').toLowerCase().includes(w))), gl = $('#gl', bd);
     if (!ds.length) { gl.innerHTML = `<div class="empty"><svg class="eill" viewBox="0 0 128 128" fill="none"><rect x="30" y="16" width="68" height="92" rx="10" fill="var(--card)" stroke="var(--bd)" stroke-width="2"/><rect x="42" y="34" width="44" height="6" rx="3" fill="var(--pt)"/><rect x="42" y="48" width="44" height="6" rx="3" fill="var(--pt)"/><rect x="42" y="62" width="28" height="6" rx="3" fill="var(--pt)"/><rect x="18" y="80" width="92" height="5" rx="2.5" fill="#FFB020"/></svg><h2>${t('emptyT')}</h2><p>${t('emptyP')}</p><button class="pill" id="e1">${t('scanDoc')}</button></div>`; $('#e1', gl).onclick = () => openCamera({ mode: 'doc' }); return }
-    gl.innerHTML = `<div class="grid ${cfg.view}">` + ds.map(d => `<div class="card ${S.sel && S.sel.has(d.id) ? 'sel' : ''}" data-id="${d.id}"><div class="th" style="background-image:url(${d.thumb})"></div><span class="badge">${d.count}</span>${S.sel ? `<span class="chk">${S.sel.has(d.id) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : ''}<div class="meta"><div class="nm">${d.name.replace(/</g, '&lt;')}</div><div class="sub">${fmtDate(d.updated)}${kindOf(d.text) ? ' · ' + t('k_' + kindOf(d.text)) : ''}</div></div></div>`).join('') + '</div>';
+    gl.classList.toggle('enter', !!S._fresh); S._fresh = false; gl.innerHTML = `<div class="grid ${cfg.view}">` + ds.map((d, ix) => `<div class="card ${S.sel && S.sel.has(d.id) ? 'sel' : ''}" data-id="${d.id}" style="--i:${Math.min(ix, 12)}"><div class="th" style="background-image:url(${d.thumb})"></div><span class="badge">${d.count}</span>${S.sel ? `<span class="chk">${S.sel.has(d.id) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : ''}<div class="meta"><div class="nm">${d.name.replace(/</g, '&lt;')}</div><div class="sub">${fmtDate(d.updated)}${kindOf(d.text) ? ' · ' + t('k_' + kindOf(d.text)) : ''}</div></div></div>`).join('') + '</div>';
     $$('.card', gl).forEach(c => {
       let tm, lp = false; const id = c.dataset.id;
       c.onpointerdown = () => { lp = false; tm = setTimeout(() => { lp = true; if (!S.sel) { S.sel = new Set([id]); drawHome() } }, 550) }; c.onpointerup = c.onpointerleave = c.onpointercancel = () => clearTimeout(tm);
@@ -684,10 +696,28 @@ function onboard() {
     $('#obs', o).onclick = done; $('#obn', o).onclick = () => { if (k === 2) done(); else { k++; draw() } } };
   draw();
 }
+(() => {
+  let st = null; const rtl = () => cfg.lang === 'ar', DIRS = () => rtl() ? -1 : 1;
+  app.addEventListener('pointerdown', e => {
+    if (!backFn || curLv < 1 || $('.sheet-bg') || $('.lock') || (e.pointerType === 'mouse' && e.buttons !== 1)) return;
+    const ex = rtl() ? innerWidth - e.clientX : e.clientX; if (ex > 22) return; st = { x: e.clientX, y: e.clientY, t: Date.now(), on: false, d: 0, el: app.lastElementChild, id: e.pointerId };
+  });
+  addEventListener('pointermove', e => {
+    if (!st || e.pointerId !== st.id) return; const d = (e.clientX - st.x) * DIRS(), dy = e.clientY - st.y;
+    if (!st.on) { if (Math.abs(dy) > 14 && Math.abs(dy) > d) { st = null; return } if (d > 12) { st.on = true; st.el.style.transition = 'none'; st.el.style.animation = 'none'; st.el.classList.add('swp') } else return }
+    st.d = Math.max(0, d); st.el.style.transform = `translate3d(${st.d * DIRS()}px,0,0)`;
+  });
+  const end = () => {
+    if (!st) return; const o = st; st = null; if (!o.on) return; const fast = o.d / Math.max(1, Date.now() - o.t) > .5;
+    if (o.d > innerWidth * .33 || fast) { window.SWX = o.d * DIRS(); const r = backFn && backFn(); if (r !== false && app.lastElementChild !== o.el) return; if (r === false) { window.SWX = 0 } }
+    o.el.style.transition = 'transform .25s cubic-bezier(.32,.72,0,1)'; o.el.style.transform = ''; setTimeout(() => { o.el.style.transition = ''; o.el.style.animation = ''; o.el.classList.remove('swp') }, 260);
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+})();
 (async () => {
   applyLang(); await DB.open(); home(); lockApp(); if (!LS.get('ob', false)) onboard();
   if (NATIVE) Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, () => {
-    const sh = $$('.sheet-bg'); if (sh.length) { sh[sh.length - 1].remove(); return } if ($('.lock')) return;
+    const sh = $$('.sheet-bg:not(.out)'); if (sh.length) { sh[sh.length - 1].remove(); return } if ($('.lock')) return;
     const r = backFn ? backFn() : false; if (r === false) nat('App', 'exitApp');
   });
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => { }); if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => { });
