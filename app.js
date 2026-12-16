@@ -31,6 +31,8 @@ const TR = {
     idBack: 'Now scan the back side', idFront: 'Scan the front side', processing: 'Processing…', select: 'Select', selN: 'selected', mergeDone: 'Merged', retake: 'Retake', noText: 'No text found', name: 'Name', ok: 'OK', scan: 'Scan', lang2: 'العربية', tourch: 'Flash', created: 'Created', sign: 'Sign', textT: 'Text', wm: 'Watermark', qr: 'QR reader', folder: 'Move to folder', folderQ: 'Folder name (empty = none)', all: 'All', autoCap: 'Auto capture', clearSig: 'Clear', useSaved: 'Saved signature', qrNo: 'QR reading not supported', open: 'Open', signHere: 'Sign here', textQ: 'Text', trash: 'Trash', restore: 'Restore', delForever: 'Delete forever', trashEmpty: 'Trash is empty', pinLock: 'App lock (PIN)', setPin: 'Enter a 4-digit PIN', confirmPin: 'Re-enter PIN', enterPin: 'Enter PIN', wrongPin: 'Wrong PIN', pinMismatch: 'PINs do not match', draw: 'Draw', hl: 'Highlight', moved: 'Moved to trash', word: 'Export Word', pdfPw: 'Password-protected PDF', pwQ: 'Password', backup: 'Back up all documents', restoreB: 'Restore backup', restored: 'Restored', letter: 'US Letter', ocrLangs: 'Text languages', ocrLangsHint: 'Arabic and English work offline. Other languages download once.', needNet: 'Internet is needed to download the language', spdf: 'Searchable PDF', selPages: 'Select pages', undo: 'Undo', redo: 'Redo', fltr: 'Filters', adj: 'Adjust', addT: 'Add', drawT: 'Draw', cropHint: 'Drag corners and edges to fit the document', folders: 'Folders', emptyT: 'No documents yet', emptyP: 'Scan your first document, or import images and PDFs from Tools.', folderHint: 'To organize documents, open a document menu (⋮) and choose “Move to folder”.', erase: 'Eraser', sharp: 'Sharp', importPdf: 'Import PDF', sort: 'Sort documents', byDate: 'Newest', byName: 'Name', pdfBuild: 'Building searchable PDF…' }
 };
 Object.assign(TR, typeof I18N_EXTRA !== 'undefined' ? I18N_EXTRA : {});
+Object.assign(TR.ar, { k_inv: 'فواتير', k_con: 'عقود', k_id: 'هويات', k_rec: 'إيصالات', k_frm: 'نماذج', kind: 'التصنيف التلقائي', diag: 'سجل التشخيص', diagE: 'لا أحداث', diagC: 'نسخ' });
+Object.assign(TR.en, { k_inv: 'Invoices', k_con: 'Contracts', k_id: 'IDs', k_rec: 'Receipts', k_frm: 'Forms', kind: 'Auto category', diag: 'Diagnostics log', diagE: 'No events', diagC: 'Copy' });
 if (typeof I18N_UX !== 'undefined') for (const k in I18N_UX) TR[k] = Object.assign(TR[k] || {}, I18N_UX[k]);
 const t = k => TR[cfg.lang]?.[k] ?? TR.en[k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
@@ -49,6 +51,10 @@ const P = {
 };
 const ic = n => `<svg viewBox="0 0 24 24">${P[n]}</svg>`;
 const ibtn = (n, id, extra = '') => `<button class="ib ${extra}" id="${id}" aria-label="${n === 'back' ? t('aBack') : n === 'more' ? t('aMore') : (TR[cfg.lang]?.[n] ?? TR.en[n] ?? n)}">${ic(n)}</button>`;
+const LOG = []; const dlog = m => { LOG.push(new Date().toLocaleTimeString() + ' ' + String(m).slice(0, 300)); if (LOG.length > 80) LOG.shift() };
+window.addEventListener('error', e => dlog('ERR ' + e.message)); window.addEventListener('unhandledrejection', e => dlog('REJ ' + (e.reason && e.reason.message || e.reason)));
+const KINDS = [['inv', /invoice|bill to|tax|vat|total due|فاتورة|الضريبة|المبلغ المستحق/i], ['rec', /receipt|cashier|change due|thank you|إيصال|سند|الكاشير|شكرا لزيارتكم/i], ['con', /agreement|contract|hereby|party|terms and conditions|عقد|اتفاقية|الطرف الأول|الطرف الثاني/i], ['id', /passport|identity|id card|date of birth|nationality|هوية|جواز|تاريخ الميلاد|الجنسية|رقم الهوية/i], ['frm', /application form|signature|please fill|نموذج|طلب|توقيع المتقدم/i]];
+const kindOf = tx => { if (!tx) return ''; let best = '', n = 0; for (const [k, re] of KINDS) { const m = tx.match(new RegExp(re.source, 'gi')); if (m && m.length > n) { n = m.length; best = k } } return best };
 const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms) } catch (e) { } };
 
 /* ===== storage ===== */
@@ -306,7 +312,7 @@ const rejTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setT
 const ST = { 'loading tesseract core': 'ocrLoad', 'initializing tesseract': 'ocrLoad', 'loading language traineddata': 'ocrLoad', 'initializing api': 'ocrLoad' };
 async function runOCR(doc, idxs) {
   try { await runOCR0(doc, idxs) } catch (e) {
-    console.error(e); $$('.sheet-bg').forEach(x => x.remove()); const m = String(e && (e.message || e)).slice(0, 160);
+    console.error(e); dlog('OCR ' + (e && (e.stack || e.message) || e)); $$('.sheet-bg').forEach(x => x.remove()); const m = String(e && (e.message || e)).slice(0, 160);
     const s = sheet(`<h2>${t('ocrRun')}</h2><p>${t('ocrFail')}</p><p style="color:var(--mu);font-size:12px;direction:ltr;user-select:text">${esc(m)}</p><div class="btns"><button class="pill" id="cl">${t('done')}</button></div>`); $('#cl', s.el).onclick = s.close;
   }
 }
@@ -316,7 +322,7 @@ async function runOCR0(doc, idxs) {
   try { await loadTess() } catch { s.close(); toast(t('ocrFail')); return }
   const pg = i => $('#pr', s.el) && ($('#pr', s.el).style.width = i + '%'); let cur = 0;
   const stt = x => { const e = $('#st', s.el); if (e) e.textContent = x };
-  wk = await ocrWorker({ logger: m => { if (m.status === 'recognizing text') { pg(((cur + m.progress) / idxs.length) * 100); stt(`${cur + 1} / ${idxs.length} · ${Math.round(m.progress * 100)}%`) } else if (!dead) stt(t('ocrLoad') + ' · ' + String(m.status || '')) } });
+  wk = await ocrWorker({ logger: m => { if (m.status === 'recognizing text') { pg(((cur + m.progress) / idxs.length) * 100); stt(`${cur + 1} / ${idxs.length} · ${Math.round(m.progress * 100)}%`) } else if (!dead) { stt(t('ocrLoad') + ' · ' + String(m.status || '')); dlog('ocr ' + m.status) } } });
   if (dead) { try { wk.terminate() } catch { } return }
   const out = [];
   for (let k = 0; k < idxs.length; k++) {
@@ -401,11 +407,11 @@ function drawHome() {
   $('.dock', el).style.display = sel ? 'none' : '';
 }
 function homeDocs(bd) {
-  bd.innerHTML = `<div class="search">${ic('search')}<input id="q" placeholder="${t('search')}" value="${S.q.replace(/"/g, '&quot;')}"></div><div class="chips">${[''].concat([...new Set(S.docs.map(d => d.folder).filter(Boolean))]).map(f => `<button class="chip ${S.folder === f ? 'on' : ''}" data-f="${f.replace(/"/g, '&quot;')}">${f || t('all')}</button>`).join('')}</div><div id="gl"></div>`; $$('.chip', bd).forEach(c => c.onclick = () => { S.folder = c.dataset.f; drawHome() });
+  bd.innerHTML = `<div class="search">${ic('search')}<input id="q" placeholder="${t('search')}" value="${S.q.replace(/"/g, '&quot;')}"></div><div class="chips">${[''].concat([...new Set(S.docs.map(d => d.folder).filter(Boolean))]).map(f => `<button class="chip ${S.folder === f ? 'on' : ''}" data-f="${f.replace(/"/g, '&quot;')}">${f || t('all')}</button>`).join('')}</div>${(() => { const ks = [...new Set(S.docs.map(d => kindOf(d.text)).filter(Boolean))]; return ks.length ? `<div class="chips">${ks.map(k => `<button class="chip kc ${S.kind === k ? 'on' : ''}" data-k="${k}">${t('k_' + k)}</button>`).join('')}</div>` : '' })()}<div id="gl"></div>`; $$('.chip:not(.kc)', bd).forEach(c => c.onclick = () => { S.folder = c.dataset.f; drawHome() }); $$('.kc', bd).forEach(c => c.onclick = () => { S.kind = S.kind === c.dataset.k ? '' : c.dataset.k; drawHome() });
   const draw = () => {
-    const q = S.q.toLowerCase(), ds = S.docs.filter(d => (!S.folder || d.folder === S.folder) && (!q || d.name.toLowerCase().includes(q) || d.text.includes(q))), gl = $('#gl', bd);
+    const ws = S.q.toLowerCase().split(/\s+/).filter(Boolean), ds = S.docs.filter(d => (!S.folder || d.folder === S.folder) && (!S.kind || kindOf(d.text) === S.kind) && ws.every(w => d.name.toLowerCase().includes(w) || (d.text || '').toLowerCase().includes(w))), gl = $('#gl', bd);
     if (!ds.length) { gl.innerHTML = `<div class="empty"><svg class="eill" viewBox="0 0 128 128" fill="none"><rect x="30" y="16" width="68" height="92" rx="10" fill="var(--card)" stroke="var(--bd)" stroke-width="2"/><rect x="42" y="34" width="44" height="6" rx="3" fill="var(--pt)"/><rect x="42" y="48" width="44" height="6" rx="3" fill="var(--pt)"/><rect x="42" y="62" width="28" height="6" rx="3" fill="var(--pt)"/><rect x="18" y="80" width="92" height="5" rx="2.5" fill="#FFB020"/></svg><h2>${t('emptyT')}</h2><p>${t('emptyP')}</p><button class="pill" id="e1">${t('scanDoc')}</button></div>`; $('#e1', gl).onclick = () => openCamera({ mode: 'doc' }); return }
-    gl.innerHTML = `<div class="grid ${cfg.view}">` + ds.map(d => `<div class="card ${S.sel && S.sel.has(d.id) ? 'sel' : ''}" data-id="${d.id}"><div class="th" style="background-image:url(${d.thumb})"></div><span class="badge">${d.count}</span>${S.sel ? `<span class="chk">${S.sel.has(d.id) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : ''}<div class="meta"><div class="nm">${d.name.replace(/</g, '&lt;')}</div><div class="sub">${fmtDate(d.updated)}</div></div></div>`).join('') + '</div>';
+    gl.innerHTML = `<div class="grid ${cfg.view}">` + ds.map(d => `<div class="card ${S.sel && S.sel.has(d.id) ? 'sel' : ''}" data-id="${d.id}"><div class="th" style="background-image:url(${d.thumb})"></div><span class="badge">${d.count}</span>${S.sel ? `<span class="chk">${S.sel.has(d.id) ? ic('check').replace('<svg', '<svg width=16 height=16') : ''}</span>` : ''}<div class="meta"><div class="nm">${d.name.replace(/</g, '&lt;')}</div><div class="sub">${fmtDate(d.updated)}${kindOf(d.text) ? ' · ' + t('k_' + kindOf(d.text)) : ''}</div></div></div>`).join('') + '</div>';
     $$('.card', gl).forEach(c => {
       let tm, lp = false; const id = c.dataset.id;
       c.onpointerdown = () => { lp = false; tm = setTimeout(() => { lp = true; if (!S.sel) { S.sel = new Set([id]); drawHome() } }, 550) }; c.onpointerup = c.onpointerleave = c.onpointercancel = () => clearTimeout(tm);
@@ -434,8 +440,10 @@ function homeSettings(bd) {
   <div class="row" id="pn"><span>${t('pinLock')}</span><span class="sw ${cfg.pin ? 'on' : ''}"></span></div>
   <div class="row" id="bk1"><span>${t('backup')}</span>${ic('share').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="bk2"><span>${t('restoreB')}</span>${ic('down').replace('<svg', '<svg width=22 height=22')}</div>
+  <div class="row" id="dg"><span>${t('diag')}</span><span style="color:var(--mu);font-size:13px">${LOG.length}</span></div>
   <div class="row" id="tr"><span>${t('trash')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="clr" style="color:var(--red)"><span>${t('clear')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div></div>`;
+  $('#dg', bd).onclick = () => { const s = sheet(`<h2>${t('diag')}</h2><textarea id="lg" readonly style="direction:ltr;font-size:11px">${esc(LOG.join('\n') || t('diagE'))}</textarea><div class="btns"><button class="pill o" id="lc">${t('diagC')}</button><button class="pill" id="cl">${t('done')}</button></div>`); $('#cl', s.el).onclick = s.close; $('#lc', s.el).onclick = () => { $('#lg', s.el).select(); document.execCommand('copy'); toast(t('copied')) } };
   $('#s1', bd).onchange = e => { cfg.lang = e.target.value; saveCfg(); applyLang(); drawHome() };
   $('#s5', bd).onchange = e => { cfg.sort = e.target.value; saveCfg() }; $('#s2', bd).onchange = e => { cfg.pdf = e.target.value; saveCfg() }; $('#s3', bd).onchange = e => { cfg.q = +e.target.value; saveCfg() }; $('#s4', bd).onchange = e => { cfg.filter = e.target.value; saveCfg() };
   $('#bk1', bd).onclick = backupAll; $('#bk2', bd).onclick = restoreBackup; $('#ol', bd).onclick = ocrLangsSheet; $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
