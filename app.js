@@ -33,6 +33,8 @@ const TR = {
 Object.assign(TR, typeof I18N_EXTRA !== 'undefined' ? I18N_EXTRA : {});
 Object.assign(TR.ar, { k_inv: 'فواتير', k_con: 'عقود', k_id: 'هويات', k_rec: 'إيصالات', k_frm: 'نماذج', kind: 'التصنيف التلقائي', diag: 'سجل التشخيص', diagE: 'لا أحداث', diagC: 'نسخ' });
 Object.assign(TR.en, { k_inv: 'Invoices', k_con: 'Contracts', k_id: 'IDs', k_rec: 'Receipts', k_frm: 'Forms', kind: 'Auto category', diag: 'Diagnostics log', diagE: 'No events', diagC: 'Copy' });
+Object.assign(TR.ar, { book: 'كتاب', exp: 'المصروفات', expTot: 'الإجمالي', expCsv: 'تصدير CSV', expE: 'صوّر إيصالاتك واستخرج نصها لتظهر هنا', expAll: 'كل المستندات', expAmt: 'المبلغ', expMer: 'المتجر', expDate: 'التاريخ', bio: 'فتح بالبصمة / الوجه', bioReason: 'افتح التطبيق', bioNo: 'البصمة غير متاحة على هذا الجهاز', fDate: 'تاريخ اليوم', fNote: 'ملاحظة', fNoteQ: 'نص الملاحظة' });
+Object.assign(TR.en, { book: 'Book', exp: 'Expenses', expTot: 'Total', expCsv: 'Export CSV', expE: 'Scan receipts and run text extraction to list them here', expAll: 'All documents', expAmt: 'Amount', expMer: 'Merchant', expDate: 'Date', bio: 'Fingerprint / Face unlock', bioReason: 'Unlock the app', bioNo: 'Biometrics unavailable on this device', fDate: "Today's date", fNote: 'Note', fNoteQ: 'Note text' });
 if (typeof I18N_UX !== 'undefined') for (const k in I18N_UX) TR[k] = Object.assign(TR[k] || {}, I18N_UX[k]);
 const t = k => TR[cfg.lang]?.[k] ?? TR.en[k] ?? k;
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
@@ -49,6 +51,7 @@ const P = {
   docI: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>', flip: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', full: '<rect x="4" y="4" width="16" height="16"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>', redo: '<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>', scan: '<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/>', pen: '<path d="M3 21l3-1 13-13-2-2L4 18zM14 6l4 4"/>', qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/>', folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
   auto: '<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M9 12h6"/>'
 };
+P.cash = '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>';
 const ic = n => `<svg viewBox="0 0 24 24">${P[n]}</svg>`;
 const ibtn = (n, id, extra = '') => `<button class="ib ${extra}" id="${id}" aria-label="${n === 'back' ? t('aBack') : n === 'more' ? t('aMore') : (TR[cfg.lang]?.[n] ?? TR.en[n] ?? n)}">${ic(n)}</button>`;
 const LOG = []; const dlog = m => { LOG.push(new Date().toLocaleTimeString() + ' ' + String(m).slice(0, 300)); if (LOG.length > 80) LOG.shift() };
@@ -174,7 +177,7 @@ function drawStamps(c, p) {
     x.save(); if (s.type !== 'path') { x.translate(s.x * c.width, s.y * c.height); if (s.rot) x.rotate(s.rot) }
     if (s.type === 'img') { const i = STI.get(s.src); if (i) { const w = s.w * c.width, h = w * i.height / i.width; x.drawImage(i, -w / 2, -h / 2, w, h) } }
     else if (s.type === 'path') { x.restore(); x.save(); x.globalAlpha = s.alpha; x.strokeStyle = s.color; x.lineWidth = s.lw * c.width; x.lineCap = x.lineJoin = 'round'; x.beginPath(); s.pts.forEach(([a, b], i) => { const X = a * c.width, Y = b * c.height; i ? x.lineTo(X, Y) : x.moveTo(X, Y) }); if (s.pts.length === 1) x.lineTo(s.pts[0][0] * c.width + .1, s.pts[0][1] * c.height); x.stroke() }
-    else { x.font = `bold ${s.w * c.width}px sans-serif`; x.fillStyle = s.color; x.globalAlpha = s.alpha ?? 1; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s.text, 0, 0) }
+    else { x.font = `bold ${s.w * c.width}px sans-serif`; x.globalAlpha = s.alpha ?? 1; x.textAlign = 'center'; x.textBaseline = 'middle'; if (s.bg) { const m = x.measureText(s.text), pd = s.w * c.width * .35; x.fillStyle = s.bg; x.fillRect(-m.width / 2 - pd, -s.w * c.width * .75, m.width + pd * 2, s.w * c.width * 1.5) } x.fillStyle = s.color; x.fillText(s.text, 0, 0) }
     x.restore();
   }
 }
@@ -438,7 +441,7 @@ function homeFolders(bd) {
   $$('.frow', bd).forEach(b => b.onclick = () => { S.folder = b.dataset.f; S.tab = 'docs'; drawHome() });
 }
 function homeTools(bd) {
-  const T = [['cam', t('scanDoc'), () => openCamera({ mode: 'doc' })], ['id', t('scanId'), () => openCamera({ mode: 'id' })], ['text', t('scanOcr'), () => openCamera({ mode: 'ocr' })], ['img', t('importImg'), () => importImages()], ['pdf', t('importPdf'), () => importPdf()], ['qr', t('qr'), () => qrScreen()], ['merge', t('merge'), () => { S.tab = 'docs'; S.sel = new Set(); drawHome() }], ['gear', t('settings'), () => { S.tab = 'me'; drawHome() }]];
+  const T = [['cam', t('scanDoc'), () => openCamera({ mode: 'doc' })], ['id', t('scanId'), () => openCamera({ mode: 'id' })], ['text', t('scanOcr'), () => openCamera({ mode: 'ocr' })], ['img', t('importImg'), () => importImages()], ['pdf', t('importPdf'), () => importPdf()], ['qr', t('qr'), () => qrScreen()], ['cash', t('exp'), () => expenseScreen()], ['merge', t('merge'), () => { S.tab = 'docs'; S.sel = new Set(); drawHome() }], ['gear', t('settings'), () => { S.tab = 'me'; drawHome() }]];
   bd.innerHTML = `<div class="tools">${T.map((x, i) => `<button class="tool" data-i="${i}">${ic(x[0])}<span>${x[1]}</span></button>`).join('')}</div>`; $$('.tool', bd).forEach(b => b.onclick = T[b.dataset.i][2]);
 }
 function homeSettings(bd) {
@@ -447,9 +450,10 @@ function homeSettings(bd) {
   <div class="row"><span>${t('sort')}</span><select id="s5">${opt(cfg.sort, [['date', t('byDate')], ['name', t('byName')]])}</select></div>
   <div class="row"><span>${t('pdfSize')}</span><select id="s2">${opt(cfg.pdf, [['a4', t('a4')], ['letter', t('letter')], ['fit', t('fit')]])}</select></div>
   <div class="row"><span>${t('quality')}</span><select id="s3">${opt(cfg.q, [[.7, '70%'], [.85, '85%'], [.95, '95%']])}</select></div>
-  <div class="row"><span>${t('defFilter')}</span><select id="s4">${opt(cfg.filter, ['magic', 'sharp', 'orig', 'bw', 'gray', 'light'].map(k => [k, t(k)]))}</select></div>
+  <div class="row"><span>${t('defFilter')}</span><select id="s4">${opt(cfg.filter, ['magic', 'sharp', 'book', 'orig', 'bw', 'gray', 'light'].map(k => [k, t(k)]))}</select></div>
   <div class="row" id="ol"><span>${t('ocrLangs')}</span><span style="color:var(--mu);font-size:13px">${cfg.ocrLangs.join(' + ')}</span></div>
   <div class="row" id="pn"><span>${t('pinLock')}</span><span class="sw ${cfg.pin ? 'on' : ''}"></span></div>
+  ${NATIVE && cfg.pin ? `<div class="row" id="bi"><span>${t('bio')}</span><span class="sw ${cfg.bio ? 'on' : ''}"></span></div>` : ''}
   <div class="row" id="bk1"><span>${t('backup')}</span>${ic('share').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="bk2"><span>${t('restoreB')}</span>${ic('down').replace('<svg', '<svg width=22 height=22')}</div>
   <div class="row" id="dg"><span>${t('diag')}</span><span style="color:var(--mu);font-size:13px">${LOG.length}</span></div>
@@ -459,6 +463,7 @@ function homeSettings(bd) {
   $('#s1', bd).onchange = e => { cfg.lang = e.target.value; saveCfg(); applyLang(); drawHome() };
   $('#s5', bd).onchange = e => { cfg.sort = e.target.value; saveCfg() }; $('#s2', bd).onchange = e => { cfg.pdf = e.target.value; saveCfg() }; $('#s3', bd).onchange = e => { cfg.q = +e.target.value; saveCfg() }; $('#s4', bd).onchange = e => { cfg.filter = e.target.value; saveCfg() };
   $('#bk1', bd).onclick = backupAll; $('#bk2', bd).onclick = restoreBackup; $('#ol', bd).onclick = ocrLangsSheet; $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
+  if ($('#bi', bd)) $('#bi', bd).onclick = async () => { if (cfg.bio) { cfg.bio = false; saveCfg(); drawHome(); return } try { const r = await nat('BiometricAuthNative', 'checkBiometry'); if (!r.isAvailable) { toast(t('bioNo')); return } await nat('BiometricAuthNative', 'internalAuthenticate', { reason: t('bioReason'), title: t('app'), allowDeviceCredential: true }); cfg.bio = true; saveCfg(); drawHome() } catch (e) { dlog('bio ' + (e && e.message)); toast(t('bioNo')) } };
   $('#clr', bd).onclick = async () => { if (await confirm2(t('clearQ'))) { await DB.clear(); home() } };
 }
 function pickFiles(multiple = true, accept = 'image/*') {
@@ -562,7 +567,7 @@ async function openDoc(id, keepSel) {
 /* ===== EDITOR (filters) ===== */
 async function editPage(doc, idx, st) {
   const p = st || { ...doc.pages[idx], corners: doc.pages[idx].corners.map(c => [...c]) }; const back = () => openDoc(doc.id);
-  const sc = await srcCanvas(p.orig), F = ['magic', 'sharp', 'orig', 'light', 'gray', 'bw'];
+  const sc = await srcCanvas(p.orig), F = ['magic', 'sharp', 'book', 'orig', 'light', 'gray', 'bw'];
   const tab = (k, n, l, on) => `<button data-t="${k}" class="${on ? 'on' : ''}">${ic(n)}${t(l)}</button>`;
   const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('edit')}</h1>${ibtn('undo', 'un')}${ibtn('redo', 're')}<button class="pill sm" id="sv">${t('save')}</button></div>
   <div class="stage" id="stg"><canvas id="pv"></canvas></div>
@@ -570,7 +575,7 @@ async function editPage(doc, idx, st) {
    <div class="pn on" data-p="f"><div class="bar" id="fb">${F.map(f => `<button class="act ${f === p.filter ? 'on' : ''}" data-f="${f}"><span class="fth" data-f="${f}"></span>${t(f)}</button>`).join('')}</div></div>
    <div class="pn" data-p="a"><div class="sliders"><label>${t('bright')}<input type="range" id="br" min="-50" max="50" value="${p.bright || 0}"></label><label>${t('contrast')}<input type="range" id="ct" min="-50" max="50" value="${p.contrast || 0}"></label></div>
     <div class="bar c"><button class="act" id="cr">${ic('crop')}${t('crop')}</button><button class="act" id="rl">${ic('rot')}${t('rotate')}</button></div></div>
-   <div class="pn" data-p="s"><div class="bar c"><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button></div>
+   <div class="pn" data-p="s"><div class="bar c"><button class="act" id="sg">${ic('pen')}${t('sign')}</button><button class="act" id="tt">${ic('text')}${t('textT')}</button><button class="act" id="wm">${ic('docI')}${t('wm')}</button><button class="act" id="fk">✓</button><button class="act" id="fx">✗</button><button class="act" id="fd">${ic('docI')}${t('fDate')}</button><button class="act" id="fn">${ic('edit')}${t('fNote')}</button></div>
     <div class="bar c" id="sb" style="display:none"><button class="act" id="sm">−</button><button class="act" id="sp">+</button><button class="act" id="sd">${ic('trash')}${t('del')}</button></div></div>
    <div class="pn" data-p="d"><div class="bar c"><button class="act" id="dw">${ic('pen')}${t('draw')}</button><button class="act" id="hl">${ic('edit')}${t('hl')}</button><button class="act" id="er">${ic('close')}${t('erase')}</button></div></div>
   </div>
@@ -601,6 +606,10 @@ async function editPage(doc, idx, st) {
   $('#sm', el).onclick = () => sz(.88); $('#sp', el).onclick = () => sz(1.14); $('#sd', el).onclick = () => { if (p.stamps[last]) { p.stamps.splice(last, 1); last = p.stamps.length - 1; paint(); commit() } };
   $('#tt', el).onclick = async () => { const v = await prompt2(t('textQ'), ''); if (v) addStamp({ type: 'text', text: v, x: .5, y: .5, w: .05, color: '#111', alpha: 1, rot: 0 }) };
   $('#wm', el).onclick = async () => { const v = await prompt2(t('wm'), ''); if (v) addStamp({ type: 'text', text: v, x: .5, y: .5, w: .1, color: '#888', alpha: .3, rot: -.6 }) };
+  const fill = (text, extra) => addStamp({ type: 'text', text, x: .5, y: .5, w: .04, color: '#111', alpha: 1, rot: 0, ...extra });
+  $('#fk', el).onclick = () => fill('✓', { color: '#0a8f3c', w: .06 }); $('#fx', el).onclick = () => fill('✗', { color: '#d1242f', w: .06 });
+  $('#fd', el).onclick = () => fill(new Date().toLocaleDateString(cfg.lang, { year: 'numeric', month: '2-digit', day: '2-digit' }));
+  $('#fn', el).onclick = async () => { const v = await prompt2(t('fNoteQ'), ''); if (v) fill(v, { bg: '#fff3a0', w: .035 }) };
   $('#sg', el).onclick = () => signPad(src => addStamp({ type: 'img', src, x: .72, y: .85, w: .3, rot: 0 }));
   syncUI(); draw();
   setTimeout(async () => { for (const f of F) { const c = await renderPage({ ...p, filter: f, bright: 0, contrast: 0, stamps: [] }, 130, sc), s = $(`.fth[data-f=${f}]`, el); if (s) s.style.backgroundImage = `url(${c.toDataURL('image/jpeg', .6)})` } }, 50);
@@ -632,27 +641,54 @@ async function trashScreen() {
   $$('.row', el).forEach(r => { const id = r.dataset.id; $('[data-r]', r).onclick = async () => { const d = await DB.get(id); delete d.deleted; await DB.put(d); trashScreen() }; $('[data-x]', r).onclick = async () => { if (await confirm2(t('delQ'))) { await DB.del(id); trashScreen() } } });
 }
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('scanner:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('');
-function pinPad(title, cancellable) {
+function pinPad(title, cancellable, bio) {
   return new Promise(res => {
     const o = document.createElement('div'); o.className = 'lock'; let v = '';
     const done = r => { o.remove(); res(r) };
-    const draw = () => { o.innerHTML = `<h2>${title}</h2><div class="dots">${[0, 1, 2, 3].map(i => `<i class="${i < v.length ? 'f' : ''}"></i>`).join('')}</div><div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, cancellable ? 'x' : '', 0, '<'].map(k => `<button data-k="${k}">${k === '<' ? '⌫' : k === 'x' ? '✕' : k}</button>`).join('')}</div>`;
-      $$('[data-k]', o).forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'x') done(null); else if (k === '<') { v = v.slice(0, -1); draw() } else if (k !== '') { v += k; draw(); if (v.length === 4) setTimeout(() => done(v), 120) } }) };
-    draw(); document.body.appendChild(o);
+    const draw = () => { o.innerHTML = `<h2>${title}</h2><div class="dots">${[0, 1, 2, 3].map(i => `<i class="${i < v.length ? 'f' : ''}"></i>`).join('')}</div><div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, bio ? 'b' : cancellable ? 'x' : '', 0, '<'].map(k => `<button data-k="${k}">${k === '<' ? '⌫' : k === 'x' ? '✕' : k === 'b' ? '☝' : k}</button>`).join('')}</div>`;
+      $$('[data-k]', o).forEach(b => b.onclick = () => { const k = b.dataset.k; if (k === 'x') done(null); else if (k === 'b') bio().then(ok => ok && done('__bio')); else if (k === '<') { v = v.slice(0, -1); draw() } else if (k !== '') { v += k; draw(); if (v.length === 4) setTimeout(() => done(v), 120) } }) };
+    draw(); document.body.appendChild(o); if (bio) setTimeout(() => bio().then(ok => ok && done('__bio')), 250);
   });
 }
 let locking = false, hideT = 0;
 async function lockApp() {
   if (!cfg.pin || locking) return; locking = true;
-  for (; ;) { const v = await pinPad(t('enterPin'), false); if (await sha(v) === cfg.pin) break; toast(t('wrongPin')) }
+  const bio = cfg.bio && NATIVE ? async () => { try { await nat('BiometricAuthNative', 'internalAuthenticate', { reason: t('bioReason'), title: t('app'), allowDeviceCredential: true }); return true } catch { return false } } : null;
+  for (; ;) { const v = await pinPad(t('enterPin'), false, bio); if (v === '__bio' || await sha(v) === cfg.pin) break; toast(t('wrongPin')) }
   locking = false;
 }
 async function togglePin() {
-  if (cfg.pin) { const v = await pinPad(t('enterPin'), true); if (v === null) return; if (await sha(v) !== cfg.pin) { toast(t('wrongPin')); return } cfg.pin = ''; saveCfg(); drawHome(); return }
+  if (cfg.pin) { const v = await pinPad(t('enterPin'), true); if (v === null) return; if (await sha(v) !== cfg.pin) { toast(t('wrongPin')); return } cfg.pin = ''; cfg.bio = false; saveCfg(); drawHome(); return }
   const a = await pinPad(t('setPin'), true); if (a === null) return; const b = await pinPad(t('confirmPin'), true); if (b === null) return;
   if (a !== b) { toast(t('pinMismatch')); return } cfg.pin = await sha(a); saveCfg(); drawHome();
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) hideT = Date.now(); else if (cfg.pin && Date.now() - hideT > 15000) lockApp() });
+
+/* ===== Expenses (local receipt table) ===== */
+const EXO = { get: () => LS.get('exp', {}), set(id, v) { const o = LS.get('exp', {}); o[id] = { ...(o[id] || {}), ...v }; LS.set('exp', o) } };
+function parseExp(d) {
+  const raw = d.text || '', tx = raw.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/٫/g, '.').replace(/٬/g, ','), L = tx.split('\n').map(z => z.trim()).filter(Boolean);
+  const merchant = (raw.split('\n').map(z => z.trim()).find(l => /[A-Za-z\u0600-\u06FF]{3,}/.test(l)) || d.name).slice(0, 40).replace(/\b[a-z]/g, c => c.toUpperCase());
+  const dm = tx.match(/\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}/), num = l => (l.match(/\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/g) || []).map(z => parseFloat(z.replace(/,/g, ''))).filter(z => isFinite(z));
+  let amt = 0; const key = /total|amount due|grand|balance|net|المجموع|الإجمالي|الاجمالي|المبلغ|الصافي|الاجمالى/i;
+  for (const l of L) if (key.test(l)) { const n = num(l); if (n.length) amt = Math.max(...n) }
+  if (!amt) { const all = L.flatMap(num).filter(z => z < 1e7); if (all.length) amt = Math.max(...all) }
+  return { m: merchant, d: dm ? dm[0] : new Date(d.created || d.updated).toISOString().slice(0, 10), a: amt };
+}
+function expenseScreen() {
+  let all = false; const back = () => { home('tools'); return true };
+  const el = mount(`<div class="hdr">${ibtn('back', 'bk', 'flip')}<h1>${t('exp')}</h1>${ibtn('share', 'ex')}</div><div class="body" id="bd"></div>`, { lv: 1, back });
+  $('#bk', el).onclick = back;
+  const rows = () => { const o = EXO.get(); return S.docs.filter(d => d.text && (all || ['rec', 'inv'].includes(kindOf(d.text)) || o[d.id])).map(d => ({ id: d.id, ...parseExp(d), ...(o[d.id] || {}), doc: d.name })).sort((a, b) => String(b.d).localeCompare(String(a.d))) };
+  const draw = () => {
+    const R = rows(), tot = R.reduce((z, r) => z + (+r.a || 0), 0), bd = $('#bd', el);
+    bd.innerHTML = `<div class="chips"><button class="chip ${all ? 'on' : ''}" id="al">${t('expAll')}</button></div>` + (R.length ? `<div class="grp">${R.map(r => `<button class="frow" data-id="${r.id}"><span class="fn"><b>${esc(r.m)}</b><br><small style="color:var(--mu)">${esc(String(r.d))}</small></span><span class="fc" style="font-weight:700;color:var(--tx);direction:ltr">${(+r.a || 0).toFixed(2)}</span></button>`).join('')}</div><div class="row" style="margin-top:12px"><span>${t('expTot')}</span><b style="direction:ltr">${tot.toFixed(2)}</b></div>` : `<p class="note">${t('expE')}</p>`);
+    $('#al', bd).onclick = () => { all = !all; draw() };
+    $$('.frow', bd).forEach(b => b.onclick = async () => { const r = R.find(z => z.id === b.dataset.id), m = await prompt2(t('expMer'), r.m); if (m === null) return; const a = await prompt2(t('expAmt'), String(r.a)); if (a === null) return; EXO.set(r.id, { m, a: parseFloat(String(a).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(',', '.')) || 0 }); draw() });
+  };
+  $('#ex', el).onclick = async () => { const R = rows(); if (!R.length) return; const q = v => '"' + String(v).replace(/"/g, '""') + '"', csv = '\ufeff' + ['Date,Merchant,Amount,Document'].concat(R.map(r => [q(r.d), q(r.m), (+r.a || 0).toFixed(2), q(r.doc)].join(','))).concat([',Total,' + R.reduce((z, r) => z + (+r.a || 0), 0).toFixed(2) + ',']).join('\r\n'); await shareFiles([new File([csv], 'expenses.csv', { type: 'text/csv' })], t('exp')) };
+  draw();
+}
 
 /* ===== QR ===== */
 async function qrScreen() {

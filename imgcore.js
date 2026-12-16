@@ -46,7 +46,16 @@ function sharpen(c, amt = .7) {
   for (let y = 1; y < h - 1; y++)for (let xx = 1; xx < w - 1; xx++) { const p = (y * w + xx) * 4; for (let k = 0; k < 3; k++) { const q = p + k; o[q] = d[q] + amt * (4 * d[q] - d[q - 4] - d[q + 4] - d[q - w * 4] - d[q + w * 4]) } }
   im.data.set(o); x.putImageData(im, 0, 0);
 }
+function flattenCols(c) { // evens out the dark gutter / edge falloff of open books: per-column white level -> common level
+  const x = c.getContext('2d', { willReadFrequently: true }), w = c.width, h = c.height, im = x.getImageData(0, 0, w, h), d = im.data, prof = new Float32Array(w);
+  for (let X = 0; X < w; X++) { const hist = new Uint16Array(256); let n = 0; for (let Y = 0; Y < h; Y += 3) { const q = (Y * w + X) * 4; hist[(d[q] * .299 + d[q + 1] * .587 + d[q + 2] * .114) | 0]++; n++ } let a = 0, v = 0; for (; v < 255 && (a += hist[v]) < n * .85; v++); prof[X] = Math.max(v, 40) }
+  const R = Math.max(3, w >> 6), pre = new Float32Array(w + 1); for (let i = 0; i < w; i++) pre[i + 1] = pre[i] + prof[i];
+  const sm = new Float32Array(w); let ref = 0; for (let i = 0; i < w; i++) { const lo = Math.max(0, i - R), hi = Math.min(w, i + R + 1); sm[i] = (pre[hi] - pre[lo]) / (hi - lo); if (sm[i] > ref) ref = sm[i] }
+  for (let X = 0; X < w; X++) { const g = Math.min(2.4, ref / sm[X]); if (g < 1.02) continue; for (let Y = 0; Y < h; Y++) { const q = (Y * w + X) * 4; d[q] = Math.min(255, d[q] * g); d[q + 1] = Math.min(255, d[q + 1] * g); d[q + 2] = Math.min(255, d[q + 2] * g) } }
+  x.putImageData(im, 0, 0);
+}
 function applyFilter(c, f0, br = 0, ct = 0) {
+  if (f0 === 'book') { flattenCols(c); applyFilter2(c, 'magic', br, ct); sharpen(c, .5); return }
   const f = f0 === 'sharp' ? 'magic' : f0; if (f0 === 'sharp') applyFilter2(c, f, br, ct), sharpen(c); else applyFilter2(c, f, br, ct);
 }
 function applyFilter2(c, f, br = 0, ct = 0) {
