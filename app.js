@@ -37,8 +37,12 @@ Object.assign(TR.ar, { book: 'كتاب', exp: 'المصروفات', expTot: 'ا�
 Object.assign(TR.en, { book: 'Book', exp: 'Expenses', expTot: 'Total', expCsv: 'Export CSV', expE: 'Scan receipts and run text extraction to list them here', expAll: 'All documents', expAmt: 'Amount', expMer: 'Merchant', expDate: 'Date', bio: 'Fingerprint / Face unlock', bioReason: 'Unlock the app', bioNo: 'Biometrics unavailable on this device', fDate: "Today's date", fNote: 'Note', fNoteQ: 'Note text' });
 Object.assign(TR.ar, { redact: 'تعتيم', ln: 'خط', ar: 'سهم', rc: 'مربع', el: 'دائرة', size: 'الحجم', opac: 'الشفافية', rotT: 'تدوير', editT: 'تعديل', dup: 'تكرار', front: 'للأمام', addImg: 'صورة', fontT: 'الخط', colorT: 'اللون', width: 'السمك', applyAll: 'تطبيق على كل الصفحات', applied: 'تم التطبيق', stPaid: 'مدفوع', stOk: 'معتمد', stDraft: 'مسودة', stCopy: 'نسخة', stConf: 'سري', stamps: 'أختام', shapes: 'أشكال' });
 Object.assign(TR.en, { redact: 'Redact', ln: 'Line', ar: 'Arrow', rc: 'Box', el: 'Circle', size: 'Size', opac: 'Opacity', rotT: 'Rotate', editT: 'Edit', dup: 'Duplicate', front: 'To front', addImg: 'Image', fontT: 'Font', colorT: 'Color', width: 'Width', applyAll: 'Apply to all pages', applied: 'Applied', stPaid: 'PAID', stOk: 'APPROVED', stDraft: 'DRAFT', stCopy: 'COPY', stConf: 'CONFIDENTIAL', stamps: 'Stamps', shapes: 'Shapes' });
+Object.assign(TR.ar, { theme: 'المظهر', thDark: 'ليلي', thLight: 'نهاري', thAuto: 'حسب الجهاز' });
+Object.assign(TR.en, { theme: 'Appearance', thDark: 'Night', thLight: 'Day', thAuto: 'System' });
 if (typeof I18N_UX !== 'undefined') for (const k in I18N_UX) TR[k] = Object.assign(TR[k] || {}, I18N_UX[k]);
 const t = k => TR[cfg.lang]?.[k] ?? TR.en[k] ?? k;
+function applyTheme() { const v = cfg.theme === 'light' || (cfg.theme === 'auto' && matchMedia('(prefers-color-scheme:light)').matches) ? 'light' : 'dark'; document.documentElement.dataset.theme = v; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = v === 'light' ? '#f6f3ff' : '#0b0a24' }
+matchMedia('(prefers-color-scheme:light)').addEventListener && matchMedia('(prefers-color-scheme:light)').addEventListener('change', () => cfg.theme === 'auto' && applyTheme());
 function applyLang() { document.documentElement.lang = cfg.lang; document.documentElement.dir = cfg.lang === 'ar' ? 'rtl' : 'ltr'; document.title = t('app') }
 
 /* ===== icons ===== */
@@ -462,6 +466,7 @@ function homeTools(bd) {
 function homeSettings(bd) {
   const opt = (v, arr) => arr.map(([k, l]) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${l}</option>`).join('');
   bd.innerHTML = `<div class="grp"><div class="row"><span>${t('lang')}</span><select id="s1">${opt(cfg.lang, LANGS)}</select></div>
+  <div class="row"><span>${t('theme')}</span><select id="s6">${opt(cfg.theme || 'dark', [['dark', t('thDark')], ['light', t('thLight')], ['auto', t('thAuto')]])}</select></div>
   <div class="row"><span>${t('sort')}</span><select id="s5">${opt(cfg.sort, [['date', t('byDate')], ['name', t('byName')]])}</select></div>
   <div class="row"><span>${t('pdfSize')}</span><select id="s2">${opt(cfg.pdf, [['a4', t('a4')], ['letter', t('letter')], ['fit', t('fit')]])}</select></div>
   <div class="row"><span>${t('quality')}</span><select id="s3">${opt(cfg.q, [[.7, '70%'], [.85, '85%'], [.95, '95%']])}</select></div>
@@ -476,7 +481,7 @@ function homeSettings(bd) {
   <div class="row" id="clr" style="color:var(--red)"><span>${t('clear')}</span>${ic('trash').replace('<svg', '<svg width=22 height=22')}</div></div>`;
   $('#dg', bd).onclick = () => { const s = sheet(`<h2>${t('diag')}</h2><textarea id="lg" readonly style="direction:ltr;font-size:11px">${esc(LOG.join('\n') || t('diagE'))}</textarea><div class="btns"><button class="pill o" id="lc">${t('diagC')}</button><button class="pill" id="cl">${t('done')}</button></div>`); $('#cl', s.el).onclick = s.close; $('#lc', s.el).onclick = () => { $('#lg', s.el).select(); document.execCommand('copy'); toast(t('copied')) } };
   $('#s1', bd).onchange = e => { cfg.lang = e.target.value; saveCfg(); applyLang(); drawHome() };
-  $('#s5', bd).onchange = e => { cfg.sort = e.target.value; saveCfg() }; $('#s2', bd).onchange = e => { cfg.pdf = e.target.value; saveCfg() }; $('#s3', bd).onchange = e => { cfg.q = +e.target.value; saveCfg() }; $('#s4', bd).onchange = e => { cfg.filter = e.target.value; saveCfg() };
+  $('#s6', bd).onchange = e => { cfg.theme = e.target.value; saveCfg(); applyTheme() }; $('#s5', bd).onchange = e => { cfg.sort = e.target.value; saveCfg() }; $('#s2', bd).onchange = e => { cfg.pdf = e.target.value; saveCfg() }; $('#s3', bd).onchange = e => { cfg.q = +e.target.value; saveCfg() }; $('#s4', bd).onchange = e => { cfg.filter = e.target.value; saveCfg() };
   $('#bk1', bd).onclick = backupAll; $('#bk2', bd).onclick = restoreBackup; $('#ol', bd).onclick = ocrLangsSheet; $('#tr', bd).onclick = trashScreen; $('#pn', bd).onclick = togglePin;
   if ($('#bi', bd)) $('#bi', bd).onclick = async () => { if (cfg.bio) { cfg.bio = false; saveCfg(); drawHome(); return } try { const r = await nat('BiometricAuthNative', 'checkBiometry'); if (!r.isAvailable) { toast(t('bioNo')); return } await nat('BiometricAuthNative', 'internalAuthenticate', { reason: t('bioReason'), title: t('app'), allowDeviceCredential: true }); cfg.bio = true; saveCfg(); drawHome() } catch (e) { dlog('bio ' + (e && e.message)); toast(t('bioNo')) } };
   $('#clr', bd).onclick = async () => { if (await confirm2(t('clearQ'))) { await DB.clear(); home() } };
@@ -791,7 +796,7 @@ function onboard() {
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
 })();
 (async () => {
-  applyLang(); await DB.open(); home(); lockApp(); if (!LS.get('ob', false)) onboard();
+  applyTheme(); applyLang(); await DB.open(); home(); lockApp(); if (!LS.get('ob', false)) onboard();
   if (NATIVE) Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, () => {
     const sh = $$('.sheet-bg:not(.out)'); if (sh.length) { sh[sh.length - 1].remove(); return } if ($('.lock')) return;
     const r = backFn ? backFn() : false; if (r === false) nat('App', 'exitApp');

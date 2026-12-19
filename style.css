@@ -371,3 +371,39 @@ html,body{background:#0b0a24}
 .sm2{padding-top:0!important}
 .bar.c{flex-wrap:nowrap;justify-content:flex-start}
 .bar.c .act{flex:none;min-width:64px}
+
+/* ===== Day theme (pastel dream) ===== */
+html[data-theme=light]{color-scheme:light}
+html[data-theme=light]:root,html[data-theme=light]{--p:#6d4df0;--pd:#5636d8;--pt:rgba(109,77,240,.12);--bg:#f6f3ff;--card:rgba(255,255,255,.78);--tx:#1c1840;--mu:#6d6a94;--bd:rgba(80,60,160,.14);--glass:rgba(255,255,255,.66);--red:#e5484d;--shadow:0 2px 4px rgba(60,40,140,.08),0 18px 36px -14px rgba(60,40,140,.28)}
+html[data-theme=light],html[data-theme=light] body{background:#f6f3ff}
+html[data-theme=light] .screen:not(.ed):not(.cam):not(.viewer){background:
+  radial-gradient(60% 38% at 10% -4%,rgba(168,140,255,.55),transparent 72%),
+  radial-gradient(48% 34% at 104% 14%,rgba(120,225,255,.45),transparent 72%),
+  radial-gradient(70% 40% at 84% 104%,rgba(255,170,220,.45),transparent 70%),
+  radial-gradient(60% 40% at -10% 92%,rgba(255,200,160,.35),transparent 70%),
+  linear-gradient(180deg,#f8f5ff,#eef2ff)}
+html[data-theme=light] .hdr.big h1{background:linear-gradient(100deg,#2a1d7a 10%,#6d4df0 60%,#1aa6d9);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] .sheet{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(244,240,255,.98));border-top-color:rgba(255,255,255,.9);box-shadow:0 -20px 60px -10px rgba(109,77,240,.3)}
+html[data-theme=light] .sheet-bg{background:rgba(40,30,100,.35)}
+html[data-theme=light] .sheet-bg .sheet::before{background:rgba(60,40,140,.25)}
+html[data-theme=light] .sheet textarea,html[data-theme=light] .sheet input.t{background:rgba(109,77,240,.06)}
+html[data-theme=light] .dock{background:rgba(255,255,255,.88);box-shadow:0 18px 44px -14px rgba(60,40,140,.4),0 0 0 1px rgba(80,60,160,.12),inset 0 1px 0 #fff}
+html[data-theme=light] .tab.on{color:#5636d8}html[data-theme=light] .tab.on svg{filter:drop-shadow(0 0 6px rgba(109,77,240,.5))}
+html[data-theme=light] .scan{box-shadow:0 0 0 5px #f6f3ff,0 0 30px 2px rgba(109,77,240,.55),0 14px 30px -6px rgba(56,180,255,.4)}
+html[data-theme=light] .card .th{box-shadow:0 0 0 1px rgba(80,60,160,.1),0 18px 34px -16px rgba(109,77,240,.55),0 6px 12px -6px rgba(60,40,140,.25)}
+html[data-theme=light] .badge{background:rgba(255,255,255,.9);color:#3b2bd0;border-color:rgba(80,60,160,.15)}
+html[data-theme=light] .ib{background:rgba(255,255,255,.75)}
+html[data-theme=light] .chip.on{color:#fff}
+html[data-theme=light] .tool svg{box-shadow:none}
+html[data-theme=light] .tool:nth-child(1) svg{color:#6d4df0}html[data-theme=light] .tool:nth-child(2) svg{color:#0a9e82}
+html[data-theme=light] .tool:nth-child(3) svg{color:#d6409f}html[data-theme=light] .tool:nth-child(4) svg{color:#d97800}
+html[data-theme=light] .tool:nth-child(5) svg{color:#e5484d}html[data-theme=light] .tool:nth-child(6) svg{color:#0089b0}
+html[data-theme=light] .tool:nth-child(7) svg{color:#1f9d55}html[data-theme=light] .tool:nth-child(8) svg{color:#5a5aa8}html[data-theme=light] .tool:nth-child(9) svg{color:#5a5aa8}
+html[data-theme=light] .frow .fi,html[data-theme=light] .row select{color:#5636d8}
+html[data-theme=light] #toast{background:rgba(28,24,64,.94);color:#fff}
+html[data-theme=light] .pill.o{color:var(--tx)}
+html[data-theme=light] .sw{background:rgba(60,40,140,.18)}
+/* immersive screens keep the night palette */
+html[data-theme=light] :is(.ed,.cam,.viewer,.ob,.lock){--tx:#f4f2ff;--mu:#a8a4d0;--bd:rgba(255,255,255,.12);--glass:rgba(255,255,255,.07);--card:rgba(255,255,255,.07);--pt:rgba(139,108,255,.16);--p:#8b6cff}
+html[data-theme=light] .ob,html[data-theme=light] .lock{--bg:#0b0a24}
+.row>svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--mu)}#clr>svg{color:var(--red)}
